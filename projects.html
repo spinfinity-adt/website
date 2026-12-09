@@ -13,44 +13,45 @@
 .proj-wrap{max-width:none;padding:32px var(--gutter) clamp(2rem,5vw,5rem)}
 .section-label{color:var(--accent1-text);font-weight:800;font-size:.8rem}
 .section-label::after{background:var(--border)}
-.hoop-key{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;margin:1.1rem 0 0;font-weight:700;font-size:.95rem;color:var(--muted)}
-.hoop-key button{display:inline-flex;align-items:center;gap:.45rem;font:inherit;color:inherit;background:none;border:2px solid transparent;border-radius:999px;padding:.2rem .6rem .2rem .35rem;margin:0 -.35rem;cursor:pointer;transition:border-color .16s ease,color .16s ease}
-.hoop-key button:hover{border-color:var(--border);color:var(--text)}
-.hoop-key button[aria-pressed="true"]{border-color:var(--accent2);color:var(--text)}
-.hoop-key button:focus-visible{outline:2px solid var(--accent3);outline-offset:2px}
+.hoop-key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.6rem;margin:.9rem 0 0;color:var(--muted)}
+.hoop-key button{display:inline-flex;align-items:center;gap:.45rem;font-size:.92rem;font-weight:700;padding:.4rem .3rem}
+.hoop-key button[aria-pressed="true"]{color:var(--text)}
 .hoop-key.on button[aria-pressed="false"]{opacity:.55}
 .rings-empty{margin-top:2rem;color:var(--muted)}
 .hoop-key i{display:inline-block;width:1rem;height:1rem;border-radius:50%;border:4px solid var(--k)}
 .proj-note{max-width:var(--measure);margin:.2rem 0 1.1rem;font-size:1.02rem;line-height:1.65;color:var(--text)}
 .proj-note:empty{display:none}
-.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:.4rem}
-.pick button{font-family:var(--hand);font-weight:700;font-size:.95rem;line-height:1;padding:.55rem 1.05rem;border-radius:999px;border:2px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.pick button:hover{border-color:var(--accent2);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--accent2)}
-.pick button.active{background:var(--accent2);border-color:var(--accent2);color:#fff;box-shadow:3px 3px 0 var(--accent1-text)}
-.pick button:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin:.4rem 0 0 -.45rem}
+/* tabs are plain words; the active one is marked (see below) */
+.pick button,.hoop-key button{position:relative;font-family:var(--hand);font-weight:800;font-size:1.05rem;line-height:1;padding:.55rem .45rem;min-width:2.6em;text-align:center;border:0;background:none;color:var(--muted);cursor:pointer;transition:color .15s ease}
+.pick button:hover,.hoop-key button:hover{color:var(--text)}
+.pick button.active{color:var(--text)}
+.pick button:focus-visible,.hoop-key button:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
+/* the active tab / colour gets the same short tilted teal underline as the headings */
+.pick button::after,.hoop-key button::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity .15s ease;left:.45rem;right:.45rem;bottom:-.05rem;height:4px;border-radius:4px;background:var(--accent1-text);transform:rotate(-1.2deg)}
+.pick button.active::after,.hoop-key button[aria-pressed="true"]::after{opacity:1}
 .ktag[hidden]{display:none}
 /* the tabs on the left, the search box on the right of the same row */
 .pick-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:.4rem}
 .pick-row .pick{margin-top:0}
-.proj-search{font-family:var(--hand);font-size:.95rem;color:var(--text);background:var(--card-bg);border:2px solid var(--border);border-radius:999px;
-  padding:.5rem 1.1rem;width:min(100%,260px);outline:none;transition:border-color .15s}
+.proj-search{font-family:var(--hand);font-size:1rem;color:var(--text);background:transparent;border:0;border-bottom:2px solid var(--border);border-radius:0;
+  padding:.45rem .1rem;width:min(100%,240px);outline:none;transition:border-color .15s}
 .proj-search::placeholder{color:var(--muted)}
-.proj-search:focus{border-color:var(--accent2)}
+.proj-search:focus{border-bottom-color:var(--accent2)}
 @media (max-width:640px){.proj-search{width:100%}}
-.rings{margin-top:2.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.6rem 1.8rem}
-/* a tag hangs from its hoop: the hoop sits on the top-left corner and goes through the punched hole */
+.rings{margin-top:2.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2.8rem 2.4rem}
+/* no card: the photo is the object. The hoop hangs off its top-left corner, through a punched hole,
+   and the title and her line sit underneath in plain type. The whole thing is the link. */
 .ktag{position:relative;display:block;padding:30px 0 0 28px;text-decoration:none;color:var(--text);min-width:0}
-.hoop-slot{position:absolute;left:0;top:0;width:84px;height:84px;z-index:2;pointer-events:none;transition:transform .2s ease}
-.ktag:hover .hoop-slot,.ktag:focus-visible .hoop-slot{transform:translate(-2px,-2px)}
+.hoop-slot{position:absolute;left:0;top:0;width:84px;height:84px;z-index:2;pointer-events:none;transition:transform .25s ease}
 .hoop-slot svg{display:block;width:100%;height:100%}
-.ktag-card{position:relative;display:flex;flex-direction:column;gap:.7rem;height:100%;padding:.95rem 1rem 1.05rem;background:var(--card-bg);border:2px solid var(--accent2);border-radius:14px;box-shadow:4px 4px 0 var(--accent1-text);transition:transform .2s ease,box-shadow .2s ease}
-.ktag:hover .ktag-card,.ktag:focus-visible .ktag-card{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent1-text)}
-.ktag:focus-visible{outline:2px solid var(--accent3);outline-offset:4px;border-radius:14px}
-.ktag-name{display:flex;align-items:center;min-height:50px;padding-left:3.5rem;font-family:var(--display);font-weight:700;font-size:1.18rem;line-height:1.15}
-.ktag-img{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--border)}
-.ktag-img img{display:block;width:100%;height:100%;object-fit:cover}
-.ktag-desc{font-size:.9rem;line-height:1.5;color:var(--muted);flex:1}
-.ktag-go{font-weight:700;font-size:.92rem;color:var(--accent2)}
+.ktag-card{position:relative;display:flex;flex-direction:column;height:100%}
+/* the photo as a print, with a white border: .paper-print in /styles.css (lifts on hover) */
+.ktag-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.ktag:hover .hoop-slot,.ktag:focus-visible .hoop-slot{transform:translateY(-3px)}
+.ktag:focus-visible{outline:2px solid var(--accent3);outline-offset:6px}
+.ktag-name{display:block;margin-top:1rem;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.15;color:var(--text)}
+.ktag-desc{display:block;margin-top:.4rem;font-size:.92rem;line-height:1.5;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim-0,.anim-1,.anim-2,.anim-3,.anim-4{opacity:1}}
 </style>
 </head>
@@ -156,7 +157,7 @@
     return '<svg viewBox="0 0 84 84" aria-hidden="true"><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="84" height="84"><rect width="84" height="84" fill="#fff"/>'
       + '<polygon points="28,30 30,30 84,84 28,84"/>'                                          // the part behind the tag
       + '<circle cx="67.46" cy="67.46" r="7" fill="#fff"/></mask>'                             // ...but the ring shows all the way across the hole
-      + '<circle cx="67.46" cy="67.46" r="8" fill="var(--bg)" stroke="var(--accent2)" stroke-width="2"/>'   // the punched hole, centred on the ring
+      + '<circle cx="67.46" cy="67.46" r="8" fill="var(--bg)" stroke="rgba(35,39,48,.35)" stroke-width="1.5"/>'   // the punched hole, centred on the ring
       + '<g mask="url(#'+id+')">' + cols.map((c,i) =>
       '<circle cx="42" cy="42" r="'+R+'" fill="none" stroke="'+c+'" stroke-width="8"'
       + (n === 1 ? '' : ' stroke-dasharray="'+len.toFixed(2)+' '+(len*(cols.length-1)).toFixed(2)+'" stroke-dashoffset="'+(-i*len).toFixed(2)+'"')
@@ -165,10 +166,9 @@
   const card = p => '<a class="ktag" data-find="'+esc(p.find||"")+'" data-kind="'+esc(p.kind)+'"'+(p.participatory ? ' data-participatory' : '')+' data-made="'+esc((p.made||[]).join(" "))+'" href="'+esc(p.url)+'">'
       + '<span class="hoop-slot" title="'+esc((p.made||[]).join(", "))+'">'+hoop(p.made)+'</span>'
       + '<span class="ktag-card">'
-      + '<span class="ktag-name">'+esc(p.name)+'</span>'
-      + '<span class="ktag-img"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"/></span>'
+      + '<span class="ktag-img paper-print"><img src="'+esc(p.img)+'" alt="" loading="lazy"/></span>'
+      + '<span class="ktag-name paper-title">'+esc(p.name)+'</span>'
       + '<span class="ktag-desc">'+esc(p.desc)+'</span>'
-      + '<span class="ktag-go">open project →</span>'
       + '</span></a>';
   projects.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true, sensitivity:"base"}));
   projects.forEach(p => p.find = (p.name+" "+p.desc).toLowerCase());

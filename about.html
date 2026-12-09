@@ -31,29 +31,13 @@ p.body strong{color:var(--fg);font-weight:normal}
 p.body a{color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(63,167,150,.3);transition:border-color .2s}
 p.body a:hover{border-color:var(--accent2)}
 .about-section{margin-bottom:3.5rem}
-.worlds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem}
-.world-chip{background:var(--card-bg);border:1px solid var(--border);border-radius:3px;padding:.9rem 1.1rem;transition:border-color .2s,transform .2s}
-.world-chip:hover{transform:translateY(-3px);border-color:var(--wc,var(--accent2))}
-.world-chip .w-icon{font-size:1.4rem;display:block;margin-bottom:.3rem}
-.world-chip .w-name{font-family:var(--hand);font-size:1.05rem;font-weight:700;display:block;color:var(--wc,var(--fg))}
-.world-chip .w-note{font-family:var(--hand);font-size:.83rem;color:var(--muted);display:block;margin-top:.25rem;font-weight:300}
-.connect-section{padding:2rem;background:var(--card-bg);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
-.connect-text{font-family:var(--hand);font-size:1.3rem;line-height:1.45;font-weight:400}
-.connect-text span{color:var(--accent2)}
-.connect-btns{display:flex;gap:1rem;flex-wrap:wrap}
-@media(max-width:480px){.worlds-grid{grid-template-columns:1fr 1fr}.connect-section{flex-direction:column;align-items:flex-start}}
 /* ---- new paper look (matches the gallery pages): taped photo, bold pills, flat offset shadows ---- */
 .photo-taped{position:relative;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(35,39,48,.16);outline:1px solid var(--border);border-radius:3px;margin-top:10px}
 .photo-taped::before{content:'';position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:var(--accent3);opacity:.9;transform:rotate(3deg);z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .photo-taped .about-photo{border:0}
 .photo-caption{margin-top:1.3rem}
-.roles .tag{border-width:2px;font-weight:700;opacity:1;padding:.3rem .85rem}
 .section-label{color:var(--accent1-text);font-weight:800;font-size:.8rem}
 .section-label::after{background:var(--border)}
-.world-chip{border:2px solid var(--wc,var(--accent2));border-radius:12px;box-shadow:4px 4px 0 var(--wc,var(--accent2));transition:transform .2s ease,box-shadow .2s ease}
-.world-chip:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--wc,var(--accent2))}
-.world-chip .w-name{font-family:var(--display);font-weight:700}
-.world-chip .w-note{font-weight:400}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim-0,.anim-1,.anim-2,.anim-3,.anim-4,.anim-5{opacity:1}}
 /* ---- hoops + p5: the roles are one plain line; "the hoop has taken me to" is five spinning hoops ---- */
 .roles-line{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .65rem;margin-top:.55rem;font-weight:700;font-size:1rem;color:var(--muted)}

@@ -179,6 +179,30 @@ body.theme-paper .cta-ghost:hover{border-color:var(--accent2);color:var(--accent
 body.theme-paper .social-btn.insta{color:var(--accent1-text);border-color:var(--accent1-text)}
 body.theme-paper .social-btn.insta:hover{background:var(--accent1);color:#fff}
 
+/* ---- paper cards (theme-paper only) — spec: BRAND-GUIDELINES.md §6 "Cards, tabs and buttons".
+   .paper-card  = an info sheet: plain white paper, soft shadow, no border, square-ish corners.
+   .paper-print = a photo as a print: 9px white border + the same shadow. Put it on the box that
+                  holds the <img>; the title and one line sit underneath, outside it.
+   Clickable? Put the class on (or inside) the <a>: the sheet/print lifts 3px on hover and a
+   .paper-title inside the link turns purple. Keyboard focus = yellow outline, nothing after a click. */
+.theme-paper{
+  --paper-shadow:0 1px 2px rgba(35,39,48,.12),0 8px 18px rgba(35,39,48,.10);
+  --paper-shadow-up:0 2px 4px rgba(35,39,48,.12),0 14px 26px rgba(35,39,48,.14);
+}
+.theme-paper .paper-card{background:#fff;border:0;border-radius:2px;padding:16px 16px 18px;box-shadow:var(--paper-shadow)}
+.theme-paper .paper-print{display:block;background:#fff;border:0;border-radius:0;padding:9px;box-shadow:var(--paper-shadow)}
+.theme-paper .paper-print img,.theme-paper .paper-print video{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+.theme-paper .paper-card,.theme-paper .paper-print{transition:transform .25s ease,box-shadow .25s ease}
+.theme-paper a.paper-card:hover,.theme-paper a:hover .paper-print,.theme-paper a.paper-print:hover,
+.theme-paper a.paper-card:focus-visible,.theme-paper a:focus-visible .paper-print{transform:translateY(-3px);box-shadow:var(--paper-shadow-up)}
+/* a card that fades in (.anim-N) must not keep the animation's transform, or the hover lift can't happen */
+.theme-paper .paper-card[class*="anim-"]{opacity:1;animation-fill-mode:backwards}
+.theme-paper .paper-title{transition:color .15s ease}
+.theme-paper a:hover .paper-title,.theme-paper a.paper-card:hover .paper-title{color:var(--accent2)}
+.theme-paper a.paper-card:focus{outline:0}
+.theme-paper a.paper-card:focus-visible,.theme-paper a:has(> .paper-print):focus-visible{outline:2px solid var(--accent3);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.theme-paper .paper-card,.theme-paper .paper-print{transition:none}}
+
 /* inspin-knot mark + i-dot tittles (homepage hero) */
 .sf-mark{width:clamp(56px,8vw,84px);flex:0 0 auto;display:block;margin-bottom:.8rem}
 .logo .it{position:relative;display:inline-block}

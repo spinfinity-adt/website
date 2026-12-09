@@ -102,8 +102,8 @@
   :is(.grid,.stage) img.st.hl{transform:translate(-50%,-50%) rotate(calc(var(--r)*-2)) scale(1.45)!important;transition-delay:0s;z-index:2}
 
   /* the tooltip that reads a leaf in fit view */
-  .tip{position:fixed;z-index:30;left:0;top:0;width:min(290px,calc(100vw - 24px));padding:12px 14px 10px;background:var(--card-bg);
-    border:2px solid var(--accent2);border-radius:14px;box-shadow:0 5px 0 rgba(80,32,100,.2);pointer-events:none;
+  .tip{position:fixed;z-index:30;left:0;top:0;width:min(290px,calc(100vw - 24px));padding:12px 14px 10px;background:#fff;
+    border:0;border-radius:2px;box-shadow:var(--paper-shadow-up);pointer-events:none; /* a small paper note */
     opacity:0;translate:var(--tx,0) var(--ty,0);scale:.96;transform-origin:var(--to,left center);transition:opacity .15s ease,scale .18s ease}
   .tip.show{opacity:1;scale:1}
   .tip.pinned{pointer-events:auto}
@@ -122,7 +122,7 @@
   .insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding:6px 0 4px;align-items:start}
   /* three columns, packed: each card spans exactly its own height on 8px rows (fitInsights sets the spans) */
   @media (min-width:860px){.insights{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:8px;row-gap:0;grid-auto-flow:row dense}.insights .icard{margin-bottom:14px}}
-  .icard{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:12px 14px 12px}
+  /* each insight is a white sheet: .paper-card in /styles.css */
   .icard h3{margin:0 0 10px;font:700 1rem/1.2 var(--display);color:var(--text)}
   .irow{display:grid;grid-template-columns:44px minmax(0,1fr) 3.3em;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px dashed var(--border)}
   .irow:first-of-type{border-top:0}
@@ -402,7 +402,7 @@
       if(blank.length) rows.push({label:'Left blank',big:'',n:blank.length,units:'',blank:true});
       const pc=shares(rows.map(r=>r.n)),max=Math.max(...rows.filter(r=>!r.blank).map(r=>r.n));
       // one tile per answer: a single sticker, its share, its label
-      h+='<section class="icard"><h3>'+q.q+'</h3><div class="itiles one" style="--cols:'+rows.length+'">';
+      h+='<section class="icard paper-card"><h3>'+q.q+'</h3><div class="itiles one" style="--cols:'+rows.length+'">';
       rows.forEach((r,j)=>{
         h+='<div class="itile'+(r.n===max&&!r.blank?' top':'')+(r.blank||!r.big?' plain':'')+'" title="'+r.n+' of '+D.length+'">'+
            '<span class="ico">'+(r.big?'<img src="'+r.big+'" alt="">':'<i class="ph">'+(r.blank?'':'+')+'</i>')+'</span>'+

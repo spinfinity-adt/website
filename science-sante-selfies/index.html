@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/styles.css">
 <style>
-  /* Uses theme-paper from /styles.css. Same header, view pills and insight tiles as Oota Viz.
+  /* Uses theme-paper from /styles.css. Same header, view tabs and insight sheets as Oota Viz.
      Views: board (the p5 recreation), original (the recreation beside the photo), insights, make yours, legend.
      Hovering or tapping a face shows a small card beside it, as in Oota Viz. */
   .wrap{padding:0 clamp(1.2rem,4vw,3rem);max-width:1320px;margin:0 auto}
@@ -52,8 +52,8 @@
     box-shadow:0 2px 3px rgba(35,39,48,.10),0 10px 24px -12px rgba(35,39,48,.30)}
   #board canvas{display:block}
   /* the small card that reads a face (same as Oota Viz's tooltip) */
-  .tip{position:fixed;z-index:30;left:0;top:0;width:min(270px,calc(100vw - 24px));padding:10px 14px 8px;background:var(--card-bg);
-    border:2px solid var(--accent2);border-radius:14px;box-shadow:0 5px 0 rgba(80,32,100,.2);pointer-events:none;
+  .tip{position:fixed;z-index:30;left:0;top:0;width:min(270px,calc(100vw - 24px));padding:10px 14px 8px;background:#fff;
+    border:0;border-radius:2px;box-shadow:var(--paper-shadow-up);pointer-events:none; /* a small paper note */
     opacity:0;translate:var(--tx,0) var(--ty,0);scale:.96;transform-origin:var(--to,left center);transition:opacity .15s ease,scale .18s ease}
   .tip.show{opacity:1;scale:1}
   .trow{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:center;padding:4px 0;border-top:1px dashed var(--border)}
@@ -78,7 +78,7 @@
   /* ---------- insights (same tiles as Oota Viz) ---------- */
   .insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;padding:6px 0 4px;align-items:start}
   @media (min-width:860px){.insights{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .icard{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:12px 14px 14px}
+  /* each insight is a white sheet: .paper-card in /styles.css */
   .icard h3{margin:0 0 12px;font:700 1rem/1.2 var(--display);color:var(--text)}
   .itiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;row-gap:14px}
   .itile{box-sizing:border-box;min-width:0;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:0 3px}
@@ -113,12 +113,12 @@
 
   /* ---------- legend: the instruction sheet people filled in ---------- */
   .legend{margin:6px auto 4px;max-width:760px}
-  .legend img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:6px;background:var(--card-bg)}
+  .legend img{display:block;width:100%;height:auto;background:#fff;padding:9px;box-shadow:var(--paper-shadow)} /* a print */
 
   /* ---------- postcard: the printable card, sized to the screen, with a download (as on Hands of Vizchitra) ---------- */
   .pcard{margin:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:12px}
   .pcard img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(100svh - 300px);aspect-ratio:3/2;
-    border:1px solid var(--border);border-radius:6px;box-shadow:0 2px 3px rgba(35,39,48,.10),0 10px 24px -12px rgba(35,39,48,.30)}
+    background:#fff;padding:9px;box-shadow:var(--paper-shadow)} /* a print */
   .pcard .btn{justify-self:auto;text-decoration:none}
 
   /* ---------- context: credits beside the links to the other viz ---------- */
@@ -133,6 +133,37 @@
   .more a:hover{background:var(--accent2);color:var(--bg)}
   .more a:focus-visible{outline:2px solid var(--accent4);outline-offset:3px}
   @media (max-width:760px){.context{grid-template-columns:minmax(0,1fr)}}
+
+  /* ===== new look (2026-12): plain-word tabs with the heading underline; paper/print instead of boxes and pills ===== */
+  /* view tabs: plain words, the active one underlined */
+  .vb-views{gap:.2rem 1.1rem;align-items:center}
+  .vb-btn{position:relative;font-size:.98rem;font-weight:800;letter-spacing:0;color:var(--muted);background:none;border:0;border-radius:0;padding:.5rem .4rem}
+  .vb-btn:hover{color:var(--text);border:0}
+  .vb-btn.active{background:none;color:var(--text);border:0}
+  .vb-btn::after{content:'';position:absolute;left:.4rem;right:.4rem;bottom:-.05rem;height:4px;border-radius:4px;background:var(--accent1-text);transform:rotate(-1.2deg);opacity:0;transition:opacity .15s}
+  .vb-btn.active::after{opacity:1}
+  .vbi-ic{width:16px;height:16px}
+  /* insights: sheets of paper */
+  .insights{gap:22px}
+  /* buttons become words */
+  .btns{gap:22px}
+  .btn{height:auto;padding:.35rem .1rem;border:0;border-radius:0;background:none;color:var(--accent2);font-size:.95rem;
+    text-decoration:underline;text-decoration-color:var(--accent1-text);text-decoration-thickness:2px;text-underline-offset:5px}
+  .btn:hover{background:none;color:var(--text)}
+  /* the questions: a line to answer on */
+  .qs select{border:0;border-bottom:2px solid var(--border);border-radius:0;background:transparent;padding:6px 2px}
+  .qs select:focus{outline:0;border-bottom-color:var(--accent2)}
+  #maker{border-radius:2px}
+  #board{border-radius:2px}
+  /* other participatory viz: plain links, not pills */
+  .more{gap:8px 20px}
+  .more span{margin-right:0}
+  .more a{height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--accent2);
+    text-decoration:underline;text-decoration-color:var(--accent1-text);text-decoration-thickness:2px;text-underline-offset:4px}
+  .more a:hover{background:none;color:var(--text)}
+  /* the icon tab: no box around it after a click, only for keyboard focus */
+  .vb-btn:focus{outline:0}
+  .vb-btn:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
 </style>
 </head>
 <body class="theme-paper view-original">
@@ -374,7 +405,7 @@
       const rows=keys.map(v=>({v,n:D.filter(f=>f[q.k]===v).length,main:v in q.o})).filter(r=>r.main||r.n)
         .sort((a,b)=>(b.main-a.main)||(b.n-a.n));   // biggest share first; off-legend answers after the legend ones
       const pc=shares(rows.map(r=>r.n)),max=Math.max(...rows.filter(r=>r.main).map(r=>r.n));
-      h+='<section class="icard"><h3>'+q.q+'</h3><div class="itiles">';
+      h+='<section class="icard paper-card"><h3>'+q.q+'</h3><div class="itiles">';
       rows.forEach((r,j)=>{
         h+='<div class="itile'+(r.main&&r.n===max?' top':'')+(r.main?'':' plain')+'" title="'+r.n+' of '+D.length+'">'+
            '<span class="ico">'+icon(q.k,r.v)+'</span><span class="n">'+pc[j]+'%</span><span class="lb">'+esc(label(q,r.v)).replace(/\//g,'/<wbr>')+'</span></div>';
@@ -388,7 +419,7 @@
       ['Something turned or upside down',f=>!!(f.hatAngle||f.hatSpin||f.mouthAngle||f.faceAngle),'<img src="svg/educator_mortarboard.svg" alt="" style="transform:rotate(180deg)">'],
       ['Eyes off the legend',f=>!['small','big'].includes(f.eyes),eyeSVG('one eye')]
     ];
-    h+='<section class="icard"><h3>Off the legend</h3><div class="itiles">';
+    h+='<section class="icard paper-card"><h3>Off the legend</h3><div class="itiles">';
     for(const [lb,n,ic] of odd.map(([lb,test,ic])=>[lb,D.filter(test).length,ic]).sort((a,b)=>b[1]-a[1])){
       h+='<div class="itile" title="'+n+' of '+D.length+'"><span class="ico">'+ic+'</span><span class="n">'+n+'</span><span class="lb">'+lb+'</span></div>';}
     h+='</div></section>';

@@ -12,13 +12,10 @@
 .blog-title{font-family:var(--hand);font-size:clamp(2.5rem,8vw,5rem);font-weight:700;line-height:.95}
 .blog-title .inf{color:var(--accent1-text)}
 .blog-intro{font-family:var(--hand);font-size:clamp(1rem,1.9vw,1.15rem);line-height:1.75;color:var(--muted)}
-.sub-follow-btn{font-family:var(--hand);font-size:1.1rem;font-weight:700;text-decoration:none;padding:.5rem 1.3rem;border-radius:2px;background:var(--accent2);color:var(--bg);display:inline-block;transition:all .22s ease;align-self:flex-start}
-.sub-follow-btn:hover{transform:translateY(-2px) scale(1.03)}
 
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}
 
-.blog-card{text-decoration:none;color:var(--fg);background:var(--card-bg);border:1px solid var(--border);border-radius:4px;transition:all .25s ease;display:block}
-.blog-card:hover{border-color:var(--accent3);transform:translateY(-4px);box-shadow:0 0 0 1px var(--accent3)}
+.blog-card{text-decoration:none;color:var(--fg);display:block;padding:0} /* a white sheet: .paper-card in /styles.css */
 .blog-card-inner{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.7rem;height:100%}
 .blog-card-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 .blog-date{font-family:var(--hand);font-size:.82rem;color:var(--muted);font-weight:300}
@@ -28,7 +25,7 @@
 .blog-card-blurb{font-family:var(--hand);font-size:.93rem;color:var(--muted);line-height:1.6;flex:1}
 .blog-read-link{font-family:var(--hand);font-size:.95rem;color:var(--accent2);margin-top:.4rem;transition:letter-spacing .2s}
 
-.substack-cta{display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem;background:var(--card-bg);border:1px solid var(--border);border-left:3px solid var(--accent3);border-radius:4px;padding:2rem;margin-top:3rem}.substack-cta p{font-family:var(--hand);font-size:1.2rem;line-height:1.5;color:var(--fg);font-weight:400}.substack-cta p span{color:var(--accent2)}.sub-follow-btn{font-family:var(--hand);font-size:1.1rem;font-weight:700;text-decoration:none;padding:.5rem 1.3rem;border-radius:2px;background:var(--accent2);color:var(--bg);display:inline-block;transition:all .22s ease}.sub-follow-btn:hover{transform:translateY(-2px) scale(1.03)}.manifesto{margin:3.5rem 0;padding:2rem 2.2rem;border-left:3px solid var(--accent4);background:var(--card-bg);border-radius:0 4px 4px 0;max-width:680px}
+.manifesto{margin:3.5rem 0;padding:2rem 2.2rem;border-left:3px solid var(--accent4);background:var(--card-bg);border-radius:0 4px 4px 0;max-width:680px}
 .manifesto p{font-family:var(--hand);font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.8;color:var(--text)}
 .manifesto p em{color:var(--accent2);font-style:italic}
 
@@ -49,11 +46,8 @@
 .manifesto{position:relative;margin:14px 0 0;padding:2.2rem 1.9rem 1.7rem;max-width:560px;flex:1 1 380px;border:0;border-radius:3px;background:var(--card-bg);outline:1px solid var(--border);box-shadow:0 10px 22px rgba(35,39,48,.16);transform:rotate(1deg)}
 .manifesto::before{content:'';position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;background:var(--accent3);opacity:.9;transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .manifesto p{font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.75}
-.blog-grid{gap:1.8rem}
-.blog-card{border:2px solid var(--accent2);border-radius:12px;box-shadow:4px 4px 0 var(--accent1-text);transition:transform .2s ease,box-shadow .2s ease}
-.blog-card:hover{border-color:var(--accent2);transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--accent1-text)}
+.blog-grid{gap:22px}
 .blog-card-title{font-weight:700}
-.blog-card .tag{border-width:2px;font-weight:700;opacity:1}
 .blog-read-link{font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.anim-0,.anim-1,.anim-2,.anim-3,.anim-4,.anim-5{opacity:1}}
 /* ---- hoops + p5: no tag pills; every post gets a poi "flower" traced by a p5 sketch ---- */
@@ -96,7 +90,7 @@
     <p class="section-label anim-5">latest posts</p>
 
     <div class="blog-grid">
-      <a class="blog-card anim-3" href="https://spinfinity.substack.com/p/how-to-spin-pi" target="_blank" rel="noopener">
+      <a class="blog-card paper-card anim-3" href="https://spinfinity.substack.com/p/how-to-spin-pi" target="_blank" rel="noopener">
         <div class="blog-card-inner">
           <div class="blog-card-top"><div class="flower" data-petals="4" data-spin="anti" aria-hidden="true"></div><span class="blog-date">Mar 14, 2026</span></div>
           <h2 class="blog-card-title">How to Spin Pi</h2>
@@ -105,7 +99,7 @@
           <span class="blog-read-link">read on substack →</span>
         </div>
       </a>
-      <a class="blog-card anim-3" href="https://spinfinity.substack.com/p/mosaic-data-selfie" target="_blank" rel="noopener">
+      <a class="blog-card paper-card anim-3" href="https://spinfinity.substack.com/p/mosaic-data-selfie" target="_blank" rel="noopener">
         <div class="blog-card-inner">
           <div class="blog-card-top"><div class="flower" data-petals="5" data-spin="in" aria-hidden="true"></div><span class="blog-date">Feb 11, 2026</span></div>
           <h2 class="blog-card-title">Mosaic Data Selfie!</h2>
@@ -114,7 +108,7 @@
           <span class="blog-read-link">read on substack →</span>
         </div>
       </a>
-      <a class="blog-card anim-4" href="https://spinfinity.substack.com/p/hoopscotch-submarines-and-learning" target="_blank" rel="noopener">
+      <a class="blog-card paper-card anim-4" href="https://spinfinity.substack.com/p/hoopscotch-submarines-and-learning" target="_blank" rel="noopener">
         <div class="blog-card-inner">
           <div class="blog-card-top"><div class="flower" data-petals="6" data-spin="anti" aria-hidden="true"></div><span class="blog-date">Nov 10, 2025</span></div>
           <h2 class="blog-card-title">Hoopscotch, submarines and Learning Through Play!</h2>
@@ -122,7 +116,7 @@
           <span class="blog-read-link">read on substack →</span>
         </div>
       </a>
-      <a class="blog-card anim-4" href="https://spinfinity.substack.com/p/spinning-triangles-with-a-hula-hoop" target="_blank" rel="noopener">
+      <a class="blog-card paper-card anim-4" href="https://spinfinity.substack.com/p/spinning-triangles-with-a-hula-hoop" target="_blank" rel="noopener">
         <div class="blog-card-inner">
           <div class="blog-card-top"><div class="flower" data-petals="3" data-spin="anti" aria-hidden="true"></div><span class="blog-date">Nov 1, 2025</span></div>
           <h2 class="blog-card-title">Spinning triangles with a hula hoop and fire</h2>
@@ -131,7 +125,7 @@
           <span class="blog-read-link">read on substack →</span>
         </div>
       </a>
-      <a class="blog-card anim-5" href="https://spinfinity.substack.com/p/introducing-spinfinity" target="_blank" rel="noopener">
+      <a class="blog-card paper-card anim-5" href="https://spinfinity.substack.com/p/introducing-spinfinity" target="_blank" rel="noopener">
         <div class="blog-card-inner">
           <div class="blog-card-top"><div class="flower" data-petals="2" data-spin="in" aria-hidden="true"></div><span class="blog-date">Nov 12, 2024</span></div>
           <h2 class="blog-card-title">Introducing Spinfinity!</h2>
