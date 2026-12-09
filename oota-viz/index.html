@@ -201,6 +201,50 @@
   .more a:focus-visible{outline:2px solid var(--accent4);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){.track{animation:none}.belt{overflow-x:auto}}
 </style>
+<style id="idxtabs">
+/* index tabs: every view is a coloured divider tab. The active one rises and the
+   strip under the row takes its colour. Same colour for the same kind of view on every page. */
+.vb-views{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;border-bottom:5px solid var(--cur,#3FA796);transition:border-color .18s ease;margin-top:6px}
+.vb-views .vb-btn{position:relative;font-family:var(--hand);font-size:.86rem;font-weight:800;letter-spacing:0;padding:.55rem .95rem .45rem;border:0;border-radius:6px 6px 0 0;
+  background:var(--k,#e5e3db);color:var(--t,#232730);opacity:.78;transition:padding .18s ease,opacity .18s ease;display:inline-flex;align-items:center;gap:.35rem;line-height:1.1}
+.vb-views .vb-btn:hover{opacity:1;color:var(--t);border:0;background:var(--k)}
+.vb-views .vb-btn.active{background:var(--k);color:var(--t);border:0;opacity:1;padding-top:.85rem;padding-bottom:.6rem}
+.vb-views .vb-btn::after{display:none}
+.vb-views .vb-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* words, not icons */
+.vb-views .vbo-ic,.vb-views .vbi-ic{display:none}
+.vb-views .vbo-text,.vb-views .vbi-text,.vb-views .vbl-text{display:inline}
+.vb-views .vbl-q{display:none}
+/* one colour per kind of view */
+.vb-btn[data-view="original"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="scroll"],.vb-views .vb-btn:first-child{--k:#3FA796;--t:#04342C}
+.vb-btn[data-view="fit"],.vb-btn[data-view="board"]{--k:#502064;--t:#fff}
+.vb-btn[data-view="insights"]{--k:#F26A1B;--t:#fff}
+.vb-btn[data-view="make"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="postcard"]{--k:#8267BE;--t:#fff}
+.vb-views .vb-btn[data-view="legend"],.vb-views .vb-btn.vb-legend{--k:#232730;--t:#FBFBF8;margin-left:auto}
+/* Oota: title, then search and pause on the right, then the tabs as a full row */
+.ov-head .tools{display:contents}
+.ov-head{align-items:flex-end}
+.ov-head .vb-search{flex:0 1 auto;margin-left:auto}
+.ov-head .vb-search input{width:190px}
+.ov-head .vb-views{flex:1 0 100%}
+/* the postcard as its own view */
+body:not(.view-postcard) #pcview{display:none}
+body.view-postcard .vb-search{visibility:hidden}
+#pcview{margin-top:18px}
+#pcview .postcard{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#pcview .postcard img{max-width:900px}
+body:not(.view-legend) #lgview{display:none}
+body.view-legend .vb-search{visibility:hidden}
+#lgview{margin-top:18px}
+#lgview figure{margin:0;max-width:520px}
+#lgview img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:6px}
+.context{display:block}
+/* postcard and instruction sheet fill the column */
+#pcview .postcard img{max-width:none;width:100%}
+#lgview figure{max-width:none}
+</style>
 </head>
 <body class="theme-paper view-scroll">
 <div id="sf-nav-mount"></div>
@@ -223,6 +267,8 @@
         <button type="button" data-view="fit" class="vb-btn">fit</button>
         <button type="button" data-view="original" class="vb-btn">original</button>
         <button type="button" data-view="insights" class="vb-btn">insights</button>
+        <button type="button" data-view="postcard" class="vb-btn">postcard</button>
+        <button type="button" data-view="legend" class="vb-btn">how to read</button>
       </div>
     </div>
   </header>
@@ -237,17 +283,23 @@
   <div class="grid" id="fitGrid"></div>
   <div class="strips" id="strips"></div>
   <div class="insights" id="insights"></div>
-  <p class="hint" id="hint"><span id="count"></span> Data Thalis. Tap a leaf to read it.</p>
-
-  <section class="context">
+  <div id="lgview">
     <figure>
       <img src="img/instructions.jpg" width="1046" height="1474" loading="lazy" alt="The Oota Viz instruction sheet. Stamp your leaf on the paper, answer the questions and pick one visual element for each answer, then stick them all together to reveal your Data Thali. Pickle you like: cut mango, lemon, chilli or prawn. Chicken or egg. Role: mango lassi for Educator, rooh afza for Communicator, sol kadhi for Researcher, buttermilk for Enthusiast. Science Santes attended: one, two or three or more papads. Where you last practised science: rasam rice for public space, avial for lab, sambar for kitchen, curd rice for school. How your brain works: laddoo for orderly, payasam for somewhere in between, jalebi for chaos.">
     </figure>
-    <div class="context-text">
+  </div>
+  <div id="pcview">
       <figure class="postcard">
         <img src="postcard.webp" width="1800" height="1200" loading="lazy" alt="The Oota Viz postcard: all 45 Data Thalis on their leaf strips, with the sticker key for every question and a QR code to this page">
         <a class="pc-dl" href="postcard.png" download="oota-viz-postcard.png">download the postcard</a>
       </figure>
+  </div>
+  <p class="hint" id="hint"><span id="count"></span> Data Thalis. Tap a leaf to read it.</p>
+
+  <section class="context">
+
+    <div class="context-text">
+
 
       <div class="credit">
         <p>Participatory Data Viz Made for Mosaic #3</p>
@@ -465,13 +517,13 @@
   document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{
     pinned=false;tipOff();
     document.querySelectorAll('[data-view]').forEach(o=>o.classList.toggle('active',o===btn));
-    document.body.classList.remove('view-scroll','view-fit','view-original','view-insights');
+    document.body.classList.remove('view-scroll','view-fit','view-original','view-insights','view-postcard','view-legend');
     document.body.classList.add('view-'+btn.dataset.view);
     if(btn.dataset.view==='fit') fitCells();
     if(btn.dataset.view==='scroll') fitBelts();
     if(btn.dataset.view==='insights') fitInsights();
     if(searchEl.value)requestAnimationFrame(()=>runSearch(searchEl.value));
-    $('hint').innerHTML=btn.dataset.view==='original'?'The 12 strips as they were photographed.':btn.dataset.view==='insights'?'45 Data Thalis, counted by answer.':'<span id="count">45</span> Data Thalis. Tap a leaf to read it.';
+    $('hint').innerHTML=btn.dataset.view==='original'?'The 12 strips as they were photographed.':btn.dataset.view==='insights'?'45 Data Thalis, counted by answer.':btn.dataset.view==='postcard'?'The postcard, to print or share.':btn.dataset.view==='legend'?'The instruction sheet everyone followed.':'<span id="count">45</span> Data Thalis. Tap a leaf to read it.';
   }));
   // fit: size cells so all 45 leaves fill one screen
   function fitCells(){
@@ -516,5 +568,9 @@
 })();
 </script>
 <div id="sf-footer-mount"></div>
+<script>/* index tabs: the strip under the tabs takes the open view's colour */
+(function(){var v=document.querySelector('.vb-views');if(!v)return;
+  function cur(){var b=v.querySelector('.vb-btn.active');if(b)v.style.setProperty('--cur',getComputedStyle(b).getPropertyValue('--k'));}
+  v.addEventListener('click',function(){setTimeout(cur,0)});cur();setTimeout(cur,50);})();</script>
 </body>
 </html>

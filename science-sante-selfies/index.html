@@ -165,6 +165,40 @@
   .vb-btn:focus{outline:0}
   .vb-btn:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
 </style>
+<style id="idxtabs">
+/* index tabs: every view is a coloured divider tab. The active one rises and the
+   strip under the row takes its colour. Same colour for the same kind of view on every page. */
+.vb-views{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;border-bottom:5px solid var(--cur,#3FA796);transition:border-color .18s ease;margin-top:6px}
+.vb-views .vb-btn{position:relative;font-family:var(--hand);font-size:.86rem;font-weight:800;letter-spacing:0;padding:.55rem .95rem .45rem;border:0;border-radius:6px 6px 0 0;
+  background:var(--k,#e5e3db);color:var(--t,#232730);opacity:.78;transition:padding .18s ease,opacity .18s ease;display:inline-flex;align-items:center;gap:.35rem;line-height:1.1}
+.vb-views .vb-btn:hover{opacity:1;color:var(--t);border:0;background:var(--k)}
+.vb-views .vb-btn.active{background:var(--k);color:var(--t);border:0;opacity:1;padding-top:.85rem;padding-bottom:.6rem}
+.vb-views .vb-btn::after{display:none}
+.vb-views .vb-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* words, not icons */
+.vb-views .vbo-ic,.vb-views .vbi-ic{display:none}
+.vb-views .vbo-text,.vb-views .vbi-text,.vb-views .vbl-text{display:inline}
+.vb-views .vbl-q{display:none}
+/* one colour per kind of view */
+.vb-btn[data-view="original"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="scroll"],.vb-views .vb-btn:first-child{--k:#3FA796;--t:#04342C}
+.vb-btn[data-view="fit"],.vb-btn[data-view="board"]{--k:#502064;--t:#fff}
+.vb-btn[data-view="insights"]{--k:#F26A1B;--t:#fff}
+.vb-btn[data-view="make"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="postcard"]{--k:#8267BE;--t:#fff}
+.vb-views .vb-btn[data-view="legend"],.vb-views .vb-btn.vb-legend{--k:#232730;--t:#FBFBF8;margin-left:auto}
+.sf-head{row-gap:22px}
+/* the five face colours, and the gold of the hats for the legend */
+.vb-views .vb-btn[data-view="original"]{--k:#e36f25;--t:#fff}
+.vb-views .vb-btn[data-view="board"]{--k:#53abe0;--t:#0d2a3d}
+.vb-views .vb-btn[data-view="insights"]{--k:#f9dc4d;--t:#3d3000}
+.vb-views .vb-btn[data-view="make"]{--k:#4965af;--t:#fff}
+.vb-views .vb-btn[data-view="postcard"]{--k:#ec494a;--t:#fff}
+/* postcard and legend fill the column */
+.pcard img{width:100%;max-height:none}
+.legend{max-width:none}
+
+</style>
 </head>
 <body class="theme-paper view-original">
 <div id="sf-nav-mount"></div>
@@ -179,7 +213,7 @@
     <div class="vb-views" role="group" aria-label="View">
       <button type="button" data-view="original" class="vb-btn active">with original</button>
       <button type="button" data-view="board" class="vb-btn">code version</button>
-      <button type="button" data-view="insights" class="vb-btn vb-ins" aria-label="insights" title="insights"><svg class="vbi-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11V7h2.4v4zM4.8 11V2h2.4v9zM8.6 11V5H11v6z"/></svg></button>
+      <button type="button" data-view="insights" class="vb-btn vb-ins" aria-label="insights" title="insights"><svg class="vbi-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11V7h2.4v4zM4.8 11V2h2.4v9zM8.6 11V5H11v6z"/></svg><span class="vbi-text" aria-hidden="true">insights</span></button>
       <button type="button" data-view="make" class="vb-btn">make yours!</button>
       <button type="button" data-view="postcard" class="vb-btn">postcard</button>
       <button type="button" data-view="legend" class="vb-btn">legend</button>
@@ -483,5 +517,9 @@
 })();
 </script>
 <div id="sf-footer-mount"></div>
+<script>/* index tabs: the strip under the tabs takes the open view's colour */
+(function(){var v=document.querySelector('.vb-views');if(!v)return;
+  function cur(){var b=v.querySelector('.vb-btn.active');if(b)v.style.setProperty('--cur',getComputedStyle(b).getPropertyValue('--k'));}
+  v.addEventListener('click',function(){setTimeout(cur,0)});cur();setTimeout(cur,50);})();</script>
 </body>
 </html>

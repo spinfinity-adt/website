@@ -472,6 +472,48 @@
   .key:hover span,.key:focus-visible span{color:var(--accent2);}
   .key:focus-visible{outline:2px solid var(--accent2);outline-offset:4px;border-radius:4px;}
 </style>
+<style id="idxtabs">
+/* index tabs: every view is a coloured divider tab. The active one rises and the
+   strip under the row takes its colour. Same colour for the same kind of view on every page. */
+.vb-views{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;border-bottom:5px solid var(--cur,#3FA796);transition:border-color .18s ease;margin-top:6px}
+.vb-views .vb-btn{position:relative;font-family:var(--hand);font-size:.86rem;font-weight:800;letter-spacing:0;padding:.55rem .95rem .45rem;border:0;border-radius:6px 6px 0 0;
+  background:var(--k,#e5e3db);color:var(--t,#232730);opacity:.78;transition:padding .18s ease,opacity .18s ease;display:inline-flex;align-items:center;gap:.35rem;line-height:1.1}
+.vb-views .vb-btn:hover{opacity:1;color:var(--t);border:0;background:var(--k)}
+.vb-views .vb-btn.active{background:var(--k);color:var(--t);border:0;opacity:1;padding-top:.85rem;padding-bottom:.6rem}
+.vb-views .vb-btn::after{display:none}
+.vb-views .vb-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* words, not icons */
+.vb-views .vbo-ic,.vb-views .vbi-ic{display:none}
+.vb-views .vbo-text,.vb-views .vbi-text,.vb-views .vbl-text{display:inline}
+.vb-views .vbl-q{display:none}
+/* one colour per kind of view */
+.vb-btn[data-view="original"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="scroll"],.vb-views .vb-btn:first-child{--k:#3FA796;--t:#04342C}
+.vb-btn[data-view="fit"],.vb-btn[data-view="board"]{--k:#502064;--t:#fff}
+.vb-btn[data-view="insights"]{--k:#F26A1B;--t:#fff}
+.vb-btn[data-view="make"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="postcard"]{--k:#8267BE;--t:#fff}
+.vb-views .vb-btn[data-view="legend"],.vb-views .vb-btn.vb-legend{--k:#232730;--t:#FBFBF8;margin-left:auto}
+/* HoV: key on the left, search on the right, then the tabs as a full row */
+.hov-tools .viewbar{display:contents}
+.hov-tools .vb-search{margin-left:auto}
+.hov-tools .vb-search input,.hov-tools .vb-search input:focus{width:190px;padding:6px 15px}
+.vb-views .vb-btn.vb-legend{margin-left:auto}
+/* the five Vizchitra marker colours, and ink for how to read */
+.vb-views .vb-btn[data-view="scroll"]{--k:#3aa5e0;--t:#062a40}
+.vb-views .vb-btn[data-view="fit"]{--k:#f4e11e;--t:#3a3300}
+.vb-views .vb-btn[data-view="original"]{--k:#ff5bb0;--t:#45042a}
+.vb-views .vb-btn[data-view="insights"]{--k:#ff8a3d;--t:#3d1600}
+.vb-views .vb-btn[data-view="postcard"]{--k:#7ed957;--t:#123a05}
+.vb-views .vb-btn.vb-legend{--k:#232730;--t:#FBFBF8}
+/* her line moves under the piece, where the other two keep their credits */
+.hov-head .hov-tools{margin-top:18px}
+.hov-credit{padding:28px clamp(1.2rem,4vw,3rem) 56px;border-top:1px solid var(--border);margin-top:24px;font-size:.96rem;line-height:1.6;color:var(--muted)}
+.hov-credit a{color:var(--accent2)}
+/* the postcard fills the width */
+.hov-postcard img{width:100%;max-height:none}
+.hov-credit p{margin:0;max-width:70ch}
+</style>
 </head>
 <body class="theme-paper">
 <div id="sf-nav-mount"></div>
@@ -487,9 +529,6 @@
 <div class="hov-head">
 <header>
   <h1>Hands of <span class="n">Vizchitra</span></h1>
-  <p class="dek">My first participatory data viz, designed for
-    <a href="https://vizchitra.com/2025" target="_blank" rel="noopener">VizChitra 2025</a>.
-    Also check out <a href="/climate-stripes/">my talk</a> that year!</p>
 </header>
 
 <div class="hov-tools">
@@ -539,6 +578,12 @@
      marker glyphs land in the SVG. Glyph ids the scaffold looks for but can't
      find in the SVG are logged to the console as "Not found in SVG". -->
 
+
+<section class="hov-credit">
+  <p>My first participatory data viz, designed for
+    <a href="https://vizchitra.com/2025" target="_blank" rel="noopener">VizChitra 2025</a>.
+    Also check out <a href="/climate-stripes/">my talk</a> that year!</p>
+</section>
 
 <div id="lb"><span class="lbclose" id="lbclose">×</span><div class="lbcard" id="lbcard"></div></div>
 
@@ -2735,5 +2780,9 @@ if(location.hash==="#legend") openLegend();
 boot().then(()=>setView("scroll"));
 </script>
 <div id="sf-footer-mount"></div>
+<script>/* index tabs: the strip under the tabs takes the open view's colour */
+(function(){var v=document.querySelector('.vb-views');if(!v)return;
+  function cur(){var b=v.querySelector('.vb-btn.active');if(b)v.style.setProperty('--cur',getComputedStyle(b).getPropertyValue('--k'));}
+  v.addEventListener('click',function(){setTimeout(cur,0)});cur();setTimeout(cur,50);})();</script>
 </body>
 </html>
