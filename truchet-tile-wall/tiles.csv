@@ -1,0 +1,84 @@
+name,row,col,ai,top,bottom,bottom_fill,straight,squiggly,flipped,special,confidence,notes
+Aishwarya,1,3,yay,lime+pink,art,,,,no,,high,
+Stuthi,1,4,nay,pink,art,lime,,,no,,medium,Bottom disc also highlighted lime
+Greeshma,1,5,yay,pink+lime,art,,,,yes,,high,
+Milovate,1,6,nay,pink+lime+orange,none,lime,,,no,,low,"bottom disc decorated, no lines"
+Anurag,1,7,nay,pink,art,,,,no,,high,
+Sloth,1,8,yay,pink,art,,,,no,,medium,
+Paper Crane Lab,1,9,nay,pink+lime+orange,art,,,,no,,high,
+aspizu,1,12,nay,lime,none,pink,,,no,,low,Both discs coloured; lime disc read as top
+Suprita,2,2,yay,lime,art,pink,,,no,,high,
+Rashika,2,3,nay,pink+lime,art,,,,yes,,medium,
+Ayushman,2,4,yay,pink,none,,,,no,stripes,checked,"Bottom disc: alternating pink, lime and blank stripes"
+Pranita,2,5,nay,lime+orange,art,,,,no,,medium,Name not certain; going with Pranita
+Nithya,2,6,yay,lime,art,,,,no,,high,
+Arun Mozhi,2,7,yay,pink+lime,tech,,,,no,,high,
+Vedant,2,8,yay,none,art,,,,no,,medium,Both discs drawn with pen squiggles
+अभिनय,2,9,yay,pink+lime,none,,,,no,spirals,checked,"Name in Hindi. Both discs: spiral, pink outside, lime inside"
+Shravani,2,10,yay,lime,art,,,,no,,high,
+Simar,2,11,nay,pink+lime,tech,,,,yes,,medium,
+Anusha,2,12,yay,lime+pink,art,,,,no,,high,
+Sriharshitha,3,1,yay,lime+orange,tech,,,,no,,high,Orange used as an accent
+Chinmayee,3,2,nay,lime,art,,,,no,,high,
+Haasini C,3,3,yay,lime+pink,art,,,,no,,medium,
+Jashvi,3,4,nay,lime+orange+pink,tech,,,,no,twice,low,"Name written twice, in two orientations"
+Ai,3,5,yay,lime,none,lime,,,no,,low,Both discs lime
+Aditi,3,6,nay,lime+pink,tech,,,,no,,high,
+Radz,3,7,nay,lime,art,,,,no,,high,
+Arko,3,8,yay,orange+lime,art,,,,no,,medium,Mostly orange
+Adit,3,9,yay,pink+lime,art,,,,no,,high,
+Samruddhi,3,10,nay,lime,tech,,,,yes,,high,
+?,3,11,yay,pink+lime,tech,,,,no,ambigram,medium,"Ambigram, to decode"
+Dnyaneshwari,3,12,nay,lime,art,,,,yes,,high,
+Aravind S.,4,2,nay,lime+pink,tech,,,,no,,high,
+Akanksha,4,3,nay,pink+lime,mix,,,,yes,,medium,
+S…,4,4,yay,lime,mix,,,,yes,,medium,Signature starting with S
+Aksa,4,5,nay,pink,art,lime,,,yes,,low,Both discs coloured
+Unnati,4,6,yay,lime,none,,,,no,,medium,Bottom disc empty
+Satyam Sharma,4,7,nay,lime,none,pink,,,no,,low,Both discs coloured
+Siya,4,8,yay,lime+pink,mix,,,,no,,medium,
+Vivek Nair,4,9,nay,pink,art,lime,,,no,,medium,
+Ananda,4,10,nay,pink,tech,,,,no,,medium,
+Litralson,4,11,nay,pink+lime,mix,lime,,,no,,low,Both discs coloured with lines
+Himadri,4,12,nay,lime+pink,art,,,,no,,high,
+Tejaswini,5,2,yay,lime+pink,art,,,,yes,,high,
+Shashi,5,3,yay,lime,tech,,,,no,,high,
+Rohit,5,4,nay,lime,tech,,,,no,,high,
+Anoushka,5,5,yay,lime,art,,,,no,,medium,
+Gauri,5,6,nay,lime+orange,art,,,,no,,high,
+Saumya,5,7,yay,pink,tech,,,,no,,high,
+Jagrut,5,8,yay,lime,art,,,,no,,medium,
+Srajan,5,9,yay,pink,art,,,,yes,,medium,
+Aditi Juneja,5,10,yay,lime,mix,,7,2,no,,checked,"7 straight, 2 wiggly"
+Vedant,5,11,nay,lime,art,,,,no,wave,checked,One big wave in the bottom disc
+Sujit Joshi,6,2,yay,lime+orange,art,,,,no,,high,
+Raiha,6,3,yay,pink,tech,,,,no,,medium,
+Hari,6,4,nay,lime,mix,,,,no,,medium,
+Manal,6,5,yay,pink+lime,art,,,,no,,high,
+Sanjana,6,6,nay,lime+orange+pink,art,,,,no,,medium,
+Aditi,6,7,yay,lime+orange+pink,art,,,,no,,medium,
+Joe Sujin,6,8,yay,pink+lime,tech,,,,no,,medium,Zigzags counted as straight
+Tanvi Kumar,6,9,nay,pink+lime,tech,,,,no,,high,
+Jesu,6,10,yay,lime,art,,,,no,,high,
+Arun,6,11,nay,lime,none,pink,,,no,,low,Both discs coloured
+Niraj,6,12,yay,pink,art,,,,yes,,high,
+Cvam,7,3,yay,pink,tech,,,,no,,medium,
+?,7,4,yay,pink,mix,,,,yes,,low,No name visible
+Iniya,7,5,nay,lime+pink,mix,pink+lime,,,no,,low,Both discs coloured with lines
+Medha,7,6,yay,pink,art,lime,,,yes,,medium,
+Siddhesh,7,7,nay,orange,art,,,,no,,high,Orange is not in the key
+Poorvesh,7,8,yay,pink,tech,,,,yes,,medium,
+Anusheel,7,9,yay,pink,mix,,,,yes,,medium,
+Priti,7,10,yay,lime+orange,art,,,,no,,high,
+Abdurrahman,7,11,yay,pink,tech,,,,no,,high,
+Shivani,7,12,yay,lime+pink+orange,tech,,,,no,,high,
+Mrityunjay,8,3,yay,lime,art,pink,,,no,,high,
+Aabhas,8,4,nay,lime,art,pink,,,no,,medium,
+Rayan.sh,8,5,yay,lime+pink,mix,,,,no,,medium,
+Rohan Pawar,8,6,nay,pink,tech,,,,no,,high,
+Vandan,8,7,yay,lime+pink,tech,,,,yes,,high,
+Shanthala M.,8,8,yay,lime+pink+orange,art,,,,no,,high,
+Palak,8,9,nay,pink,tech,,,,no,petals,checked,Top fill drawn like flower petals
+Nikhil,8,10,yay,pink,art,lime,,,no,,low,Both discs coloured
+Antariksh,8,11,yay,lime,none,pink,,,no,heart,checked,"Heart on the lime top disc; pink bottom, no lines"
+Shreesha,9,7,nay,pink+orange,tech,,,,no,,medium,

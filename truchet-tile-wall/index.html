@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truchet-tile-wall.js — Spinfinity</title>
+<meta name="description" content="Designed for Processing Community Day Bangalore in October 2026.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<!-- for the one name written in Devanagari -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700&display=swap">
+<style>
+  /* Aditi's handwriting font, used only for the names on the tiles (tiles.js) */
+  @font-face{font-family:'babyjorl';src:url('/fonts/babyjorl-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+  /* Uses theme-paper from /styles.css. Same layout as the other participatory viz pages (BRAND-GUIDELINES §6):
+     bold paper heading, search on the right, one row of index tabs, the piece, the hint, then credits.
+     Views: original (the redrawn wall beside the photo), code version, insights, make yours, legend.
+     The tiles are drawn by tiles.js from tiles.csv. Hover or tap a tile to read it. */
+  .wrap{padding:0 clamp(1.2rem,4vw,3rem);max-width:1320px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  .sf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;padding:32px 0 18px}
+  .sf-head h1{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,4.3vw,2.85rem);line-height:1.04;
+    letter-spacing:-.018em;margin:0;color:var(--text);overflow-wrap:anywhere}
+  .sf-head h1 .n{color:var(--accent2)}
+  .dek{margin:.6rem 0 0;font-size:1rem;line-height:1.55;color:var(--muted)}
+  .tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+  /* ---------- name search: a single line to write on ---------- */
+  .sf-head{row-gap:22px}
+  .sf-head .tools{display:contents}               /* search sits on the heading line, the tabs get a row of their own */
+  .vb-search{position:relative;display:flex;align-items:center;margin-left:auto;flex:0 1 auto}
+  .vb-search input{font:600 .95rem/1.2 var(--hand);color:var(--text);background:transparent;border:0;border-bottom:2px solid var(--border);
+    border-radius:0;padding:.45rem .1rem;width:200px;outline:none;transition:border-color .15s}
+  .vb-search input::placeholder{color:var(--muted)}
+  .vb-search input:focus{border-bottom-color:var(--accent2)}
+  .search-count{font-family:var(--hand);font-size:11px;color:var(--muted);position:absolute;top:calc(100% + 4px);right:2px;white-space:nowrap}
+  body:not(.view-board):not(.view-original) .vb-search{visibility:hidden}
+  .hint{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+  @media (max-width:760px){
+    .vb-search{flex:1 1 100%;margin-left:0}
+    .vb-search input{width:100%}
+    body:not(.view-board):not(.view-original) .vb-search{display:none}
+  }
+
+  body:not(.view-board):not(.view-original) #boardView{display:none}
+  body:not(.view-original) #original{display:none}
+  /* columns in proportion to each one's shape, so the wall and the photo come out the same height
+     (drawing 1320×1020, photo 1080×1230) */
+  body.view-original .board-view{grid-template-columns:minmax(0,129fr) minmax(0,88fr)}
+  body:not(.view-insights) #insights{display:none}
+  body:not(.view-make) #make{display:none}
+  body:not(.view-legend) #legend{display:none}
+  body:not(.view-postcard) #postcard{display:none}
+
+  /* ---------- the wall ---------- */
+  .board-view{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(20px,3vw,44px);align-items:start;padding:6px 0 4px}
+  body.view-board #board{width:min(100%,max(480px,calc((100svh - 300px)*1.294)))}
+  body.view-original #board{width:100%}
+  #board{position:relative;border-radius:2px;overflow:hidden;background:#f3f1ea;box-shadow:var(--paper-shadow)}
+  #board canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+  /* code version: the card that reads a tile sits in its own column beside the wall, so it never covers tiles */
+  #side{display:none}
+  body.view-board .board-view{grid-template-columns:minmax(0,1fr) 270px;justify-items:stretch;align-items:start}
+  body.view-board #board{justify-self:center}
+  body.view-board #side{display:block;position:sticky;top:16px;min-height:1px}
+  #side .tip{position:static;translate:none;width:auto;transform-origin:center top}
+  @media (max-width:860px){body.view-board .board-view{grid-template-columns:minmax(0,1fr)}body.view-board #side{position:static}}
+  @media (max-width:760px){body.view-original .board-view{grid-template-columns:minmax(0,1fr)}}
+
+  /* the photo of the real wall: a print (.paper-print in /styles.css) */
+  .photo{margin:0;width:100%;box-sizing:border-box}
+  .photo img{height:auto}
+
+  /* ---------- the card that reads a tile ---------- */
+  .tip{position:fixed;z-index:30;left:0;top:0;width:min(280px,calc(100vw - 24px));padding:10px 14px 8px;background:#fff;
+    border:0;border-radius:2px;box-shadow:var(--paper-shadow-up);pointer-events:none; /* a small paper note */
+    opacity:0;translate:var(--tx,0) var(--ty,0);scale:.96;transform-origin:var(--to,left center);transition:opacity .15s ease,scale .18s ease}
+  .tip.show{opacity:1;scale:1}
+  .tip h3{margin:0 0 4px;font:700 1.05rem/1.2 var(--display);color:var(--text)}
+  .trow{display:grid;grid-template-columns:36px 1fr;gap:9px;align-items:center;padding:4px 0;border-top:1px dashed var(--border)}
+  .trow:first-of-type{border-top:0}
+  .trow .ic{display:flex;justify-content:center;align-items:center;height:32px}
+  .trow .ic canvas,.trow .ic svg{display:block;width:32px;height:32px}
+  .trow b{display:block;font-size:.9rem;line-height:1.2}
+  .trow small{display:block;font-size:.74rem;line-height:1.25;color:var(--muted)}
+  .extras{margin:6px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted);font-style:italic}
+
+  /* ---------- insights ---------- */
+  .insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding:8px 0 4px;align-items:start}
+  @media (min-width:860px){.insights{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  /* each insight is a white sheet: .paper-card in /styles.css */
+  .icard h3{margin:0 0 12px;font:700 1rem/1.2 var(--display);color:var(--text)}
+  .icard .note{margin:10px 0 0;font-size:.74rem;line-height:1.35;color:var(--muted)}
+  .itiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;row-gap:14px}
+  .itile{box-sizing:border-box;min-width:0;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:0 3px}
+  .itile .ico{display:flex;align-items:center;justify-content:center;height:56px;margin-bottom:4px}
+  .itile .ico canvas,.itile .ico svg{display:block;width:48px;height:48px}
+  .itile .n{font:700 1.1rem/1 var(--display);color:var(--accent2)}
+  .itile.top .n{color:var(--accent1-text)}
+  .itile .lb{font-size:.68rem;font-weight:600;line-height:1.15;color:var(--muted)}
+  .itile.plain .n{color:var(--muted)}
+  body.view-insights .itile .ico>*{animation:pop .4s cubic-bezier(.3,1.6,.5,1) backwards}
+  @keyframes pop{from{transform:scale(0) rotate(-30deg)}}
+  @media (prefers-reduced-motion:reduce){body.view-insights .itile .ico>*{animation:none}}
+
+  /* ---------- make yours: one tile, four questions ---------- */
+  .make{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding:10px 0 4px}
+  #maker{display:flex;justify-content:center;align-items:center;border-radius:2px;background:#f3f1ea;padding:clamp(16px,3vw,36px)}
+  #maker canvas{display:block;box-shadow:var(--paper-shadow)}
+  .qs{display:grid;gap:16px}
+  .qs .q{display:block;font:700 1rem/1.2 var(--display);color:var(--text);margin-bottom:6px}
+  .qs input[type=text]{font:600 .95rem/1.2 var(--hand);color:var(--text);background:transparent;border:0;border-bottom:2px solid var(--border);
+    border-radius:0;padding:6px 2px;width:100%;max-width:440px;box-sizing:border-box}
+  .qs input[type=text]:focus{outline:0;border-bottom-color:var(--accent2)}
+  /* choices are plain words: the chosen ones are ink with the tilted teal underline */
+  .pick{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+  .pick label{position:relative;cursor:pointer}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick span{position:relative;display:inline-block;font:800 .95rem/1 var(--hand);color:var(--muted);padding:.5rem .4rem;transition:color .15s}
+  .pick span::after{content:'';position:absolute;left:.4rem;right:.4rem;bottom:-.05rem;height:4px;border-radius:4px;background:var(--accent1-text);
+    transform:rotate(-1.2deg);opacity:0;transition:opacity .15s}
+  .pick label:hover span{color:var(--text)}
+  .pick input:checked+span{color:var(--text)}
+  .pick input:checked+span::after{opacity:1}
+  .pick input:focus-visible+span{outline:2px solid var(--accent3);outline-offset:2px}
+  .slide{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;max-width:440px;font:700 .85rem/1 var(--hand);color:var(--muted)}
+  .slide input{accent-color:var(--accent2);width:100%}
+  /* buttons are words */
+  .btn{justify-self:start;background:none;border:0;border-radius:0;padding:.35rem .1rem;color:var(--accent2);font:700 .95rem/1.2 var(--hand);cursor:pointer;
+    text-decoration:underline;text-decoration-color:var(--accent1-text);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .15s}
+  .btn:hover{color:var(--text)}
+  .btn:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
+  .btns{display:flex;flex-wrap:wrap;gap:22px}
+  @media (max-width:760px){.make{grid-template-columns:minmax(0,1fr)}}
+
+  /* ---------- legend: the five steps from the poster ---------- */
+  .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:8px 0 4px}
+  /* each step is a white sheet: .paper-card in /styles.css */
+  .step{padding:16px 18px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+  .step .no{font:700 2.4rem/0.9 var(--display);color:var(--accent2)}
+  .step h3{margin:0;font:700 1.08rem/1.2 var(--display);color:var(--text);align-self:center}
+  .step p{grid-column:2;margin:2px 0 0;font-size:.92rem;line-height:1.45;color:var(--muted)}
+  .step .ex{grid-column:2;display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}
+  .step figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .step figure canvas,.step figure svg{display:block}
+  .step figcaption{font:700 .8rem/1.2 var(--hand);color:var(--text);text-align:center}
+  .step.wide{grid-column:1/-1}
+  .step .go{grid-column:2;margin:10px 0 0;font:700 .95rem/1.3 var(--hand);color:var(--accent2)}
+  @media (max-width:760px){.legend{grid-template-columns:minmax(0,1fr)}.step .ex{gap:12px}}
+
+  /* ---------- postcard: the printable card, filling the column, with a download (as on Science Sante Selfies) ---------- */
+  .pcard{margin:8px 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .pcard img{display:block;width:100%;height:auto;box-sizing:border-box;background:#fff;padding:9px;box-shadow:var(--paper-shadow)} /* a print */
+  .pcard .btn{text-decoration-line:underline}
+
+  /* ---------- context ---------- */
+  .context{margin-top:44px;padding:28px 0 56px;border-top:1px solid var(--border);
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,4vw,56px);align-items:center}
+  .credit{font-size:.96rem;line-height:1.6;color:var(--muted);max-width:70ch}
+  .credit p{margin:0 0 .4rem}
+  /* other participatory viz: plain links, not pills */
+  .more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:.92rem;color:var(--muted)}
+  .more a{color:var(--accent2);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent1-text);
+    text-decoration-thickness:2px;text-underline-offset:4px;transition:color .15s ease}
+  .more a:hover{color:var(--text)}
+  .more a:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
+  @media (max-width:760px){.context{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style id="idxtabs">
+/* index tabs: every view is a coloured divider tab. The active one rises and the
+   strip under the row takes its colour. Same colour for the same kind of view on every page. */
+.vb-views{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;border-bottom:5px solid var(--cur,#3FA796);transition:border-color .18s ease;margin-top:6px}
+.vb-views .vb-btn{position:relative;font-family:var(--hand);font-size:.86rem;font-weight:800;letter-spacing:0;padding:.55rem .95rem .45rem;border:0;border-radius:6px 6px 0 0;
+  background:var(--k,#e5e3db);color:var(--t,#232730);opacity:.78;transition:padding .18s ease,opacity .18s ease;display:inline-flex;align-items:center;gap:.35rem;line-height:1.1}
+.vb-views .vb-btn:hover{opacity:1;color:var(--t);border:0;background:var(--k)}
+.vb-views .vb-btn.active{background:var(--k);color:var(--t);border:0;opacity:1;padding-top:.85rem;padding-bottom:.6rem}
+.vb-views .vb-btn::after{display:none}
+.vb-views .vb-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* words, not icons */
+.vb-views .vbo-ic,.vb-views .vbi-ic{display:none}
+.vb-views .vbo-text,.vb-views .vbi-text,.vb-views .vbl-text{display:inline}
+.vb-views .vbl-q{display:none}
+/* one colour per kind of view */
+.vb-btn[data-view="original"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="scroll"],.vb-views .vb-btn:first-child{--k:#3FA796;--t:#04342C}
+.vb-btn[data-view="fit"],.vb-btn[data-view="board"]{--k:#502064;--t:#fff}
+.vb-btn[data-view="insights"]{--k:#F26A1B;--t:#fff}
+.vb-btn[data-view="make"]{--k:#FFBD35;--t:#412402}
+.vb-btn[data-view="postcard"]{--k:#8267BE;--t:#fff}
+.vb-views .vb-btn[data-view="legend"],.vb-views .vb-btn.vb-legend{--k:#232730;--t:#FBFBF8;margin-left:auto}
+.vb-btn{cursor:pointer}
+/* only the three highlighter colours from the tiles, in turn: yellow, pink, orange; the legend in pen ink.
+   Every tab's text passes AA on its colour (yellow 9.7, pink 5.8, orange 7.2 : 1) */
+.vb-views .vb-btn[data-view="original"]{--k:#ffe600;--t:#3d3500}
+.vb-views .vb-btn[data-view="board"]{--k:#ff5f9c;--t:#3d0a20}
+.vb-views .vb-btn[data-view="insights"]{--k:#ff982d;--t:#3d1c00}
+.vb-views .vb-btn[data-view="make"]{--k:#ffe600;--t:#3d3500}
+.vb-views .vb-btn[data-view="postcard"]{--k:#ff5f9c;--t:#3d0a20}
+</style>
+</head>
+<body class="theme-paper view-original">
+<div id="sf-nav-mount"></div>
+<script src="/nav.js"></script>
+
+<div class="wrap">
+  <header class="sf-head">
+    <div>
+      <h1>Truchet-tile-<span class="n">wall.js</span></h1>
+      <p class="dek">Designed for Processing Community Day Bangalore in October 2026.</p>
+    </div>
+    <div class="tools">
+      <div class="vb-search">
+        <input type="search" id="q" placeholder="find a name" aria-label="Find a name on the wall" autocomplete="off">
+        <span class="search-count" id="qCount"></span>
+      </div>
+      <div class="vb-views" role="group" aria-label="View">
+        <button type="button" data-view="original" class="vb-btn active">with original</button>
+        <button type="button" data-view="board" class="vb-btn">code version</button>
+        <button type="button" data-view="insights" class="vb-btn vb-ins" aria-label="insights" title="insights"><svg class="vbi-ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11V7h2.4v4zM4.8 11V2h2.4v9zM8.6 11V5H11v6z"/></svg><span class="vbi-text" aria-hidden="true">insights</span></button>
+        <button type="button" data-view="make" class="vb-btn">make yours!</button>
+        <button type="button" data-view="postcard" class="vb-btn">postcard</button>
+        <button type="button" data-view="legend" class="vb-btn">legend</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="board-view" id="boardView">
+    <div id="board"><canvas id="wall" role="img" aria-label="The wall of arc Truchet tiles, redrawn from the tile data"></canvas></div>
+    <aside id="side" aria-live="polite"></aside>
+    <figure class="photo paper-print" id="original">
+      <img src="img/board.jpg" width="1080" height="1230" loading="lazy" alt="Photo of the finished wall: about eighty arc Truchet tiles stuck edge to edge on a gridded board, with lime and pink highlighter, pen lines and names, joining into waves and circles">
+    </figure>
+  </div>
+
+  <div class="insights" id="insights"></div>
+
+  <div class="make" id="make">
+    <div id="maker"></div>
+    <div class="qs" id="qs">
+      <label><span class="q">Write your name</span><input type="text" id="mName" value="" placeholder="your name" maxlength="24"></label>
+      <div><span class="q">AI in creative coding - yay or nay?</span>
+        <div class="pick"><label><input type="radio" name="mAi" value="yay" checked><span>AI - yay</span></label><label><input type="radio" name="mAi" value="nay"><span>AI - nay</span></label></div></div>
+      <div><span class="q">Why are you here?</span>
+        <div class="pick"><label><input type="checkbox" id="mLearn" checked><span>to learn</span></label><label><input type="checkbox" id="mMeet"><span>to meet people</span></label></div></div>
+      <div><span class="q">More art or more tech?</span>
+        <div class="slide"><span>art</span><input type="range" id="mTech" min="0" max="7" value="3" aria-label="How many straight lines, out of seven"><span>tech</span></div></div>
+      <div class="btns">
+        <button type="button" class="btn" id="shuffle">shuffle</button>
+        <button type="button" class="btn" id="saveImg">save image</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <figure class="pcard" id="postcard">
+    <img src="postcard.webp" width="1800" height="1200" loading="lazy" alt="The Truchet-tile-wall.js postcard: all 83 tiles on the wall, with the four questions and their answers, and a QR code to this page">
+    <a class="btn" href="postcard.png" download="truchet-tile-wall-postcard.png">download the postcard</a>
+  </figure>
+
+  <p class="hint" id="hint">The wall as it was photographed, beside the redrawn version.</p>
+
+  <section class="context">
+    <div class="credit">
+      <p>Participatory Data Viz Made for Processing Community Day Bangalore</p>
+      <p>By Aditi Bhat</p>
+    </div>
+    <nav class="more" aria-label="Other participatory data viz">
+      <span>More participatory data viz</span>
+      <a href="/hands-of-vizchitra/">Hands of Vizchitra</a>
+      <a href="/science-sante-selfies/">Science Sante Selfies</a>
+      <a href="/oota-viz/">Oota Viz</a>
+      <a href="/indiafoss2026/">FOSS Contribution Chart</a>
+      <a href="/mosaic-data-viz/">Mosaic Data Viz</a>
+    </nav>
+  </section>
+</div>
+
+<div class="tip" id="tip" role="tooltip" aria-live="polite"></div>
+<script src="tiles.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // ---------- the questions, in the poster's words ----------
+  const Q_AI='AI in creative coding - yay or nay?',Q_WHY='Why are you here?',Q_ART='More art or more tech?',Q_P5='What is your relationship with p5.js?';
+  const P5={first:'first time',learning:'learning it',hobbyist:'hobbyist',professional:'professional'};
+  // the board is split into four corners: rows 1–5 on top, columns 1–7 on the left
+  const corner=t=>(t.row<=5?(t.col<=7?'first':'learning'):(t.col<=7?'hobbyist':'professional'));
+  const why=t=>{const c=TW.colours(t.top),l=c.includes('lime'),p=c.includes('pink');return l&&p?'both':l?'learn':p?'meet':'other';};
+  const WHY={learn:'to learn',meet:'to meet people',both:'to learn and to meet people',other:'neither colour'};
+  const ART={art:'art',tech:'tech',mix:'a mix of art and tech',none:'no pen lines'};
+  const artOf=t=>(t.special==='wave'?'art':(+t.straight&&+t.squiggly)?'mix':t.bottom);
+
+  // ---------- data: tiles.csv ----------
+  function parseCSV(txt){
+    const rows=[];let row=[],f='',q=false;
+    for(let i=0;i<txt.length;i++){
+      const c=txt[i];
+      if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+      else if(c==='"')q=true;
+      else if(c===','){row.push(f);f='';}
+      else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}
+      else if(c!=='\r')f+=c;
+    }
+    if(f||row.length){row.push(f);rows.push(row);}
+    const head=rows.shift();
+    return rows.filter(r=>r.length>1).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]||'');o.row=+o.row;o.col=+o.col;return o;});
+  }
+  let TILES=[];
+  fetch('tiles.csv').then(r=>r.text()).then(txt=>{
+    TILES=parseCSV(txt);
+    sizeWall();insights();legend();buildMaker();
+    // redraw once the fonts have arrived, so the names come out in Nunito
+    Promise.all([TW.load('img/'),document.fonts.load('20px babyjorl'),document.fonts.load('700 20px Nunito'),document.fonts.load('700 20px "Noto Sans Devanagari"','अभिनय')]).catch(()=>{}).then(()=>{drawWall();insights();legend();drawMine();});
+  });
+
+  // ---------- the wall ----------
+  const S=100,M=58,COLS=12,ROWS=9,W=COLS*S+2*M,H=ROWS*S+2*M;   // drawing units: one tile is 100
+  const wall=$('wall'),wctx=wall.getContext('2d');
+  let scale=1,hover=null,pinned=null,matches=null;
+  function sizeWall(){
+    const w=$('board').clientWidth;if(!w)return;
+    const dpr=Math.min(3,devicePixelRatio||1);
+    wall.width=Math.round(w*dpr);wall.height=Math.round(w*H/W*dpr);
+    scale=w/W;drawWall();
+  }
+  function drawWall(){
+    const ctx=wctx,k=wall.width/W;
+    ctx.setTransform(k,0,0,k,0,0);
+    ctx.fillStyle='#f3f1ea';ctx.fillRect(0,0,W,H);
+    // the gridded board, and the lines between its four corners
+    ctx.strokeStyle='#e2ded2';ctx.lineWidth=1.2;ctx.beginPath();
+    for(let c=0;c<=COLS;c++){ctx.moveTo(M+c*S,M-S*.35);ctx.lineTo(M+c*S,H-M+S*.35);}
+    for(let r=0;r<=ROWS;r++){ctx.moveTo(M-S*.35,M+r*S);ctx.lineTo(W-M+S*.35,M+r*S);}
+    ctx.stroke();
+    ctx.strokeStyle='#a9a395';ctx.lineWidth=2.4;ctx.setLineDash([10,8]);ctx.beginPath();
+    ctx.moveTo(M+7*S,10);ctx.lineTo(M+7*S,H-10);ctx.moveTo(10,M+5*S);ctx.lineTo(W-10,M+5*S);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#8a8578';ctx.font='700 26px '+TW.FONT;ctx.textBaseline='middle';
+    ctx.textAlign='left';ctx.fillText(P5.first,M,M/2);ctx.fillText(P5.hobbyist,M,H-M/2);
+    ctx.textAlign='right';ctx.fillText(P5.learning,W-M,M/2);ctx.fillText(P5.professional,W-M,H-M/2);
+
+    const focus=pinned||hover,lit=t=>matches?matches.has(t):true;
+    const at=(t,f)=>{ctx.save();ctx.translate(M+(t.col-1)*S,M+(t.row-1)*S);f();ctx.restore();};
+    for(const t of TILES) if(t!==focus&&lit(t)) at(t,()=>TW.draw(ctx,t,S));
+    if(matches||focus){
+      // the rest of the wall fades back
+      for(const t of TILES) if(t!==focus&&!lit(t)) at(t,()=>TW.draw(ctx,t,S));
+      ctx.fillStyle='rgba(243,241,234,.32)';
+      for(const t of TILES) if(t!==focus&&(!lit(t)||(focus&&!matches))) ctx.fillRect(M+(t.col-1)*S-.5,M+(t.row-1)*S-.5,S+1,S+1);
+    }
+    if(focus) at(focus,()=>{
+      ctx.translate(-S*.07,-S*.07);ctx.shadowColor='rgba(35,39,48,.35)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,S*1.14,S*1.14);ctx.shadowColor='transparent';
+      TW.draw(ctx,focus,S*1.14);
+      ctx.strokeStyle='#502064';ctx.lineWidth=3;ctx.strokeRect(0,0,S*1.14,S*1.14);
+    });
+  }
+  const tileAt=(cx,cy)=>{
+    const r=wall.getBoundingClientRect(),x=(cx-r.left)/scale,y=(cy-r.top)/scale;
+    const c=Math.floor((x-M)/S)+1,ro=Math.floor((y-M)/S)+1;
+    return TILES.find(t=>t.row===ro&&t.col===c)||null;
+  };
+  const tileBox=t=>{const r=wall.getBoundingClientRect(),x=r.left+(M+(t.col-1)*S)*scale,y=r.top+(M+(t.row-1)*S)*scale,s=S*scale;
+    return {left:x,right:x+s,top:y,bottom:y+s};};
+  // the with-original view is for looking: no card, no highlight
+  const quiet=()=>document.body.classList.contains('view-original');
+  const inSide=()=>document.body.classList.contains('view-board');
+  wall.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    if(quiet()){wall.style.cursor='default';return;}
+    const t=tileAt(e.clientX,e.clientY);wall.style.cursor=t?'pointer':'default';
+    if(t!==hover){hover=t;if(!pinned){read(t);drawWall();}}
+  });
+  wall.addEventListener('pointerleave',()=>{hover=null;if(!pinned){read(null);drawWall();}});
+  // tap or click pins a tile's card (tap it again, or anywhere else, to let go)
+  wall.addEventListener('click',e=>{
+    if(quiet())return;
+    const t=tileAt(e.clientX,e.clientY);
+    pinned=t&&t!==pinned?t:null;read(pinned||null);drawWall();
+  });
+  addEventListener('resize',()=>{sizeWall();placeTip();});
+
+  // ---------- name search ----------
+  $('q').addEventListener('input',e=>{
+    const s=e.target.value.trim().toLowerCase();
+    matches=s?new Set(TILES.filter(t=>t.name.toLowerCase().includes(s))):null;
+    $('qCount').textContent=matches?(matches.size===1?'1 tile':matches.size+' tiles'):'';
+    drawWall();
+  });
+
+  // ---------- small pictures for the card, the insights and the legend ----------
+  const ONLY={ai:{card:1,arcs:1},why:{card:1,top:1,arcs:1},art:{card:1,bottom:1,arcs:1},all:null};
+  const mini=(t,px,part)=>TW.canvas(t,px,part?ONLY[part]:null);
+  function cornerSVG(k){
+    const on=c=>c===k?'#502064':'#e2ded2',sq=(x,y,c)=>'<rect x="'+x+'" y="'+y+'" width="17" height="17" rx="2" fill="'+on(c)+'"/>';
+    return '<svg viewBox="0 0 40 40" aria-hidden="true">'+sq(2,2,'first')+sq(21,2,'learning')+sq(2,21,'hobbyist')+sq(21,21,'professional')+'</svg>';
+  }
+  const label=t=>t.special==='ambigram'?'An ambigram (still to decode)':t.name==='?'?'No name visible':t.name;
+
+  // ---------- the card: one tile's answers, beside the tile ----------
+  const tip=$('tip');let tipTile=null;
+  function read(t){
+    tipTile=t;
+    if(!t){tip.classList.remove('show');return;}
+    tip.innerHTML='<h3>'+esc(label(t))+'</h3>';
+    const row=(ic,b,q)=>{const d=document.createElement('div');d.className='trow';
+      d.innerHTML='<span class="ic"></span><span><b>'+esc(b)+'</b><small>'+q+'</small></span>';
+      typeof ic==='string'?d.firstChild.innerHTML=ic:d.firstChild.appendChild(ic);tip.appendChild(d);};
+    row(mini({ai:t.ai},32,'ai'),'AI - '+t.ai,Q_AI);
+    const w=why(t),orange=TW.colours(t.top).includes('orange');
+    row(mini({ai:'yay',top:t.special==='spirals'?'pink+lime':t.top,special:t.special==='petals'?'petals':''},32,'why'),WHY[w]+(orange?' (and orange)':''),Q_WHY);
+    row(mini({ai:'yay',bottom:t.bottom,straight:t.straight,squiggly:t.squiggly,bottom_fill:t.bottom_fill,special:['wave','stripes','spirals'].includes(t.special)?t.special:'',row:t.row,col:t.col},32,'art'),ART[artOf(t)]||t.bottom,Q_ART);
+    row(cornerSVG(corner(t)),P5[corner(t)],Q_P5);
+    const extra=[];
+    if(t.flipped==='yes')extra.push('Stuck upside down.');
+    if(t.notes)extra.push(t.notes.replace(/\.?$/,'.'));
+    if(t.confidence==='low')extra.push('Read from the photo as a best guess.');
+    if(extra.length){const p=document.createElement('p');p.className='extras';p.textContent=extra.join(' ');tip.appendChild(p);}
+    const home=inSide()?$('side'):document.body;if(tip.parentNode!==home)home.appendChild(tip);
+    placeTip();requestAnimationFrame(()=>tip.classList.add('show'));
+  }
+  // beside the tile if there is room (right first), otherwise above or below it
+  function placeTip(){
+    if(!tipTile||tip.parentNode.id==='side')return;
+    const r=tileBox(tipTile),Wd=innerWidth,Ht=innerHeight,m=12,tw=tip.offsetWidth,th=tip.offsetHeight,
+          nav=document.querySelector('.sf-nav'),top=nav?Math.max(0,nav.getBoundingClientRect().bottom):0;
+    let x,y,o;
+    if(r.right+m+tw<=Wd-m){x=r.right+m;y=(r.top+r.bottom)/2-th/2;o='left center';}
+    else if(r.left-m-tw>=m){x=r.left-m-tw;y=(r.top+r.bottom)/2-th/2;o='right center';}
+    else{x=(r.left+r.right)/2-tw/2;
+      if(Ht-r.bottom>=r.top-top){y=r.bottom+m;o='center top';}else{y=r.top-m-th;o='center bottom';}}
+    x=Math.max(m,Math.min(Wd-m-tw,x));y=Math.max(top+m,Math.min(Ht-m-th,y));
+    tip.style.setProperty('--tx',Math.round(x)+'px');tip.style.setProperty('--ty',Math.round(y)+'px');tip.style.setProperty('--to',o);
+  }
+  const letGo=()=>{if(!pinned&&!tipTile)return;pinned=null;hover=null;read(null);drawWall();};
+  addEventListener('scroll',()=>{if(tip.parentNode.id==='side')return;if(pinned)placeTip();else if(tipTile)letGo();},{passive:true});
+  document.addEventListener('pointerdown',e=>{if(pinned&&!e.target.closest('#board'))letGo();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')letGo();});
+
+  // ---------- insights ----------
+  function insights(){
+    const D=TILES,N=D.length;
+    // whole-number shares that add up to exactly 100 (largest remainder)
+    const shares=c=>{const t=c.reduce((a,b)=>a+b,0);if(!t)return c.map(()=>0);
+      const raw=c.map(x=>100*x/t),out=raw.map(Math.floor);let left=100-out.reduce((a,b)=>a+b,0);
+      raw.map((r,i)=>[r-out[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,left).forEach(([,i])=>out[i]++);return out;};
+    const box=$('insights');box.innerHTML='';
+    function card(title,items,opts){
+      opts=opts||{};
+      const sec=document.createElement('section');sec.className='icard paper-card';
+      sec.innerHTML='<h3>'+title+'</h3><div class="itiles"></div>'+(opts.note?'<p class="note">'+opts.note+'</p>':'');
+      const pc=opts.count?null:shares(items.map(i=>i.n)),max=Math.max(...items.filter(i=>!i.plain).map(i=>i.n));
+      items.forEach((it,j)=>{
+        const d=document.createElement('div');
+        d.className='itile'+(!opts.count&&!it.plain&&it.n===max?' top':'')+(it.plain?' plain':'');
+        d.title=it.title||(it.n+' of '+N);
+        d.innerHTML='<span class="ico"></span><span class="n">'+(it.big!=null?it.big:opts.count?it.n:pc[j]+'%')+'</span><span class="lb">'+it.lb+'</span>';
+        typeof it.ic==='string'?d.firstChild.innerHTML=it.ic:d.firstChild.appendChild(it.ic);
+        sec.querySelector('.itiles').appendChild(d);
+      });
+      box.appendChild(sec);
+    }
+    const n=f=>D.filter(f).length;
+    card(Q_AI,[
+      {lb:'AI - yay',n:n(t=>t.ai==='yay'),ic:mini({ai:'yay'},48,'ai')},
+      {lb:'AI - nay',n:n(t=>t.ai==='nay'),ic:mini({ai:'nay'},48,'ai')}
+    ],{note:'Read from which way the arcs run on the wall. Some people turned their tile to close a circle, so a few may not match what they meant.'});
+    card(Q_WHY,[
+      {lb:'to learn',n:n(t=>why(t)==='learn'),ic:mini({ai:'yay',top:'lime'},48,'why')},
+      {lb:'to meet people',n:n(t=>why(t)==='meet'),ic:mini({ai:'yay',top:'pink'},48,'why')},
+      {lb:'both',n:n(t=>why(t)==='both'),ic:mini({ai:'yay',top:'lime+pink'},48,'why')},
+      {lb:'neither colour',n:n(t=>why(t)==='other'),plain:1,ic:mini({ai:'yay',top:'orange'},48,'why')}
+    ]);
+    card(Q_ART,[
+      {lb:'art',n:n(t=>artOf(t)==='art'),ic:mini({ai:'yay',bottom:'art',row:1,col:1},48,'art')},
+      {lb:'tech',n:n(t=>artOf(t)==='tech'),ic:mini({ai:'yay',bottom:'tech'},48,'art')},
+      {lb:'a mix',n:n(t=>artOf(t)==='mix'),ic:mini({ai:'yay',bottom:'mix',row:1,col:1},48,'art')},
+      {lb:'no lines',n:n(t=>artOf(t)==='none'),plain:1,ic:mini({ai:'yay',bottom:'none'},48,'art')}
+    ]);
+    const K=['first','learning','hobbyist','professional'];
+    card(Q_P5,K.map(k=>({lb:P5[k],n:n(t=>corner(t)===k),ic:cornerSVG(k)})));
+    // how each corner of the board answered the AI question
+    card('AI - yay, by relationship with p5.js',K.map(k=>{const all=D.filter(t=>corner(t)===k),y=all.filter(t=>t.ai==='yay').length;
+      return {lb:P5[k],n:y,big:(all.length?Math.round(100*y/all.length):0)+'%',title:y+' of '+all.length+' said yay',ic:cornerSVG(k)};}),{count:1});
+    card('Off the poster',[
+      {lb:'stuck upside down',n:n(t=>t.flipped==='yes'),ic:mini({ai:'yay',flipped:'yes',top:'pink',name:'hi'},48)},
+      {lb:'orange highlighter',n:n(t=>TW.colours(t.top).includes('orange')),ic:mini({ai:'yay',top:'orange'},48,'why')},
+      {lb:'both discs coloured',n:n(t=>!!t.bottom_fill||t.special==='stripes'||t.special==='spirals'),ic:mini({ai:'yay',top:'lime',bottom_fill:'pink'},48,'why')},
+      {lb:'drawn extras',n:n(t=>['heart','petals','spirals','wave','stripes'].includes(t.special)),ic:mini({ai:'yay',top:'lime',special:'heart'},48,'why')}
+    ],{count:1});
+  }
+  // ("both discs coloured" draws the bottom fill too)
+  ONLY.why.bottom=1;
+
+  // ---------- legend: the five steps, in the poster's words ----------
+  function legend(){
+    const ex=(t,cap,px)=>{const f=document.createElement('figure');f.appendChild(TW.canvas(t,px||96));
+      if(cap){const c=document.createElement('figcaption');c.innerHTML=cap;f.appendChild(c);}return f;};
+    const steps=[
+      {h:'AI in creative coding - yay or nay?',p:'Draw two arcs, connecting the dots',ex:[ex({ai:'yay'},'AI - yay'),ex({ai:'nay'},'AI - nay')]},
+      {h:'Write your name',ex:[ex({ai:'yay',name:'Escher'}),ex({ai:'nay',name:'Warhol'})]},
+      {h:'Why are you here?',p:'Highlight the top disc, the one above your name. Feel free to colour with both!',
+        ex:[ex({ai:'yay',top:'lime',name:'Molnár'},'yellow: to learn'),ex({ai:'nay',top:'pink',name:'Schwartz'},'pink: to meet people')]},
+      {h:'More art or more tech?',p:'Fill the bottom disc with pen lines, from the arc out to the corner. Mix them: more squiggly lines if you lean art, more straight lines if you lean tech.',
+        ex:[ex({ai:'nay',top:'lime',bottom:'art',name:'Ada',row:2,col:5},'squiggly lines:<br>art'),ex({ai:'yay',top:'pink',bottom:'tech',name:'McCarthy'},'straight lines:<br>tech')]},
+      {h:'What is your relationship with p5.js?',wide:1,p:'Stick your tile in that corner of the board. <b>Find a tile to connect to</b> and place yours right up against it, so the arcs join. The first tiles go at the centre. Keep your name the right way up.',go:'Then watch the pattern come alive!',
+        ex:[(()=>{const f=document.createElement('figure');f.innerHTML='<svg width="200" height="150" viewBox="0 0 200 150" aria-label="The board split into four corners: first time, learning it, hobbyist, professional">'+
+          '<rect x=".5" y=".5" width="199" height="149" rx="6" fill="#f3f1ea" stroke="#d6d1c4"/><path d="M100 0V150M0 75H200" stroke="#a9a395" stroke-width="1.5" stroke-dasharray="5 4"/>'+
+          '<g font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#232730"><text x="10" y="22">first time</text><text x="190" y="22" text-anchor="end">learning it</text><text x="10" y="138">hobbyist</text><text x="190" y="138" text-anchor="end">professional</text></g></svg>';return f;})()]}
+    ];
+    const box=$('legend');box.innerHTML='';
+    steps.forEach((s,i)=>{
+      const d=document.createElement('section');d.className='step paper-card'+(s.wide?' wide':'');
+      d.innerHTML='<span class="no">'+(i+1)+'</span><h3>'+s.h+'</h3>'+(s.p?'<p>'+s.p+'</p>':'')+'<div class="ex"></div>'+(s.go?'<p class="go">'+s.go+'</p>':'');
+      s.ex.forEach(e=>d.querySelector('.ex').appendChild(e));box.appendChild(d);
+    });
+  }
+
+  // ---------- make yours ----------
+  let mineCanvas=null;
+  const mine=()=>{
+    const tech=+$('mTech').value,top=[$('mLearn').checked&&'lime',$('mMeet').checked&&'pink'].filter(Boolean).join('+')||'none';
+    return {name:$('mName').value.trim(),ai:document.querySelector('input[name=mAi]:checked').value,top,straight:tech,squiggly:7-tech,bottom:'mix',row:4,col:4};
+  };
+  function drawMine(){
+    if(!mineCanvas)return;
+    const px=parseFloat(mineCanvas.style.width),ctx=mineCanvas.getContext('2d'),dpr=mineCanvas.width/px;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,px,px);TW.draw(ctx,mine(),px);
+  }
+  function buildMaker(){
+    const px=Math.min(320,Math.max(200,$('make').clientWidth*.42||280));
+    mineCanvas=TW.canvas({},px);$('maker').innerHTML='';$('maker').appendChild(mineCanvas);drawMine();
+  }
+  $('qs').addEventListener('input',drawMine);
+  $('shuffle').addEventListener('click',()=>{
+    const r=a=>a[Math.floor(Math.random()*a.length)];
+    document.querySelector('input[name=mAi][value='+r(['yay','nay'])+']').checked=true;
+    const w=r([[1,0],[0,1],[1,1]]);$('mLearn').checked=!!w[0];$('mMeet').checked=!!w[1];
+    $('mTech').value=Math.floor(Math.random()*8);drawMine();
+  });
+  $('saveImg').addEventListener('click',()=>{
+    const c=TW.canvas(mine(),600,null,40),ctx=c.getContext('2d');
+    ctx.globalCompositeOperation='destination-over';ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#f3f1ea';ctx.fillRect(0,0,c.width,c.height);
+    const a=document.createElement('a');a.download='my-truchet-tile.png';a.href=c.toDataURL('image/png');a.click();
+  });
+
+  // ---------- views ----------
+  const HINT={original:()=>'The wall as it was photographed, beside the redrawn version.',board:()=>TILES.length+' tiles. Hover or tap a tile to read it.',
+              insights:()=>TILES.length+' tiles, counted by answer.',make:()=>'Answer the questions to draw your own tile.',postcard:()=>'The postcard, to print or share.',legend:()=>'The instructions everyone followed.'};
+  document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('[data-view]').forEach(o=>o.classList.toggle('active',o===btn));
+    letGo();
+    document.body.classList.remove('view-board','view-original','view-insights','view-make','view-postcard','view-legend');
+    document.body.classList.add('view-'+btn.dataset.view);
+    $('hint').textContent=HINT[btn.dataset.view]();
+    if(btn.dataset.view==='board'||btn.dataset.view==='original')sizeWall();
+    if(btn.dataset.view==='make')buildMaker();
+  }));
+})();
+</script>
+<div id="sf-footer-mount"></div>
+<script>/* index tabs: the strip under the tabs takes the open view's colour */
+(function(){var v=document.querySelector('.vb-views');if(!v)return;
+  function cur(){var b=v.querySelector('.vb-btn.active');if(b)v.style.setProperty('--cur',getComputedStyle(b).getPropertyValue('--k'));}
+  v.addEventListener('click',function(){setTimeout(cur,0)});cur();setTimeout(cur,50);})();</script>
+</body>
+</html>
