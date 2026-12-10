@@ -86,8 +86,9 @@
   .trow b{display:block;font-size:.9rem;line-height:1.2}
   .trow small{display:block;font-size:.74rem;line-height:1.25;color:var(--muted)}
   .extras{margin:6px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted);font-style:italic}
-  .tzoom{margin:10px 0 4px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:center}
-  .tzoom canvas{display:block;width:100%;max-width:240px;height:auto;box-shadow:0 0 0 1px var(--border)}
+  .tzoom{margin:10px 0 4px;padding-top:10px;border-top:1px dashed var(--border);display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tzoom canvas,.tzoom .tphoto{display:block;width:100%;height:auto;aspect-ratio:1;box-shadow:0 0 0 1px var(--border)}
+  .tzoom .tphoto{background:url(img/board.jpg) no-repeat}
 
   /* ---------- insights ---------- */
   .insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding:8px 0 4px;align-items:start}
@@ -422,7 +423,13 @@
     if(t.notes)extra.push(t.notes.replace(/\.?$/,'.'));
     if(t.confidence==='low')extra.push('Read from the photo as a best guess.');
     if(extra.length){const p=document.createElement('p');p.className='extras';p.textContent=extra.join(' ');tip.appendChild(p);}
-    const z=document.createElement('div');z.className='tzoom';z.appendChild(mini(t,240));tip.appendChild(z);
+    // the tile drawn, beside the same tile cropped from the photo of the wall (grid fitted to board.jpg, 1080×1230)
+    const z=document.createElement('div');z.className='tzoom';const big=mini(t,240);big.style.width='100%';big.style.height='auto';z.appendChild(big);
+    const PW=1080,PH=1230,TW_=81.7,TH_=81.3,sx=45+TW_*(t.col-1)-1.5*(t.row-1),sy=180+TH_*(t.row-1)+2.6*(t.col-1);
+    const ph=document.createElement('span');ph.className='tphoto';ph.setAttribute('role','img');ph.setAttribute('aria-label','The same tile in the photo of the wall');
+    ph.style.backgroundSize=(PW/TW_*100)+'% '+(PH/TH_*100)+'%';
+    ph.style.backgroundPosition=(sx/(PW-TW_)*100)+'% '+(sy/(PH-TH_)*100)+'%';
+    z.appendChild(ph);tip.appendChild(z);
     const home=inSide()?$('side'):document.body;if(tip.parentNode!==home)home.appendChild(tip);
     placeTip();requestAnimationFrame(()=>tip.classList.add('show'));
   }
