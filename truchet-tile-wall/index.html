@@ -86,6 +86,8 @@
   .trow b{display:block;font-size:.9rem;line-height:1.2}
   .trow small{display:block;font-size:.74rem;line-height:1.25;color:var(--muted)}
   .extras{margin:6px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted);font-style:italic}
+  .tzoom{margin:10px 0 4px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:center}
+  .tzoom canvas{display:block;width:100%;max-width:240px;height:auto;box-shadow:0 0 0 1px var(--border)}
 
   /* ---------- insights ---------- */
   .insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding:8px 0 4px;align-items:start}
@@ -420,6 +422,7 @@
     if(t.notes)extra.push(t.notes.replace(/\.?$/,'.'));
     if(t.confidence==='low')extra.push('Read from the photo as a best guess.');
     if(extra.length){const p=document.createElement('p');p.className='extras';p.textContent=extra.join(' ');tip.appendChild(p);}
+    const z=document.createElement('div');z.className='tzoom';z.appendChild(mini(t,240));tip.appendChild(z);
     const home=inSide()?$('side'):document.body;if(tip.parentNode!==home)home.appendChild(tip);
     placeTip();requestAnimationFrame(()=>tip.classList.add('show'));
   }
