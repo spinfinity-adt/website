@@ -259,8 +259,8 @@
   <div class="legend" id="legend"></div>
 
   <figure class="pcard" id="postcard">
-    <img src="postcard.webp" width="1800" height="1200" loading="lazy" alt="The Truchet-tile-wall.js postcard: all 83 tiles on the wall, with the four questions and their answers, and a QR code to this page">
-    <a class="btn" href="postcard.png" download="truchet-tile-wall-postcard.png">download the postcard</a>
+    <img src="postcard.webp?v=2" width="1800" height="1200" loading="lazy" alt="The Truchet-tile-wall.js postcard: all 83 tiles on the wall, with the four questions and their answers, and a QR code to this page">
+    <a class="btn" href="postcard.png?v=2" download="truchet-tile-wall-postcard.png">download the postcard</a>
   </figure>
 
   <p class="hint" id="hint">The wall as it was photographed, beside the redrawn version.</p>
@@ -282,7 +282,7 @@
 </div>
 
 <div class="tip" id="tip" role="tooltip" aria-live="polite"></div>
-<script src="tiles.js"></script>
+<script src="tiles.js?v=2"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -314,7 +314,7 @@
     return rows.filter(r=>r.length>1).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]||'');o.row=+o.row;o.col=+o.col;return o;});
   }
   let TILES=[];
-  fetch('tiles.csv').then(r=>r.text()).then(txt=>{
+  fetch('tiles.csv?v=2').then(r=>r.text()).then(txt=>{
     TILES=parseCSV(txt);
     sizeWall();insights();legend();buildMaker();
     // redraw once the fonts have arrived, so the names come out in Nunito
@@ -415,20 +415,20 @@
       typeof ic==='string'?d.firstChild.innerHTML=ic:d.firstChild.appendChild(ic);tip.appendChild(d);};
     row(mini({ai:t.ai},32,'ai'),'AI - '+t.ai,Q_AI);
     const w=why(t),orange=TW.colours(t.top).includes('orange');
-    row(mini({ai:'yay',top:t.special==='spirals'?'pink+lime':t.top,special:t.special==='petals'?'petals':''},32,'why'),WHY[w]+(orange?' (and orange)':''),Q_WHY);
-    row(mini({ai:'yay',bottom:t.bottom,straight:t.straight,squiggly:t.squiggly,bottom_fill:t.bottom_fill,special:['wave','stripes','spirals'].includes(t.special)?t.special:'',row:t.row,col:t.col},32,'art'),ART[artOf(t)]||t.bottom,Q_ART);
+    row(mini({ai:'yay',top:t.special==='spirals'?'pink+lime':t.top,pattern:t.pattern,special:t.special==='petals'?'petals':''},32,'why'),WHY[w]+(orange?' (and orange)':''),Q_WHY);
+    row(mini({ai:'yay',bottom:t.bottom,straight:t.straight,squiggly:t.squiggly,bottom_fill:t.bottom_fill,lines:t.lines,special:['wave','stripes','spirals','rings'].includes(t.special)?t.special:'',row:t.row,col:t.col},32,'art'),ART[artOf(t)]||t.bottom,Q_ART);
     row(cornerSVG(corner(t)),P5[corner(t)],Q_P5);
     const extra=[];
     if(t.flipped==='yes')extra.push('Stuck upside down.');
     if(t.notes)extra.push(t.notes.replace(/\.?$/,'.'));
     if(t.confidence==='low')extra.push('Read from the photo as a best guess.');
     if(extra.length){const p=document.createElement('p');p.className='extras';p.textContent=extra.join(' ');tip.appendChild(p);}
-    // the tile drawn, beside the same tile cropped from the photo of the wall (grid fitted to board.jpg, 1080×1230)
+    // the tile drawn, beside the same tile cropped from the photo of the wall (px, py in tiles.csv: its middle in board.jpg, 1080×1230)
     const z=document.createElement('div');z.className='tzoom';const big=mini(t,240);big.style.width='100%';big.style.height='auto';z.appendChild(big);
-    const PW=1080,PH=1230,TW_=81.7,TH_=81.3,sx=45+TW_*(t.col-1)-1.5*(t.row-1),sy=180+TH_*(t.row-1)+2.6*(t.col-1);
+    const PW=1080,PH=1230,C=79,sx=t.px-C/2,sy=t.py-C/2;
     const ph=document.createElement('span');ph.className='tphoto';ph.setAttribute('role','img');ph.setAttribute('aria-label','The same tile in the photo of the wall');
-    ph.style.backgroundSize=(PW/TW_*100)+'% '+(PH/TH_*100)+'%';
-    ph.style.backgroundPosition=(sx/(PW-TW_)*100)+'% '+(sy/(PH-TH_)*100)+'%';
+    ph.style.backgroundSize=(PW/C*100)+'% '+(PH/C*100)+'%';
+    ph.style.backgroundPosition=(sx/(PW-C)*100)+'% '+(sy/(PH-C)*100)+'%';
     z.appendChild(ph);tip.appendChild(z);
     const home=inSide()?$('side'):document.body;if(tip.parentNode!==home)home.appendChild(tip);
     placeTip();requestAnimationFrame(()=>tip.classList.add('show'));
