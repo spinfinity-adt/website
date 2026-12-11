@@ -259,8 +259,8 @@
   <div class="legend" id="legend"></div>
 
   <figure class="pcard" id="postcard">
-    <img src="postcard.webp?v=2" width="1800" height="1200" loading="lazy" alt="The Truchet-tile-wall.js postcard: all 83 tiles on the wall, with the four questions and their answers, and a QR code to this page">
-    <a class="btn" href="postcard.png?v=2" download="truchet-tile-wall-postcard.png">download the postcard</a>
+    <img src="postcard.webp?v=3" width="1800" height="1200" loading="lazy" alt="The Truchet-tile-wall.js postcard: all 83 tiles on the wall, with the four questions and their answers, and a QR code to this page">
+    <a class="btn" href="postcard.png?v=3" download="truchet-tile-wall-postcard.png">download the postcard</a>
   </figure>
 
   <p class="hint" id="hint">The wall as it was photographed, beside the redrawn version.</p>
@@ -314,7 +314,7 @@
     return rows.filter(r=>r.length>1).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]||'');o.row=+o.row;o.col=+o.col;return o;});
   }
   let TILES=[];
-  fetch('tiles.csv?v=2').then(r=>r.text()).then(txt=>{
+  fetch('tiles.csv?v=3').then(r=>r.text()).then(txt=>{
     TILES=parseCSV(txt);
     sizeWall();insights();legend();buildMaker();
     // redraw once the fonts have arrived, so the names come out in Nunito

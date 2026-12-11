@@ -7,7 +7,7 @@
      - flipped = yes: turned another half turn (stuck upside down on the wall)
      - flipped = discs: the two discs were filled the other way round, but the name is the right way up
      - pattern: how the top disc is coloured (stripes, dots, rings...); without one, an equal wedge per colour
-     - lines: the pen lines in the order they sit, s = straight, q = squiggly; a * in front fans them from the corner
+     - lines: the pen lines in the order they sit, s = straight, q = squiggly (zigzags count as squiggly); a * in front fans them from the corner
      - px, py: the middle of the tile in img/board.jpg
      - top disc (around 0,0): highlighter. lime = to learn, pink = to meet people, orange = off the poster
      - bottom disc (around S,S): pen lines from the arc out to the corner. squiggly = art, straight = tech
