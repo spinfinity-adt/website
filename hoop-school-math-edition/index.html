@@ -410,11 +410,12 @@ const FILES = { "Math Creatures Booklet.pdf": "files/Math_Creatures_Booklet.pdf"
     const im = blocks.find(b => b[0]==="i"), vd = blocks.find(b => b[0]==="v"), vu = vd && VIDEOS[vd[1]];
     let h = "";
     if (im) h = '<img loading="lazy" src="'+imgURL(im[1],im[2],600)+'" alt="">';
-    else if (vu && !/youtube|vimeo/.test(vu)) h = '<video muted playsinline preload="metadata" src="'+esc(vu)+'#t=0.1"></video>';
+    // a video's card shows a still from it (videos/<name>.jpg, cropped 16:10), not the video itself
+    else if (vu && !/youtube|vimeo/.test(vu)) h = '<img class="vposter" loading="lazy" src="'+esc(vu.replace(/\.mp4$/i,".jpg"))+'" alt="">';
     if (!h) { card.classList.add("paper-card"); return; }
     card.insertAdjacentHTML("afterbegin", '<div class="thumb paper-print">'+h+"</div>");
-    const v = card.querySelector(".thumb video");
-    if (v) v.addEventListener("error", () => { v.parentNode.remove(); card.classList.add("paper-card"); }, {once:true}); // video not uploaded yet
+    const v = card.querySelector(".thumb .vposter");
+    if (v) v.addEventListener("error", () => { v.parentNode.remove(); card.classList.add("paper-card"); }, {once:true}); // no still yet
   });
 
   const pop = document.getElementById("pop"), body = document.getElementById("pop-body");

@@ -146,9 +146,43 @@ a:hover .title{color:#502064}
 .line-input:focus{outline:0;border-bottom-color:#502064}
 ```
 
+### Participatory viz pages — the shared layout (2026-12-09)
+
+Hands of Vizchitra, Science Sante Selfies and Oota Viz share one layout; a new participatory viz (e.g. the Truchet tiles) follows it.
+
+1. **Header:** title in the bold paper heading (one word purple) and, if the page has one, her one-line dek under it. On the right of the same line: **search** ("find your name…") if the piece has names, and any control that belongs to the piece (Oota's pause). A colour key, if the piece has one, sits on the left of that line.
+2. **One row of index tabs**, full width, under the header — one tab per view, in her names and her order. The reading guide ("how to read" / "legend") is last, pushed to the **right end, in ink** `#232730` with paper text.
+3. **The piece**, then the view's small muted hint line under it.
+4. **Postcard and how-to-read views fill the column** (`width:100%`, no max-height), not a small centred image.
+5. **Bottom section:** credits / her line about the piece (collaborators by name), then "More participatory data viz" links to the others.
+
+**Index tab CSS** (each tab gets its colour as `--k` background and `--t` text; text must pass AA on its tab):
+
+```css
+.vb-views{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;
+  border-bottom:5px solid var(--cur,#3FA796);transition:border-color .18s ease}
+.vb-views .vb-btn{font-family:var(--hand);font-size:.86rem;font-weight:800;letter-spacing:0;
+  padding:.55rem .95rem .45rem;border:0;border-radius:6px 6px 0 0;
+  background:var(--k);color:var(--t);opacity:.78;transition:padding .18s ease,opacity .18s ease}
+.vb-views .vb-btn:hover{opacity:1}
+.vb-views .vb-btn.active{opacity:1;padding-top:.85rem;padding-bottom:.6rem}
+.vb-views .vb-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.vb-views .vb-btn[data-view="legend"]{--k:#232730;--t:#FBFBF8;margin-left:auto}
+```
+
+```js
+// the strip under the tabs takes the open view's colour
+(function(){var v=document.querySelector('.vb-views');if(!v)return;
+  function cur(){var b=v.querySelector('.vb-btn.active');
+    if(b)v.style.setProperty('--cur',getComputedStyle(b).getPropertyValue('--k'));}
+  v.addEventListener('click',function(){setTimeout(cur,0)});cur();})();
+```
+
+**Tab colours come from the piece itself** (its markers, stickers, paper or faces), one per view, not from the site palette by default. Oota Viz is the exception (site colours). If the piece has fewer colours than views, the reading guide takes ink and no colour repeats.
+
 ### Per-page state
 
-- **Home:** left text column + right-half bleed video (`/aditi-spiral.MOV`). Not yet moved onto the paper look above.
+- **Home:** left text column + right-half bleed video (`/aditi-spiral.mp4`). Not yet moved onto the paper look above.
 - **Math Creatures** (`theme-paper`): "the wall". Each drawing is a taped sheet, slightly tilted, straightening on hover. A child's first question to Math hangs off the drawing as a speech bubble ("asked math —"). Her intro note is the first sheet. Clicking opens a lightbox with description, questions and tags; there is no per-card "read more". Rows the sheet hasn't named show untitled.
 - **Hoop Trick Shapes** (`theme-paper`): masonry of drawings, each with a flat offset shadow in its trick's colour (brand tokens only). Filter chips carry a small shape glyph (circle, cylinder, sphere, chakli spiral, figure-8). Shuffle re-deals.
 - **About** (`theme-paper`): heading "Hello! I'm **Aditi Bhat**". Photo is taped. Roles are **one plain line** with tiny hoops between the words (not pills). "the hoop has taken me to" is **five striped hoops** (p5 sketch): the world's name in the centre and her note written inside the ring as curved tags, split only at her commas. Nothing moves until hover; then only the ring turns and the words stay still. The five worlds, with her tags (every separate thing is its own tag): **Movement** (lilac) — flow arts · animal behavior; **Mathematics** (orange) — topology · geometry in motion · numbers · rhythm · symmetry; **Physics & Astronomy** (green/teal) — seeing objects in the universe in motion; **Creative Tech** (purple) — creative coding · TouchDesigner · 3D visualization; **Learning Design** (yellow) — how we learn through the body · Embodied problem solving. Each hoop is one colour with a lighter tape stripe of the same colour, and the five colours are the same five as the project categories. The page ends with the hoops: the "come think with me" block was removed.
@@ -240,6 +274,7 @@ Always credit collaborators. Carry forward whatever credits a page or piece alre
 12. **Move the shared paper-look CSS into `styles.css`** — cards are done (`.paper-card` / `.paper-print`, 2026-12-09). Still to move: bold paper heading, plain-word tabs, link buttons, line inputs, tape.
 14. **Carry the new tabs and plain cards to the other pages.**
     - **Cards — done (pushed 2026-12-09; the APU Hoop Maps page itself is still local and not on Projects yet):** Projects (prints), Science Sante Selfies (insight sheets, face note, legend/postcard prints; its stacked old rules removed), Blog (post cards → sheets), Oota Viz (insight sheets, face note), Hoop School Math Edition (other editions → sheets; activity cards → prints, or sheets when there's no picture), APU Hoop Maps (map sheets: white, soft shadow, no frame — no 9px border because the highlights sit on the image). About: unused boxed-card CSS deleted.
+    - **Tabs — done on the participatory viz pages** (Hands of Vizchitra, Science Sante Selfies, Oota Viz: index tabs, committed 2026-12-09). The new Truchet tiles page should follow the same layout.
     - **Cards — not done:** Hands of Vizchitra (`.icard`; waiting on whether it keeps its own look). Lightboxes/dialogs (Math Creatures and Hoop Trick Shapes `.lb`, Hoop School `.pop-box`, APU zoom) and Hoop School's `.callout` boxes were left as they are — not cards.
-    - **Tabs, buttons, inputs, tag pills — not started** (on hold while she works on tabs): Math Creatures / Hoop Trick Shapes / APU chips, Oota Viz and Hands of Vizchitra view pills and search, IndiaFOSS play/speed/"more" pills, Home CTAs, the footer's Instagram/Substack pills, Hoop School tag pills.
+    - **Tabs, buttons, inputs, tag pills — not started** (on hold while she works on tabs): Math Creatures / Hoop Trick Shapes / APU chips, IndiaFOSS play/speed/"more" pills, Home CTAs, the footer's Instagram/Substack pills, Hoop School tag pills.
 13. **Dead hero markup/CSS in `index.html`** (ink tittle attribute, overridden purple "finity" and gradient underline).

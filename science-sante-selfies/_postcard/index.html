@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Science Sante Selfies postcard</title>
+<base href="/science-sante-selfies/">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* The postcard, 1800×1200 (6×4 in at 300 dpi), in the layout of the Oota Viz / Mosaic #1 postcards:
+     the data on the left, title and legend on the right. Rendered with headless Chrome. */
+  html,body{margin:0;padding:0;background:#FBFBF8}
+  .card{position:relative;width:1800px;height:1200px;overflow:hidden;background:#FBFBF8;color:#232730;font-family:var(--hand)}
+  #board{position:absolute;left:64px;top:64px;width:980px;height:990px;border-radius:16px;background:#e4e6e7;overflow:hidden;
+    box-shadow:0 2px 3px rgba(35,39,48,.10),0 14px 30px -14px rgba(35,39,48,.32)}
+  #board canvas{display:block}
+  .by{position:absolute;left:66px;top:1086px;font-size:24px;line-height:1.35;color:#5b5f6a}
+
+  .side{position:absolute;left:1110px;top:60px;width:630px}
+  h1{margin:0;font:700 92px/0.98 var(--display);letter-spacing:-.02em;color:#232730}
+  h1 .n{color:#502064}
+  .dek{margin:16px 0 0;font-size:26px;line-height:1.35;color:#5b5f6a;text-wrap:balance}
+  .kicker{margin:12px 0 0;font-weight:800;font-size:21px;letter-spacing:.12em;text-transform:uppercase;color:#502064}
+
+  .qs{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+  .q{grid-column:1/-1}
+  .q.half{grid-column:auto}
+  .q h3{margin:0 0 10px;font:800 25px/1.2 var(--hand);color:#232730}
+  .opts{display:flex;gap:6px;align-items:flex-start}
+  .o{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .o .ic{height:62px;display:flex;align-items:center;justify-content:center;gap:2px}
+  .o .ic img{max-height:62px;max-width:104px;object-fit:contain}
+  .o .ic svg{height:60px;width:auto}
+  .o span{font-size:18px;line-height:1.15;font-weight:600;color:#5b5f6a}
+
+  /* last row: the VITM question beside the QR code */
+  .qr{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:8px}
+  .qr img{width:140px;height:140px;display:block}
+  .qr span{font-size:17px;color:#5b5f6a}
+  .qr .site{margin-top:6px;font:800 26px/1 var(--hand);color:#232730}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="board"></div>
+  <p class="by">By Mathura Govindrajan, Kritika Thakkannavar, and Aditi Bhat</p>
+
+  <div class="side">
+    <h1>Science Sante <span class="n">Selfies</span></h1>
+    <p class="dek">Designed for Mosaic Science Sante #2 in March 2026.</p>
+    <p class="kicker">Participatory data viz · Mosaic #2</p>
+    <div class="qs" id="qs"></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+<script src="faces.js"></script>
+<script>
+(function(){
+  // the legend, in the page's words and order
+  const SVG='svg/';
+  const one=(cx,r)=>'<circle cx="'+cx+'" cy="20" r="'+r+'" fill="#fff" stroke="#afafaf" stroke-width="1.5"/><circle cx="'+cx+'" cy="'+(20+r*.25)+'" r="'+r*.5+'" fill="#141414"/>';
+  const eyes=v=>{const r=v==='big'?9:6;return '<svg viewBox="0 0 40 40">'+one(20-r-2,r)+one(20+r+2,r)+'</svg>';};
+  const mouth=v=>v==='oval'?'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="8" ry="11" fill="#141414"/></svg>'
+    :v==='half-moon'?'<svg viewBox="0 0 40 40"><path d="M8 14 A12 12 0 0 0 32 14 Z" fill="#141414"/></svg>'
+    :'<svg viewBox="0 0 40 40"><path d="M7 15 A13 10 0 0 0 33 15 A13 6 0 0 1 7 15 Z" fill="#141414"/></svg>';
+  const dot=c=>'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="'+SSF.COLOURS[c]+'"/></svg>';
+  const img=f=>'<img src="'+SVG+f+'" alt="">';
+  const Q=[
+    {q:'Where did you last practise science?',o:[[dot('orange'),'Kitchen'],[dot('light blue'),'Garden/<wbr>outdoors'],[dot('yellow'),'Public space'],[dot('dark blue'),'Workplace/<wbr>lab'],[dot('red'),'School/<wbr>college']]},
+    {q:'What hat are you wearing today?',o:[[img('artist_beret.svg'),'The artist'],[img('scientist_witch_hat.svg'),'The scientist'],[img('educator_mortarboard.svg'),'The educator'],[img('student_cap.svg'),'The student'],[img('figuring_it_out_ribbed_cap.svg'),'Still figuring it out']]},
+    {q:'Are you a night owl or a morning bird?',half:1,o:[[eyes('small'),'Early bird'],[eyes('big'),'Night owl']]},
+    {q:'Are you a particle or a wave?',half:1,o:[[img('bowtie_particle.svg'),'Particle'],[img('bowtie_wave.svg'),'Wave']]},
+    {q:'Is this your first time at VITM?',half:1,o:[[mouth('oval'),'First time here!'],[mouth('half-moon'),'Been a couple of times'],[mouth('smile'),'I basically grew up here']]}
+  ];
+  document.getElementById('qs').innerHTML=Q.map(x=>'<div class="q'+(x.half?' half':'')+'"><h3>'+x.q+'</h3><div class="opts">'+
+    x.o.map(([ic,lb])=>'<div class="o"><div class="ic">'+ic+'</div><span>'+lb+'</span></div>').join('')+'</div></div>').join('')
+    +'<div class="qr"><img src="_postcard/qr.svg" alt=""><span>Scan to learn more!</span><span class="site">spinfinity.in</span></div>';
+
+  // the board, laid out exactly as on the page
+  const D0=78,GAP=100,ROW_H=150,INDENT=[30,30,20,40,0,50,10],BX=[14,1074],BY=[40,1110];
+  fetch('data.json').then(r=>r.json()).then(FACES=>{
+    new p5(p=>{
+      let A=null;
+      p.setup=async()=>{
+        const el=document.getElementById('board'),W=el.clientWidth,H=el.clientHeight;
+        p.createCanvas(W,H);p.pixelDensity(2);p.noLoop();
+        p.randomSeed(7);
+        FACES.forEach(f=>{
+          f.pupils=SSF.makePupils();
+          f.bx=80+INDENT[f.row-1]+(f.pos-1+(f.posDx||0))*GAP+p.random(-5,5);
+          f.by=130+(f.row-1+(f.rowDy||0))*ROW_H+p.random(-6,6);
+        });
+        A=await SSF.load(p);
+        // fit the faces' box into the panel, centred
+        const s=Math.min(W/(BX[1]-BX[0]),H/(BY[1]-BY[0]));
+        p.background('#e4e6e7');
+        p.push();p.translate((W-(BX[1]-BX[0])*s)/2,(H-(BY[1]-BY[0])*s)/2);p.scale(s);p.translate(-BX[0],-BY[0]);
+        for(const f of FACES) SSF.draw(p,A,f,f.bx,f.by,D0);
+        p.pop();
+        document.fonts.ready.then(()=>{document.body.dataset.ready='1';});
+      };
+    },document.getElementById('board'));
+  });
+})();
+</script>
+</body>
+</html>

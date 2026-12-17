@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Math Creatures — Spinfinity</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+/* Gallery page on the shared system: tokens, fonts, nav, footer and the .frame / .proj-header.split
+   layout all come from /styles.css. Everything below is this page's own components, token-driven. */
+/* ============ NEW — shared by both gallery pages ============ */
+/* per-theme extras: ink for text sitting on an accent fill, and the sheet shadow */
+.theme-studio{--on-accent:#1c1a20;--sheet-shadow:rgba(0,0,0,.45);--p-purple:#b996ec}
+.theme-paper{--on-accent:#ffffff;--sheet-shadow:rgba(35,39,48,.16);--p-purple:#502064}
+main.frame .proj-header.split .proj-title{max-width:none}
+main.frame .proj-header.split .proj-sub{max-width:60ch;line-height:1.5}
+.eyebrow{display:block;font-family:var(--hand);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent1-text);margin-bottom:.45rem}
+/* paper wears the same bold heading as studio: ink title, one purple word, tilted teal underline, teal subtitle */
+body.theme-paper .proj-header h1{color:var(--text);font-weight:700;letter-spacing:0}
+body.theme-paper .proj-header h1 .w{color:var(--accent2)}
+body.theme-paper .proj-header h1::after{content:'';display:block;width:110px;height:4px;margin:.55rem 0 0;border-radius:4px;background:var(--accent1-text);transform:rotate(-1.2deg)}
+body.theme-paper .proj-header .proj-sub{color:var(--accent1-text);letter-spacing:.14em;font-weight:600}
+
+/* filter chips — same pill + flat offset shadow language as the mosaic button */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;padding:4px 0 26px}
+.chips-label{font-weight:700;color:var(--muted);margin-right:6px}
+.chip{--tc:var(--accent2);display:inline-flex;align-items:center;gap:.5rem;font-family:var(--hand);font-weight:700;font-size:.92rem;line-height:1;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--border);background:transparent;color:var(--text);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.chip:hover{border-color:var(--tc);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--tc)}
+.chip.active{background:var(--tc);border-color:var(--tc);color:var(--on-accent);box-shadow:3px 3px 0 var(--accent1-text)}
+.chip:focus-visible,.btn:focus-visible,.sheet:focus-visible,.tile:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
+.chip small{font-size:.68rem;font-weight:600;opacity:.75;letter-spacing:.03em}
+.chip svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chip:hover svg,.chip.active svg{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--hand);font-weight:800;font-size:.95rem;padding:.55rem 1.15rem;border-radius:999px;border:2px solid var(--accent2);background:var(--card-bg);color:var(--text);cursor:pointer;box-shadow:4px 4px 0 var(--accent1-text);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent1-text)}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.btn.go svg{animation:spin .5s ease}
+.tally{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tally-n{font-family:var(--hand);color:var(--muted);font-size:.9rem;letter-spacing:.04em}
+.tally-n strong{font-family:var(--display);font-weight:700;font-size:1.9rem;color:var(--text);margin-right:.35rem;letter-spacing:-.02em}
+
+/* ============ MATH CREATURES — drawings taped to the wall ============ */
+.wall{column-count:4;column-gap:34px;padding:14px 0 90px}
+@media (max-width:1250px){.wall{column-count:3}}
+@media (max-width:820px){.wall{column-count:2;column-gap:22px}}
+@media (max-width:500px){.wall{column-count:1}}
+.sheet,.note{break-inside:avoid;display:inline-block;width:100%;margin:14px 0 30px;position:relative}
+.sheet{cursor:pointer;animation:fadeUp .4s ease both}
+.sheet.hidden{display:none}
+.sheet-paper{position:relative;background:#fff;border-radius:3px;transform:rotate(var(--r,0deg));box-shadow:0 10px 22px var(--sheet-shadow);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+body.theme-paper .sheet-paper{outline:1px solid var(--border)}
+.sheet-paper img{display:block;width:100%;height:auto;border-radius:3px}
+.sheet-paper::before{content:'';position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:var(--tape);opacity:.88;transform:rotate(var(--tr,-3deg));z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sheet:hover .sheet-paper,.sheet:focus-visible .sheet-paper{transform:rotate(0deg) translateY(-6px) scale(1.015);box-shadow:0 18px 30px var(--sheet-shadow)}
+.sheet:nth-child(4n+1){--tape:#4FA393}
+.sheet:nth-child(4n+2){--tape:#FFBD35}
+.sheet:nth-child(4n+3){--tape:#8267BE}
+.sheet:nth-child(4n+4){--tape:#b996ec}
+.sheet-cap{padding:14px 4px 0}
+.sheet-name{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.15;color:var(--text)}
+.sheet-meta{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sheet-feel{font-size:.86rem;font-style:italic;color:var(--accent1-text);margin-top:5px}
+/* what the child asked Math — a speech bubble hanging off the drawing */
+.bubble{position:relative;z-index:3;display:block;width:fit-content;max-width:92%;margin:-16px 0 0 auto;padding:.6rem .85rem .65rem;background:var(--card-bg);color:var(--text);border:2px solid var(--accent2);border-radius:16px 16px 4px 16px;font-weight:700;font-size:.95rem;line-height:1.35;box-shadow:3px 3px 0 var(--accent2);transform:rotate(calc(var(--r,0deg) * -1))}
+.bubble em{display:block;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent1-text);margin-bottom:2px}
+.bubble b{display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:999px;background:var(--accent2);color:var(--on-accent);font-size:.72rem}
+.note{margin-top:14px}
+.note-inner{position:relative;background:#FBFBF8;color:#232730;border-radius:3px;padding:30px 22px 20px;transform:rotate(-1.2deg);box-shadow:0 10px 22px var(--sheet-shadow)}
+body.theme-paper .note-inner{outline:1px solid var(--border)}
+.note-inner::before{content:'';position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:#FFBD35;opacity:.9;transform:rotate(2deg)}
+.note-body{font-size:.95rem;line-height:1.62}
+.note-body p+p{margin-top:.75em}
+.note-body strong{font-weight:800}
+.note-body em{font-style:italic;color:#502064}
+.note-sig{font-size:.84rem;font-weight:700;color:#5d616b;margin-top:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.loading-state{column-span:all;text-align:center;padding:80px 40px;font-size:1.2rem;color:var(--muted)}
+.loading-state .dot{display:inline-block;animation:blink 1.2s infinite}
+.loading-state .dot:nth-child(2){animation-delay:.2s}
+.loading-state .dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+/* ============ lightbox (shared) ============ */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(12,11,15,.82);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lb{position:relative;display:flex;max-width:880px;width:100%;max-height:90vh;background:var(--card-bg);color:var(--text);border:2px solid var(--accent2);border-radius:14px;box-shadow:8px 8px 0 var(--accent1-text);overflow:hidden}
+.lb-img{flex:0 0 48%;background:#fff;display:flex;align-items:center;justify-content:center;padding:18px}
+.lb-img img{max-width:100%;max-height:78vh;object-fit:contain}
+.lb-text{flex:1;padding:34px 28px 28px;overflow-y:auto}
+.lb-name{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1.1}
+.lb-meta{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 16px}
+.lb-desc{font-size:.95rem;line-height:1.75}
+.lb-q{margin-top:18px}
+.lb-q .bubble{margin:10px 0 0 0;transform:none;border-radius:16px 16px 16px 4px;font-size:1.02rem}
+.lb-q-label{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent1-text)}
+.lb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.lb-tags span{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:12px;border:1px solid var(--border);color:var(--muted)}
+.lb-close{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;background:var(--card-bg);border:2px solid var(--border);color:var(--text);font-size:1rem;cursor:pointer;z-index:2}
+.lb.solo{max-width:560px;flex-direction:column}
+.lb.solo .lb-img{flex:0 1 auto;padding:0}
+.lb.solo .lb-text{padding:16px 22px 18px;flex:0 0 auto}
+.lb.solo .lb-name{font-family:var(--hand);font-size:1.05rem}
+.lb.solo .lb-meta{margin:3px 0 0;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400}
+@media (max-width:640px){.lb{flex-direction:column;overflow-y:auto}.lb-img{flex:0 0 auto}}
+
+/* ============ STORY — the wall builds itself as you scroll; the kids' words on the right ============ */
+.tint{position:fixed;inset:0;z-index:-1;background:#ffffff;transition:background .8s ease}
+.scrolly{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:0 0 10vh}
+.stage{position:sticky;top:var(--nav-h);align-self:start;height:calc(100vh - var(--nav-h))}
+.pile{position:absolute;inset:30px 0 40px}
+.ps{position:absolute;left:0;top:0;cursor:zoom-in;transform-origin:center;will-change:transform;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.ps .sheet-paper{transform:none}
+.ps.top .sheet-paper{box-shadow:0 24px 44px var(--sheet-shadow)}
+.ps.off{opacity:0;pointer-events:none}
+.ps:hover .sheet-paper{box-shadow:0 18px 30px var(--sheet-shadow)}
+.stage-count{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:.75rem;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.step{min-height:74vh;display:flex;align-items:center;padding:32px 0}
+.step-card{max-width:520px;opacity:.3;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease}
+.step.active .step-card{opacity:1;transform:none}
+.hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:26px}
+.big-bubble{font-family:var(--hand);font-weight:800;font-size:clamp(1.25rem,2.1vw,1.7rem);line-height:1.25;color:var(--text);padding:.75rem 1.1rem .85rem;background:var(--card-bg);border:2.5px solid var(--accent2);border-radius:22px 22px 22px 6px;box-shadow:5px 5px 0 var(--accent2);max-width:100%;transform:rotate(-1.2deg)}
+.big-bubble:nth-of-type(even){transform:rotate(1deg);border-color:var(--accent1-text);box-shadow:5px 5px 0 var(--accent1-text)}
+.step .sheet-name{font-size:clamp(1.5rem,2.6vw,2rem)}
+.stickers{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.stk{font-family:var(--hand);font-weight:800;font-size:.78rem;letter-spacing:.03em;padding:.3rem .8rem;border-radius:999px;background:var(--c,#FFBD35);color:#1c1a20;transform:rotate(var(--t,-2deg));box-shadow:2px 2px 0 rgba(0,0,0,.14)}
+.step-desc{font-size:.95rem;line-height:1.7}
+.step-desc p+p{margin-top:.7em}
+.feels{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.feels span{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:12px;border:1.5px dashed var(--accent1-text);color:var(--accent1-text)}
+.step-intro .step-card,.step-chap .step-card,.step-end .step-card{opacity:1;transform:none}
+.step-intro .note-body{font-size:1.05rem;line-height:1.75}
+.step-intro .note-body em{color:var(--accent2)}
+.step-intro .note-sig{color:var(--muted);margin-top:18px}
+.chap-n{font-family:var(--display);font-weight:700;font-size:clamp(4.5rem,10vw,8rem);line-height:.85;color:var(--accent2);letter-spacing:-.03em}
+.chap-t{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1;margin-top:10px}
+.chap-m{color:var(--accent1-text);font-weight:700;margin-top:6px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.strip img{width:54px;height:54px;object-fit:cover;object-position:top;border-radius:4px;background:#fff;box-shadow:0 4px 10px var(--sheet-shadow);transform:rotate(var(--t))}
+@media (max-width:820px){
+  .scrolly{grid-template-columns:minmax(0,1fr);gap:0}
+  .stage{height:50vh;z-index:4}
+  .pile{inset:16px 0 26px}
+  .stage{background:var(--tintc,#ffffff);transition:background .8s ease;margin-inline:calc(var(--gutter) * -1)}
+  .pile{inset:16px var(--gutter) 26px}
+  .step{min-height:60vh;align-items:flex-start;padding:24px 0}
+  .step-card{opacity:1;transform:none}
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tile{opacity:1}}
+</style>
+</head>
+<body class="theme-paper">
+<div id="sf-nav-mount"></div>
+<script src="/nav.js"></script>
+
+<main class="frame">
+  <header class="proj-header split">
+    <div class="proj-title">
+      <h1><span class="eyebrow">Spinfinity's</span>Math <span class="w">Creatures</span></h1>
+    </div>
+    <div class="proj-aside"><div class="tally"><div class="tally-n" id="statusLine"></div></div></div>
+  </header>
+  <div class="chips" id="filterRow">
+    <span class="chips-label">show me —</span>
+    <button class="chip active" data-filter="all">all creatures</button>
+    <button class="chip" data-filter="center:Refuge">Refuge</button>
+    <button class="chip" data-filter="center:RGH">RGH (govt. school)</button>
+    <button class="chip" data-filter="has-questions">has questions</button>
+  </div>
+  <div class="scrolly" id="grid">
+    <div class="loading-state">fetching creatures<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox"><div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">&#x2715;</button>
+  <div class="lb-img"><img id="lbImg" alt=""></div>
+  <div class="lb-text"><div class="lb-name" id="lbName"></div><div class="lb-meta" id="lbMeta"></div><div class="lb-desc" id="lbDesc"></div><div class="lb-q" id="lbQ"></div><div class="lb-tags" id="lbTags"></div></div>
+</div></div>
+
+<div id="sf-footer-mount"></div>
+<script>
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSI6LsxxrOjecL2-xYydl_MTemNjImNNzS5rKcKRhwMKU5UjZs9r2LJv0zLElB3eQfhr20cT8O13vcy/pub?output=csv&gid=0";
+
+const FALLBACK = [
+  {file:"MathCreature_Refuge_1",name:"Maria",center:"Refuge",standard:"6th",gender:"F",description:"This is the only mildly positive drawing from the Refuge group. She\u2019s drawn a cute little girl and written, \u201cyou are very interesting.\u201d She\u2019s visualized her math person as a girl made of shapes. You can see triangles and other elements of math, very mildly.",emotion:"Neutral, mildly positive",form:"made of shapes",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_1.png"},
+  {file:"MathCreature_Refuge_2",name:"Maths Man",center:"Refuge",standard:"9th",gender:"F",description:"She starts by writing an acronym for math: \u201cMental Attack to Hyper students.\u201d Then she says, \u201cI\u2019m not gonna let you go away from me.\u201d Her math human has shapes built into the body \u2014 a triangle for a nose, pencils for hands, and squares for eyes. Next to it, she\u2019s written, \u201cyou actually look great and cute.\u201d",emotion:"Aggressive, threatening, anger",form:"made of shapes",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_2.png"},
+  {file:"MathCreature_Refuge_3",name:"Itachi",center:"Refuge",standard:"10th",gender:"F",description:"This math person is called Itachi. The math person is made up of shapes: a triangular cone for a hat, a face drawn with this emoji :-|, circles for feet, and rectangles for the rest of the body.\n\nThe conversation is very aggressive. It says, \u201cWhy the hell did you find math, Itachi?\u201d She also asks, \u201cIs your home built with numbers, Itachi?\u201d At the end, she writes, \u201cMy mood just goes off because of you, Itachi, because of this math.\u201d",emotion:"aggressive, mood off, existential",form:"made of shapes",questions:"Why the hell did you find math? | Is your home built with numbers?",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_3.png"},
+  {file:"MathCreature_Refuge_5",name:"Killer",center:"Refuge",standard:"8th",gender:"F",description:"This math person is named Killer. It has Xs for eyes, an equal sign for a mouth, 3s for ears, a conical hat, and a body made of rectangles. The second half of the image has huge letters: \u201cWHY did you come into this world?\u201d The tone is very aggressive and direct.",emotion:"anger, rage, aggressive, direct, existential",form:"literal, made of shapes, made of numbers",questions:"WHY did you come into this world?",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_5.png"},
+  {file:"MathCreature_Refuge_6",name:"torture killer",center:"Refuge",standard:"8th",gender:"F",description:"This math creature is called Torture Killer. It has a 1 for a nose. Parts of the body are colored green: the cap, the hands, a belt, and the shoes. There\u2019s \u201c8288\u201d written on the shirt.\n\nShe\u2019s written a letter to Maths: \u201cDear Maths, Hello. Who created you? Because of you, I got scolding from when I was 6 years old, means from 1st standard to 8th standard. Get out of this world. Don\u2019t think that after this people die next generation. I will come next generation also. Don\u2019t ever come back, The next generation\u2019s children will suffer. Yours sincerely, Park Eren.\u201d",emotion:"anger, rage, aggressive, direct, threatening, humiliation, scolded",form:"literal, made of numbers, humanlike, oppressive",questions:"Who created you?",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_6.png"},
+  {file:"MathCreature_Refuge_7",name:"numb",center:"Refuge",standard:"8th",gender:"F",description:"This math person is called Numb, because numbers make her feel numb. She\u2019s used 1s for the hair, squares with dots inside for the eyes, and a triangle for the nose. Numb\u2019s shirt is covered in numbers 1 to 16, and the pants filled with numbers 19 to 50.\n\nShe\u2019s also drawn herself next to Numb and named herself Jasmine. Above Jasmine\u2019s head are multiplication tables, and her face looks sad and confused.\n\nJasmine is asking Numb: \u201cWho are you? Why are you created? Why did they keep your name as Maths? In the world, many students hate you. Do you have feelings? Do you cry? You are a very difficult subject for many students. I\u2019m going mad when I learn.\u201d",emotion:"existential, empathetic, going mad",form:"metaphorical, detailed, made of numbers, made of shapes, punny",questions:"Who are you? Why are you created? | Why did they keep your name as Maths? | In the world, many students hate you. Do you have feelings? Do you cry?",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_7.png"},
+  {file:"MathCreature_Refuge_8",name:"mary chacko",center:"Refuge",standard:"9th",gender:"F",description:"This math person is named Mary Chacko, which is the student\u2019s math teacher. The face is a clock, and the rest of the body is made of numbers.\n\nOn the side, there\u2019s only one question: \u201cWho is your father?\u201d",emotion:"questioning authority, existential",form:"made of shapes, made of numbers",questions:"Who is your father?",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_8.png"},
+  {file:"MathCreature_Refuge_9",name:"Chiyaan",center:"Refuge",standard:"7th",gender:"F",description:"This math creature is named Chiyaan. The face is a square. The eyes are made of sixes, the eyebrows are lines, and an X is used for the mouth. The torso is a single line, with eights for arms and nines for legs.\n\nThis one has only one question: \u201cWhy are you created?\u201d",emotion:"existential",form:"made of numbers, stick figure, made of shapes",questions:"Why are you created?",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_9.png"},
+  {file:"MathCreature_Refuge_10",name:"Mr. Math (R.D. Sharma)",center:"Refuge",standard:"2nd year B. Comm.",gender:"F",description:"This one is written by a volunteer in her second year of college. The math person is named Mr. Math (RD Sharma). The character wears a hat. The face is a smiling cube, the torso is a cone, and the lower body is an inverted cone.\n\nIt says, \u201cI\u2019m smiling because tears of kids make me happy.\u201d",emotion:"evil, questioning authority",form:"made of shapes",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_Refuge_10.png"},
+  {file:"MathCreature_RGH_1",name:"Chota Bheem",center:"RGH",standard:"4th",gender:"M",description:"Asif imagines math as Chota Bheem holding a bag of laddus. There\u2019s also something on the side that looks like a launcher. Asif has written: \u201cBheem is putting glass because he\u2019s math\u2019s teacher.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_1.png"},
+  {file:"MathCreature_RGH_2",name:"Joker",center:"RGH",standard:"4th",gender:"",description:"A clown who is juggling balls with motion trails behind them.",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_2.png"},
+  {file:"MathCreature_RGH_3",name:"Asim's Math Tree",center:"RGH",standard:"4th",gender:"M",description:"A math tree with symbols like plus signs, multiplication signs, division signs, and minus signs arranged in a triangular pattern in the leaves. The tree trunk has a smiling face and two separate hands with leaves, making it look like a humanoid tree.",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_3.png"},
+  {file:"MathCreature_RGH_4",name:"Math Apple",center:"RGH",standard:"4th",gender:"M",description:"A math apple with square eyes and the word \u201cmath\u201d written below them. Around the apple are multiplication, division, plus and minus signs.\n\nThe child wrote: \u201cHe is boy, he is a smart person and the math is taking a class. The apple math is crying because I ate math apple half. It is so sad and the student is laughing.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_4.png"},
+  {file:"MathCreature_RGH_5",name:"Harshita's Math Tree",center:"RGH",standard:"4th",gender:"F",description:"Harshita\u2019s math tree. Instead of fruits, the leaves contain symbols and numbers. On the trunk there is an evil smiling face. Below the leaves, two additional branches act like hands reaching outward, almost as if the tree is coming to get you.",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_5.png"},
+  {file:"MathCreature_RGH_7",name:"Sun Teacher",center:"RGH",standard:"4th",gender:"",description:"A sun that\u2019s teaching math. It\u2019s wearing glasses and holding a sheet with math symbols, smiling and sweating. Behind it is a blackboard with equations including long division and a BODMAS equation.",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_7.png"},
+  {file:"MathCreature_RGH_8",name:"Math Cat",center:"RGH",standard:"4th",gender:"F",description:"A cat made entirely of mathematical shapes. The face is a circle, the ears are triangles, the eyes are circles, the nose is a triangle, and the mouth is an oval. The torso and arms are rectangles.",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_8.png"},
+  {file:"MathCreature_RGH_9",name:"Ravi",center:"RGH",standard:"4th",gender:"",description:"A creature called Ravi with a cap shaped like a whistle. An arrow pointing right says \u201caddition,\u201d and an arrow pointing left says \u201csubtraction.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_9.png"},
+  {file:"MathCreature_RGH_10",name:"Rocky",center:"RGH",standard:"4th",gender:"F",description:"A robot-like creature with a circular face and two antennae. The torso is a square, the arms are rectangles with spheres for hands. The text says \u201cit is look like boy and smart.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_10.png"},
+  {file:"MathCreature_RGH_12",name:"Shabnam's Math Robot",center:"RGH",standard:"4th",gender:"F",description:"A robot with two antennae and an oval-ish face with a smiling mouth. Square torso with circles for buttons, rectangular limbs, rounded arms, and rectangular feet. The text says, \u201cIt look like boy and smart.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_12.png"},
+  {file:"MathCreature_RGH_13",name:"Yamraj",center:"RGH",standard:"4th",gender:"",description:"A ghost-like creature holding a scythe, like a grim reaper. Behind it are smaller versions which look like bodyguards. The text says, \u201cMy name is Yamraj.\u201d (Yamraj is the god of death in Hindu culture.)",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_13.png"},
+  {file:"MathCreature_RGH_14",name:"King",center:"RGH",standard:"4th",gender:"M",description:"A creature called King with a square head, Xs for eyes, a division sign for a nose, and a curved mouth with teeth. The text reads, \u201cThis is a boy. He look very smart. Her name is King. King is a mathmatics.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_14.png"},
+  {file:"MathCreature_RGH_15",name:"Hema's Math Tree",center:"RGH",standard:"4th",gender:"F",description:"A tree with math symbols among the leaves. The trunk has a playful face with a smiling expression, visible eyelashes and eyebrows, and a tongue sticking out.",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_15.png"},
+  {file:"MathCreature_RGH_16",name:"Harry",center:"RGH",standard:"4th",gender:"F",description:"A creature named Harry with a playful smile and Xs for ears. A circle for the torso, rectangles for limbs, and circles for the hands and feet. The text says, \u201cit look like boy and good.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_16.png"},
+  {file:"MathCreature_RGH_17",name:"Pradeep's Math Face",center:"RGH",standard:"4th",gender:"M",description:"Just the face of a creature. The eyes are division signs, the nose is a 1, and the face is formed using a minus sign.\n\nThe child wrote: \u201cFirst division is so bad because the sum is so long. Next one is we will demand tables. And then three, then subtraction can do the maths and we can count.\u201d",emotion:"",form:"",questions:"",image:"https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/trimmed/MathCreature_RGH_17.png"}
+];
+
+// ── CSV PARSER ──
+// Parses character-by-character so quoted multiline fields (long descriptions
+// with real newlines) never get split incorrectly.
+function parseCSV(text) {
+  const src = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+  const rows = [];
+  let row = [], field = '', inQ = false, i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    if (inQ) {
+      if (ch === '"' && src[i+1] === '"') { field += '"'; i += 2; }
+      else if (ch === '"')                { inQ = false; i++; }
+      else                                { field += ch; i++; }
+    } else {
+      if      (ch === '"')  { inQ = true; i++; }
+      else if (ch === ',')  { row.push(field.trim()); field = ''; i++; }
+      else if (ch === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; i++; }
+      else                  { field += ch; i++; }
+    }
+  }
+  row.push(field.trim());
+  if (row.some(f => f !== '')) rows.push(row);
+
+  if (rows.length < 2) return [];
+
+  const headers = rows[0];
+  const idx = n => headers.indexOf(n);
+  const COL = {
+    file: idx('File Name'), name: idx('Math creature name'), center: idx('Learning Center'),
+    standard: idx('Standard'), gender: idx('Gender'), description: idx('Description/Alt Text'),
+    emotion: idx('emotion'), form: idx('form'), questions: idx('Questions'), image: idx('Link to image'),
+  };
+
+  return rows.slice(1).map(r => {
+    const name = COL.name >= 0 ? (r[COL.name] || '').trim() : '';
+    if (!name) return null;
+    const get = k => COL[k] >= 0 ? (r[COL[k]] || '') : '';
+    return { file: get('file'), name, center: get('center'), standard: get('standard'),
+             gender: get('gender'), description: get('description'), emotion: get('emotion'),
+             form: get('form'), questions: get('questions'), image: get('image') };
+  }).filter(Boolean);
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// steady little tilt per item, so things look hand-hung but never reshuffle their angles
+const tilt = (i, max) => (((i * 37) % 11) / 10 * 2 - 1) * max;
+
+// ── IMAGES ──
+// Grid uses the small WebP in thumbs/ (named after the sheet's "File Name"); the full drawing
+// loads only in the lightbox, through jsDelivr pinned to a commit (bump the hash when drawings change).
+const CDN = 'https://cdn.jsdelivr.net/gh/spinfinity-adt/math-creatures@b1091f3/';
+const RAW = 'https://raw.githubusercontent.com/spinfinity-adt/math-creatures/main/';
+const fullSrc = c => (c.image || '').replace(RAW, CDN);
+const thumbSrc = c => c.file ? 'thumbs/' + c.file + '.webp' : fullSrc(c);
+const DIMS = {"MathCreature_RGH_1":[720,826],"MathCreature_RGH_10":[684,1080],"MathCreature_RGH_11":[720,405],"MathCreature_RGH_12":[656,1080],"MathCreature_RGH_13":[720,961],"MathCreature_RGH_14":[686,1080],"MathCreature_RGH_15":[720,1074],"MathCreature_RGH_16":[720,1074],"MathCreature_RGH_17":[720,826],"MathCreature_RGH_18":[720,1064],"MathCreature_RGH_19":[720,988],"MathCreature_RGH_2":[657,1080],"MathCreature_RGH_20":[703,1080],"MathCreature_RGH_21":[720,977],"MathCreature_RGH_22":[720,515],"MathCreature_RGH_23":[720,847],"MathCreature_RGH_24":[695,1080],"MathCreature_RGH_25":[695,1080],"MathCreature_RGH_26":[720,571],"MathCreature_RGH_27":[720,471],"MathCreature_RGH_28":[720,953],"MathCreature_RGH_3":[720,976],"MathCreature_RGH_4":[720,543],"MathCreature_RGH_5":[720,883],"MathCreature_RGH_6":[720,970],"MathCreature_RGH_7":[720,929],"MathCreature_RGH_8":[662,1074],"MathCreature_RGH_9":[696,1080],"MathCreature_Refuge_1":[720,623],"MathCreature_Refuge_10":[703,1080],"MathCreature_Refuge_2":[649,1080],"MathCreature_Refuge_3":[709,1080],"MathCreature_Refuge_4":[720,999],"MathCreature_Refuge_5":[720,1013],"MathCreature_Refuge_6":[720,1061],"MathCreature_Refuge_7":[720,968],"MathCreature_Refuge_8":[720,764],"MathCreature_Refuge_9":[720,665]};
+
+// rows the sheet hasn't named yet carry the file name as their name — show those untitled
+const nameOf = c => /^MathCreature_/.test(c.name) ? '' : c.name.replace(/(^|\s)\w/g, l => l.toUpperCase());
+const metaOf = c => [c.center, c.standard ? 'Std. ' + c.standard : null].filter(Boolean).join(' \u00b7 ');
+const qsOf = c => c.questions ? c.questions.split('|').map(q => q.trim()).filter(Boolean) : [];
+
+// ── BUILD CARD ──
+function buildCard(c, i) {
+  const card = document.createElement('article');
+  card.className = 'sheet'; card.tabIndex = 0;
+  card.dataset.center = c.center;
+  card.dataset.hasQuestions = c.questions ? 'true' : 'false';
+  card.style.setProperty('--r', tilt(i + 3, 2.2).toFixed(2) + 'deg');
+  card.style.setProperty('--tr', tilt(i + 7, 5).toFixed(1) + 'deg');
+  card.style.animationDelay = Math.min(i * 35, 700) + 'ms';
+  const name = nameOf(c), q = qsOf(c), d = DIMS[c.file];
+  card.innerHTML =
+    '<div class="sheet-paper">' + (thumbSrc(c) ? '<img src="' + esc(thumbSrc(c)) + '"' + (d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '') +
+      ' alt="' + esc(name || 'Math creature drawing') + '" loading="' + (i < 8 ? 'eager' : 'lazy') + '">' : '') + '</div>' +
+    (q.length ? '<div class="bubble"><em>asked math \u2014</em>' + esc(q[0]) + (q.length > 1 ? '<b>+' + (q.length - 1) + '</b>' : '') + '</div>' : '') +
+    '<div class="sheet-cap">' +
+    (name ? '<div class="sheet-name">' + esc(name) + '</div>' : '') +
+    '<div class="sheet-meta">' + esc(metaOf(c)) + '</div>' +
+    (c.emotion ? '<div class="sheet-feel">' + esc(c.emotion) + '</div>' : '') +
+    '</div>';
+  const img = card.querySelector('img');
+  // no thumbnail for this drawing yet → fall back to the full image
+  if (img) img.addEventListener('error', function () { if (fullSrc(c) && img.src !== fullSrc(c)) img.src = fullSrc(c); }, { once: true });
+  card.addEventListener('click', function () { openLightbox(c); });
+  card.addEventListener('keydown', function (e) { if (e.key === 'Enter') openLightbox(c); });
+  return card;
+}
+
+// ── RENDER ──
+function buildNote() {
+  var n = document.createElement('div');
+  n.className = 'note';
+  n.innerHTML = '<div class="note-inner">' +
+    '<div class="note-body">' +
+    '<p>I asked my students to <em>imagine Math as a person or living being</em> \u2014 and to draw it, name it, and ask it whatever they wanted.</p>' +
+    '<p>These math creatures were made by <strong>bold, brilliant girls aged 9\u201314</strong> at an orphanage where the math trauma is almost generational \u2014 and by <strong>4th standard students</strong> at a government school.</p>' +
+    '<p>Learning math is an incredibly emotional experience. In our education system, being good at math means you are smart, and being bad at math means you\'re not. Over time, these labels shape how children see themselves.</p>' +
+    '<p>Spinfinity is about breaking out of these labels, and exploring math through the body. We use hula hoops as a tool to play and spin math concepts.</p>' +
+    '</div>' +
+    '<div class="note-sig">\u2014 <strong>Aditi Bhat</strong>, Chief Spinner at Spinfinity</div>' +
+    
+    '</div>';
+  return n;
+}
+var activeFilter = 'all', allData = [], shown = [], mode = 'intro', current = -1, stepObs = null, stepEls = [], activeStep = null, ticking = false;
+var TAPES = ['#4FA393', '#FFBD35', '#8267BE', '#b996ec'];
+// story order: the 4th standard kids first, then Refuge (swap these two to flip it)
+var CHAPTERS = [
+  { center: 'RGH',    title: 'RGH (govt. school)', sub: '4th standard',     tint: '#e7f3f0', sticker: '#7fd0c1' },
+  { center: 'Refuge', title: 'Refuge',             sub: 'girls aged 9–14', tint: '#f0e9f8', sticker: '#c9b3f0' }
+];
+var chapOf = function (c) { return CHAPTERS.filter(function (ch) { return ch.center === c.center; })[0]; };
+var rnd = function (k, s) { var x = Math.sin(k * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); };
+
+function renderGrid(data) { allData = data; renderStory(); }
+function matches(c) {
+  if (activeFilter === 'center:Refuge') return c.center === 'Refuge';
+  if (activeFilter === 'center:RGH')    return c.center === 'RGH';
+  if (activeFilter === 'has-questions') return !!c.questions;
+  return true;
+}
+// the child's own words lead: their questions, or else the first thing quoted in the description
+function heroOf(c) {
+  var q = qsOf(c);
+  if (q.length) return { label: 'asked math —', lines: q };
+  // first quote of three or more words (skips a single quoted word, like “math”, in a description)
+  var re = /“([^”]{4,260})”/g, m;
+  while ((m = re.exec(c.description || ''))) if (m[1].trim().split(/\s+/).length >= 3) return { label: 'wrote \u2014', lines: [m[1]] };
+  return null;
+}
+function buildStep(c, i) {
+  var s = document.createElement('article');
+  s.className = 'step'; s.dataset.i = i;
+  var name = nameOf(c), h = heroOf(c), ch = chapOf(c);
+  var desc = (c.description || '').split(/\n+/).filter(Boolean).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+  var feels = (c.emotion || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+  s.innerHTML = '<div class="step-card">' +
+    (h ? '<div class="hero"><span class="lb-q-label">' + h.label + '</span>' + h.lines.map(function (x) { return '<div class="big-bubble">' + esc(x) + '</div>'; }).join('') + '</div>' : '') +
+    (name ? '<div class="sheet-name">' + esc(name) + '</div>' : '') +
+    '<div class="stickers">' +
+      (c.center ? '<span class="stk" style="--c:' + (ch ? ch.sticker : '#FFBD35') + ';--t:' + (rnd(i, 4) * 4 - 2).toFixed(1) + 'deg">' + esc(c.center) + '</span>' : '') +
+      (c.standard ? '<span class="stk" style="--c:#FFD27A;--t:' + (rnd(i, 5) * 4 - 2).toFixed(1) + 'deg">Std. ' + esc(c.standard) + '</span>' : '') +
+    '</div>' +
+    (desc ? '<div class="step-desc">' + desc + '</div>' : '') +
+    (feels.length ? '<div class="feels">' + feels.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+    '</div>';
+  return s;
+}
+function buildChap(ch, list, first) {
+  var s = document.createElement('article');
+  s.className = 'step step-chap'; s.dataset.i = first;
+  s.innerHTML = '<div class="step-card"><div class="chap-n">' + list.length + '</div>' +
+    '<div class="chap-t">creature' + (list.length !== 1 ? 's' : '') + ' from ' + esc(ch.title) + '</div>' +
+    '<div class="chap-m">' + esc(ch.sub) + '</div>' +
+    '<div class="strip">' + list.map(function (c, k) { return '<img src="' + esc(thumbSrc(c)) + '" alt="" loading="lazy" style="--t:' + (rnd(k, 6) * 8 - 4).toFixed(1) + 'deg">'; }).join('') + '</div></div>';
+  return s;
+}
+function renderStory() {
+  // RGH and Refuge take turns, each in sheet order (anything else goes at the end)
+  var lists = CHAPTERS.map(function (ch) { return allData.filter(function (c) { return c.center === ch.center && matches(c); }); });
+  var ordered = [];
+  for (var r = 0; lists.some(function (l) { return r < l.length; }); r++) lists.forEach(function (l) { if (r < l.length) ordered.push(l[r]); });
+  allData.forEach(function (c) { if (!chapOf(c) && matches(c)) ordered.push(c); });
+  shown = ordered; mode = ''; current = -1;
+  if (stepObs) stepObs.disconnect();
+  updateCount();
+  var grid = $('grid');
+  if (!shown.length) { grid.innerHTML = '<div class="loading-state">no creatures found</div>'; return; }
+  grid.innerHTML = '<div class="stage"><div class="pile" id="pile"></div><div class="stage-count" id="stageCount"></div></div><div class="steps" id="steps"></div>';
+  var pile = $('pile'), steps = $('steps');
+  shown.forEach(function (c, k) {
+    var el = document.createElement('div'), d = DIMS[c.file];
+    el.className = 'ps'; el.style.setProperty('--tape', TAPES[k % TAPES.length]);
+    el.innerHTML = '<div class="sheet-paper"><img src="' + esc(thumbSrc(c)) + '"' + (d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '') + ' alt="' + esc(nameOf(c) || 'Math creature drawing') + '"></div>';
+    var img = el.querySelector('img');
+    img.addEventListener('error', function () { if (fullSrc(c) && img.src !== fullSrc(c)) img.src = fullSrc(c); }, { once: true });
+    el.addEventListener('click', function () { openLightbox(c); });
+    pile.appendChild(el);
+  });
+  // intro (your note, unchanged) → each chapter: a divider, then its creatures → the full wall again
+  var note = buildNote(), intro = document.createElement('article');
+  intro.className = 'step step-intro'; intro.dataset.mode = 'intro';
+  intro.innerHTML = '<div class="step-card">' + note.querySelector('.note-inner').innerHTML + '</div>';
+  steps.appendChild(intro);
+  // creatures with no name or description yet still get taped onto the wall, just without a text block
+  shown.forEach(function (c, i) { if (nameOf(c) || c.description) steps.appendChild(buildStep(c, i)); });
+  var end = document.createElement('article');
+  end.className = 'step step-end'; end.dataset.mode = 'end';
+  end.innerHTML = '<div class="step-card"><div class="chap-n">' + shown.length + '</div><div class="chap-t">math creatures</div><div class="chap-m">tap any drawing to see it up close</div></div>';
+  steps.appendChild(end);
+  stepEls = Array.prototype.slice.call(steps.querySelectorAll('.step'));
+  activeStep = null;
+  sizePile();
+  pickStep();
+}
+function setStage(m, i) {
+  if (m === mode && i === current) return;
+  mode = m; current = i;
+  var c = shown[i], ch = c && chapOf(c);
+  var tc = '#ffffff'; // white throughout (the per-school tints are still in CHAPTERS if wanted)
+  $('tint').style.background = tc; $('grid').style.setProperty('--tintc', tc || 'var(--bg)');
+  $('stageCount').textContent = mode === 'one' ? (i + 1) + ' / ' + shown.length : '';
+  layout();
+}
+function pickStep() {
+  ticking = false;
+  var mid = window.innerHeight / 2, best = null, bd = Infinity;
+  stepEls.forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    var d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+    if (d < bd) { bd = d; best = el; }
+  });
+  if (!best || best === activeStep) return;
+  if (activeStep) activeStep.classList.remove('active');
+  activeStep = best; best.classList.add('active');
+  var m = best.dataset.mode;
+  setStage(m || 'one', m ? -1 : +best.dataset.i);
+}
+window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(pickStep); } }, { passive: true });
+
+// every drawing has a fixed scatter spot; the current one comes forward, big, on top.
+// Each sheet is laid out once at its big size; moving and shrinking is transform only.
+var pileW = 0, pileH = 0;
+function sizePile() {
+  var pile = $('pile'); if (!pile) return;
+  pileW = pile.clientWidth; pileH = pile.clientHeight;
+  Array.prototype.forEach.call(pile.children, function (el, k) {
+    var d = DIMS[shown[k].file] || [720, 900], ar = d[0] / d[1];
+    el._big = Math.min(pileW * .64, pileH * .86 * ar); el._ar = ar;
+    el.style.width = el._big + 'px';
+  });
+  layout();
+}
+function layout() {
+  var pile = $('pile'); if (!pile) return;
+  var W = pileW, H = pileH;
+  Array.prototype.forEach.call(pile.children, function (el, k) {
+    var ar = el._ar, B = el._big;
+    var on = mode !== 'one' || k <= current, top = mode === 'one' && k === current, w, h, cx, cy, r;
+    if (top) { w = B; cx = W / 2; cy = H / 2; r = (rnd(k, 3) * 2 - 1) * 2.5; }
+    else { w = Math.min(W * (mode === 'one' ? .27 : .25), H * .36 * ar); h = w / ar; cx = w / 2 + rnd(k, 1) * (W - w); cy = h / 2 + rnd(k, 2) * (H - h); r = (rnd(k, 3) * 2 - 1) * 13; }
+    var sc = (w / B) * (on ? 1 : .9);
+    el.style.transform = 'translate(' + (cx - B / 2).toFixed(1) + 'px,' + (cy - B / ar / 2 + (on ? 0 : 40)).toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+    el.style.zIndex = top ? 999 : k + 1;
+    el.classList.toggle('off', !on); el.classList.toggle('top', top);
+  });
+}
+window.addEventListener('resize', sizePile);
+(function () { var t = document.createElement('div'); t.className = 'tint'; t.id = 'tint'; document.body.prepend(t); })();
+function updateCount() {
+  var n = shown.length;
+  $('statusLine').innerHTML = '<strong>' + n + '</strong> creature' + (n !== 1 ? 's' : '');
+}
+
+// ── FILTERS ──
+function applyFilter() {
+  renderStory();
+  var top = $('grid').getBoundingClientRect().top;
+  if (top < 0) window.scrollBy(0, top - 70);
+}
+document.querySelectorAll('#filterRow .chip').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('#filterRow .chip').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilter();
+  });
+});
+
+// ── LIGHTBOX ──
+function openLightbox(c) {
+  var img = $('lbImg'), full = fullSrc(c), name = nameOf(c), q = qsOf(c);
+  // show the (already cached) thumbnail instantly, swap in the full drawing when ready
+  img.src = thumbSrc(c); img.alt = name || 'Math creature drawing'; img.dataset.want = full;
+  if (full) { var hi = new Image(); hi.onload = function () { if (img.dataset.want === full) img.src = full; }; hi.src = full; }
+  $('lbName').textContent = name;
+  $('lbMeta').textContent = metaOf(c);
+  $('lbDesc').innerHTML = esc(c.description || '').replace(/\n+/g, '<br><br>');
+  $('lbQ').innerHTML = q.length ? '<span class="lb-q-label">asked math \u2014</span>' + q.map(function (x) { return '<div class="bubble">' + esc(x) + '</div>'; }).join('') : '';
+  $('lbTags').innerHTML = [c.emotion, c.form].filter(Boolean).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+  showLb();
+}
+
+function showLb() { $('lightbox').classList.add('open'); document.body.style.overflow = 'hidden'; $('lbClose').focus(); }
+function closeLb() { $('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+$('lbClose').addEventListener('click', closeLb);
+$('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+// ── INIT ──
+// Uses localStorage to cache last-good sheet data — loads instantly on repeat visits.
+async function init() {
+  // Show cached data immediately if we have it
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem('mathCreaturesData')); } catch(e) {}
+  if (cached && cached.length) {
+    renderGrid(cached);
+  }
+
+  // Then try to fetch fresh data in background
+  try {
+    var res = await fetch(SHEET_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var text = await res.text();
+    var data = parseCSV(text);
+    if (data.length === 0) throw new Error('empty');
+    localStorage.setItem('mathCreaturesData', JSON.stringify(data));
+    renderGrid(data);
+  } catch(err) {
+    console.warn('Sheet fetch failed:', err);
+    if (!cached || !cached.length) {
+      renderGrid(FALLBACK);
+    }
+  }
+}
+
+init();
+</script>
+</body>
+</html>

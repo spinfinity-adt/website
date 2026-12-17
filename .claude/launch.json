@@ -24,6 +24,22 @@
     "/private/tmp/claude-501/-Users-aditi-Documents-website/3fe5010a-7b6b-4cbb-a5f0-14151fee0704/scratchpad/serve.py"
    ],
    "port": 4190
+  },
+  {
+   "name": "site-serve",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "/private/tmp/claude-501/-Users-aditi--claude-spares-spare-my6zMT/b8150048-4504-4fdf-82bf-75570651e0fc/scratchpad/serve.py"
+   ],
+   "port": 8791
+  },
+  {
+   "name": "site-root",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "/private/tmp/claude-501/-Users-aditi--claude-spares-spare-goCto4/21e4f5d7-6c49-4fb2-b8cb-e25451db02c4/scratchpad/serve.py"
+   ],
+   "port": 4217
   }
  ]
 }
