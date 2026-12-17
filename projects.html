@@ -93,55 +93,56 @@
   //   participatory: true also shows it under participatory viz
   //   every tab lists projects A–Z by name (sorted below), so the order here doesn't matter
   //   made: any of "art", "data", "technology", "math", "movement" - these colour the project's hoop
+  //   img: a 16:10 picture, about 800x500 (the card crops to 16:10); images/thumbs/ holds the small card versions
   const projects = [
    
-    { name:"Hoop School: Math Edition!", url:"https://spinfinity.in/hoop-school-math-edition/", img:"images/hoop-school-math.jpg",
+    { name:"Hoop School: Math Edition!", url:"https://spinfinity.in/hoop-school-math-edition/", img:"images/thumbs/hoop-school-math.jpg",
       kind:"learning", made:["art","data","math","movement"],
       desc:"Six sessions of “Hoop School: Math Edition!” took place over two weeks." },
-    { name:"Climate Stripes", url:"https://spinfinity.in/climate-stripes", img:"images/climate-stripes.jpg",
+    { name:"Climate Stripes", url:"https://spinfinity.in/climate-stripes", img:"images/thumbs/climate-stripes.jpg",
       kind:"tech", made:["art","data","movement","math"],
       desc:"A data performance turning 175 years of global temperature into a wall of colour — Ed Hawkins' climate stripes brought to life with long-exposure photography." },
-    { name:"Math Creatures", url:"https://spinfinity.in/math-creatures", img:"images/math-creatures.jpg",
+    { name:"Math Creatures", url:"https://spinfinity.in/math-creatures", img:"images/thumbs/math-creatures.jpg",
       kind:"learning", made:["art","data","math"],
       desc:"Kids were asked: what does math look like to you? This gallery is their answer — hand-drawn creatures with personalities, fears, and superpowers." },
 
-    { name:"100 Days of Making", url:"https://spinfinity.in/100-days-of-making/", img:"images/100-days-of-making.jpg",
+    { name:"100 Days of Making", url:"https://spinfinity.in/100-days-of-making/", img:"images/thumbs/100-days-of-making.jpg",
       kind:"tech", made:["art","data","technology","math","movement"],
       desc:"One hundred days. One small thing made each day. A log of experiments, failures, sketches and surprises — proof that the practice matters more than the output." },
 
-    { name:"Mosaic Data Viz", url:"https://spinfinity.in/mosaic-data-viz", img:"images/mosaic-data-viz-postcard.jpg",
+    { name:"Mosaic Data Viz", url:"https://spinfinity.in/mosaic-data-viz", img:"images/thumbs/mosaic-data-viz-postcard.jpg",
       kind:"tech", participatory:true, made:["data","technology","art"],
       desc:"A creative coding recreation of a community data selfie — collecting and visualising people's data at Mosaic, a live community event." },
 
-    { name:"Hilbert Curve Cat", url:"https://spinfinity.in/hilbert-curve-cat/", img:"images/hilbert-curve-cat.jpg",
+    { name:"Hilbert Curve Cat", url:"https://spinfinity.in/hilbert-curve-cat/", img:"images/thumbs/hilbert-curve-cat.jpg",
       kind:"tech", made:["technology","art","math"],
       desc:"An unlimited cat generator — every cat rendered in the style of a Hilbert curve, the space-filling mathematical path that never quite repeats itself." },
 
-    { name:"Hoop Trick Shapes", url:"https://spinfinity.in/hoop-trick-shapes/", img:"images/hoop-trick-shapes.jpg",
+    { name:"Hoop Trick Shapes", url:"https://spinfinity.in/hoop-trick-shapes/", img:"images/thumbs/hoop-trick-shapes.jpg",
       kind:"learning", made:["art","data","math","movement"],
       desc:"Students drew the shapes they saw the hoop make after learning each trick — Barrel Roll, Cylinder, Sphere, Weave. A gallery of motion interpreted by hand." },
 
-    { name:"Vibe Shift", url:"https://spinfinity.in/vibe-shift/", img:"images/vibe-shift.jpg",
+    { name:"Vibe Shift", url:"https://spinfinity.in/vibe-shift/", img:"images/thumbs/vibe-shift.jpg",
       kind:"tech", participatory:true, made:["technology","data"],
       desc:"A generative data portrait gallery made with Claude. Tell it who you are — your loves, your chaos, your aesthetics — and it translates you into a living p5.js sketch." },
 
-    { name:"Hands of Vizchitra", url:"https://spinfinity.in/hands-of-vizchitra/", img:"images/hands-of-vizchitra-postcard.jpg",
+    { name:"Hands of Vizchitra", url:"https://spinfinity.in/hands-of-vizchitra/", img:"images/thumbs/hands-of-vizchitra-postcard.jpg",
       kind:"tech", participatory:true, made:["data","art","technology"],
       desc:"At Vizchitra 2025, ~44 people traced a hand and encoded themselves onto it in highlighter and ink. Every hand redrawn as data — click one to see the original paper." },
 
-    { name:"FOSS Contribution Chart!", url:"https://spinfinity.in/indiafoss2026/", img:"images/indiafoss2026.jpg",
+    { name:"FOSS Contribution Chart!", url:"https://spinfinity.in/indiafoss2026/", img:"images/thumbs/indiafoss2026.jpg",
       kind:"tech", participatory:true, made:["data","art"],
       desc:"Inspired by github contribution charts, this was an attempt to record all the IndiaFOSS 2026 attendees" },
 
-    { name:"Science Sante Selfies", url:"https://spinfinity.in/science-sante-selfies/", img:"images/science-sante-selfies-postcard.jpg",
+    { name:"Science Sante Selfies", url:"https://spinfinity.in/science-sante-selfies/", img:"images/thumbs/science-sante-selfies-postcard.jpg",
       kind:"tech", participatory:true, made:["data","art","technology"],
       desc:"Designed for Mosaic Science Sante #2 in March 2026. Science Sante Selfies was fun, whimsical, and revealed our thoughts on duality through particle or wave bowties!" },
 
-    { name:"Truchet-tile-wall.js", url:"https://spinfinity.in/truchet-tile-wall/", img:"images/truchet-tile-wall-postcard.jpg",
+    { name:"Truchet-tile-wall.js", url:"https://spinfinity.in/truchet-tile-wall/", img:"images/thumbs/truchet-tile-wall-postcard.jpg",
       kind:"tech", participatory:true, made:["data","art","technology","math"],
       desc:"Designed for Processing Community Day Bangalore in October 2026." },
 
-    { name:"Oota Viz", url:"https://spinfinity.in/oota-viz/", img:"images/oota-viz-postcard.jpg",
+    { name:"Oota Viz", url:"https://spinfinity.in/oota-viz/", img:"images/thumbs/oota-viz-postcard.jpg",
       kind:"tech", participatory:true, made:["data","art"],
       desc:"A plate of you, served with data" }
   ];
@@ -167,10 +168,10 @@
       + (n === 1 ? '' : ' stroke-dasharray="'+len.toFixed(2)+' '+(len*(cols.length-1)).toFixed(2)+'" stroke-dashoffset="'+(-i*len).toFixed(2)+'"')
       + ' transform="rotate(-90 42 42)"/>').join("") + '</g></svg>';
   }
-  const card = p => '<a class="ktag" data-find="'+esc(p.find||"")+'" data-kind="'+esc(p.kind)+'"'+(p.participatory ? ' data-participatory' : '')+' data-made="'+esc((p.made||[]).join(" "))+'" href="'+esc(p.url)+'">'
+  const card = (p, i) => '<a class="ktag" data-find="'+esc(p.find||"")+'" data-kind="'+esc(p.kind)+'"'+(p.participatory ? ' data-participatory' : '')+' data-made="'+esc((p.made||[]).join(" "))+'" href="'+esc(p.url)+'">'
       + '<span class="hoop-slot" title="'+esc((p.made||[]).join(", "))+'">'+hoop(p.made)+'</span>'
       + '<span class="ktag-card">'
-      + '<span class="ktag-img paper-print"><img src="'+esc(p.img)+'" alt="" loading="lazy"/></span>'
+      + '<span class="ktag-img paper-print"><img src="'+esc(p.img)+'" alt="" width="800" height="500" decoding="async"'+(i < 3 ? ' fetchpriority="high"' : ' loading="lazy"')+'/></span>'
       + '<span class="ktag-name paper-title">'+esc(p.name)+'</span>'
       + '<span class="ktag-desc">'+esc(p.desc)+'</span>'
       + '</span></a>';
