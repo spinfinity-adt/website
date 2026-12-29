@@ -18,6 +18,14 @@
 .hoop-key svg{display:block;width:100%;height:auto}
 .hoop-key text{font-family:var(--hand);font-weight:800;letter-spacing:.02em}
 .hoop-key .small{display:none}
+.stripe{cursor:pointer;transition:opacity .15s ease}
+.stripe .tape{transition:stroke-width .15s ease}
+.stripe:hover .tape,.stripe[aria-pressed="true"] .tape{stroke-width:var(--wide)}
+.hoop-key.picked .stripe[aria-pressed="false"]{opacity:.3}
+.hoop-key.picked .stripe[aria-pressed="false"]:hover{opacity:.7}
+.stripe:focus{outline:0}
+.stripe .focus{stroke:none}
+.stripe:focus-visible .focus{stroke:var(--accent3)}   /* a yellow line under the stripe; a box would be cut off by the curve */
 .rings-empty{margin-top:2rem;color:var(--muted)}
 .proj-note{max-width:var(--measure);margin:.2rem 0 1.1rem;font-size:1.02rem;line-height:1.65;color:var(--text)}
 .proj-note:empty{display:none}
@@ -26,13 +34,13 @@
 .pick-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px clamp(24px,5vw,72px)}
 .pick-say{flex:0 0 auto;max-width:100%;padding-bottom:.4rem}
 .show-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin-bottom:.7rem}
-.proj-show{display:block;max-width:100%;field-sizing:content;font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,4vw,2.85rem);line-height:1.15;letter-spacing:-.018em;color:var(--text);cursor:pointer;
-  -webkit-appearance:none;appearance:none;border:0;border-radius:0;margin:0;padding:.1rem 1.25em .1rem 0;transition:color .15s ease;
+.show-word{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,4vw,2.85rem);line-height:1.15;letter-spacing:-.018em;color:var(--text);
+  padding:.1rem 1.25em .1rem 0;transition:color .15s ease;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23502064' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .2em center/.55em auto}
-.proj-show option{font-family:var(--hand);font-size:1rem;font-weight:600}
-.proj-show:hover{color:var(--accent2)}
-.proj-show:focus{outline:0}
-.proj-show:focus-visible{outline:2px solid var(--accent3);outline-offset:4px}
+/* the real dropdown lies invisibly over the big word: the open menu takes its text size from here, so it stays normal-sized */
+.proj-show{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-family:var(--hand);font-size:1rem;font-weight:600}
+.show-wrap:hover .show-word{color:var(--accent2)}
+.show-wrap:has(.proj-show:focus-visible){outline:2px solid var(--accent3);outline-offset:4px}
 .proj-search{font-family:var(--hand);font-size:1rem;color:var(--text);background:transparent;border:0;border-bottom:2px solid var(--border);border-radius:0;
   padding:.45rem .1rem;width:min(100%,240px);outline:none;transition:border-color .15s}
 .proj-search::placeholder{color:var(--muted)}
@@ -75,6 +83,7 @@
       <div class="pick-row">
         <div class="pick-say">
           <span class="show-wrap">
+            <span class="show-word" id="show-word" aria-hidden="true">all projects</span>
             <select class="proj-show" id="proj-show" aria-label="Show">
               <option value="all">all projects</option>
               <option value="learning-engagements">learning engagements</option>
@@ -84,7 +93,7 @@
           </span>
           <input class="proj-search" id="proj-search" type="search" placeholder="search projects…" autocomplete="off" aria-label="Search projects">
         </div>
-        <div class="hoop-key" id="hoop-key" role="img" aria-label="what the hoop colours mean"></div>
+        <div class="hoop-key" id="hoop-key" role="group" aria-label="what the hoop colours mean"></div>
       </div>
       <div class="rings" id="rings"></div>
       <p class="rings-empty" id="rings-empty" hidden>nothing here with that combination yet</p>
@@ -176,7 +185,7 @@
       + (n === 1 ? '' : ' stroke-dasharray="'+len.toFixed(2)+' '+(len*(cols.length-1)).toFixed(2)+'" stroke-dashoffset="'+(-i*len).toFixed(2)+'"')
       + ' transform="rotate(-90 42 42)"/>').join("") + '</g></svg>';
   }
-  const card = (p, i) => '<a class="ktag" data-find="'+esc(p.find||"")+'" data-in="'+esc([p.kind === "learning" ? "learning-engagements" : "creative-tech"].concat(p.participatory ? "participatory-viz" : []).join(" "))+'" href="'+esc(p.url)+'">'
+  const card = (p, i) => '<a class="ktag" data-made="'+esc((p.made||[]).join(" "))+'" data-find="'+esc(p.find||"")+'" data-in="'+esc([p.kind === "learning" ? "learning-engagements" : "creative-tech"].concat(p.participatory ? "participatory-viz" : []).join(" "))+'" href="'+esc(p.url)+'">'
       + '<span class="hoop-slot" title="'+esc((p.made||[]).join(", "))+'">'+hoop(p.made)+'</span>'
       + '<span class="ktag-card">'
       + '<span class="ktag-img paper-print"><img src="'+esc(p.img)+'" alt="" width="800" height="500" decoding="async"'+(i < 3 ? ' fetchpriority="high"' : ' loading="lazy"')+'/></span>'
@@ -195,37 +204,56 @@
     names.forEach((m,i) => {
       const b = a + 2*half*size[i]/sum, id = "hk-"+cls+i, r = R - fs*.34;
       const from = i === 0 ? a - .3 : a, to = i === names.length-1 ? b + .3 : b;   // the outer stripes run on past the edge
-      out += '<path d="M'+pt(R,from)+' A'+R+' '+R+' 0 0 1 '+pt(R,to)+'" fill="none" stroke="'+MADE[m]+'" stroke-width="'+band+'"/>'
+      const arc = '<path d="M'+pt(R,from)+' A'+R+' '+R+' 0 0 1 '+pt(R,to)+'" fill="none" ';
+      out += '<g class="stripe" data-stripe="'+m+'" role="button" tabindex="0" aria-pressed="false" aria-label="'+m+'">'
+        + arc+'stroke="transparent" stroke-width="'+(band+18)+'"/>'      // a wider, unseen strip, easier to tap
+        + arc+'class="tape" stroke="'+MADE[m]+'" stroke-width="'+band+'" style="--wide:'+(band+4)+'px"/>'
+        + '<path class="focus" d="M'+pt(R-band/2-6,a)+' A'+(R-band/2-6)+' '+(R-band/2-6)+' 0 0 1 '+pt(R-band/2-6,b)+'" fill="none" stroke-width="3"/>'
         + '<path id="'+id+'" d="M'+pt(r,a)+' A'+r+' '+r+' 0 0 1 '+pt(r,b)+'" fill="none"/>'
-        + '<text font-size="'+fs+'" text-anchor="middle" fill="'+(m === "technology" || m === "movement" ? "#fff" : "#232730")+'"><textPath href="#'+id+'" startOffset="50%">'+m+'</textPath></text>';
+        + '<text font-size="'+fs+'" text-anchor="middle" fill="'+(m === "technology" || m === "movement" ? "#fff" : "#232730")+'"><textPath href="#'+id+'" startOffset="50%">'+m+'</textPath></text></g>';
       a = b;
     });
-    return '<svg class="'+cls+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+out+'</svg>';
+    return '<svg class="'+cls+'" viewBox="0 0 '+W+' '+H+'">'+out+'</svg>';
   }
   const keyEl = document.getElementById("hoop-key");
   keyEl.innerHTML = hoopKey("big", 400, 112, 218, 27, 14.5) + hoopKey("small", 290, 82, 158, 23, 12);
-  keyEl.setAttribute("aria-label", "what the hoop colours mean: " + Object.keys(MADE).join(", "));
 
   // the dropdown; each choice has its own link, e.g. projects.html#participatory-viz
   const show = document.getElementById("proj-show");
-  let query = "";
+  const tags = [...document.querySelectorAll("#rings .ktag")];
+  let query = "", stripe = "";                         // stripe: the hoop colour picked on the arc, or none
+  const inShow = t => show.value === "all" || t.dataset.in.split(" ").includes(show.value);
+  const inStripe = t => !stripe || t.dataset.made.split(" ").includes(stripe);
   function apply(){
     let n = 0;
-    document.querySelectorAll("#rings .ktag").forEach(t => {
-      const inShow = show.value === "all" || t.dataset.in.split(" ").includes(show.value);
+    tags.forEach(t => {
       const inFind = !query || query.split(/\s+/).every(w => t.dataset.find.includes(w));
-      t.hidden = !(inShow && inFind); if (!t.hidden) n++;
+      t.hidden = !(inShow(t) && inStripe(t) && inFind); if (!t.hidden) n++;
     });
     document.getElementById("rings-empty").hidden = n > 0;
+    document.getElementById("show-word").textContent = show.selectedOptions[0].text;
+    keyEl.classList.toggle("picked", !!stripe);
+    keyEl.querySelectorAll(".stripe").forEach(g => g.setAttribute("aria-pressed", String(g.dataset.stripe === stripe)));
   }
+  const setLink = () => history.replaceState(null, "", show.value === "all" ? location.pathname + location.search : "#" + show.value);
+  // the dropdown and the arc work together; if a pair has no projects, the newest choice wins and the other resets
+  const clash = () => !tags.some(t => inShow(t) && inStripe(t));
   function fromLink(){
     const h = location.hash.slice(1);
     show.value = [...show.options].some(o => o.value === h) ? h : "all";
+    if (clash()) stripe = "";
     apply();
   }
-  show.addEventListener("change", () => {
+  show.addEventListener("change", () => { if (clash()) stripe = ""; apply(); setLink(); });
+  function pick(g){                                    // the same stripe again shows everything
+    stripe = stripe === g.dataset.stripe ? "" : g.dataset.stripe;
+    if (clash()) { show.value = "all"; setLink(); }
     apply();
-    history.replaceState(null, "", show.value === "all" ? location.pathname + location.search : "#" + show.value);
+  }
+  keyEl.addEventListener("click", e => { const g = e.target.closest(".stripe"); if (g) pick(g); });
+  keyEl.addEventListener("keydown", e => {
+    const g = e.target.closest(".stripe");
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(g); }
   });
   window.addEventListener("hashchange", fromLink);
   const search = document.getElementById("proj-search");
