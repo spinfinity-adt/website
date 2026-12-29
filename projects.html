@@ -8,38 +8,42 @@
 <title>Projects — Spinfinity</title>
 <link rel="stylesheet" href="/styles.css"/>
 <style>
-/* Projects: one grid; the tabs filter it. Every project is a tag hanging off a hoop like a key ring.
+/* Projects: one grid; a dropdown and the search filter it. Every project is a tag hanging off a hoop like a key ring.
    Each hoop is a small striped SVG ring, coloured by what the project is made of. Nothing animates. */
 .proj-wrap{max-width:none;padding:32px var(--gutter) clamp(2rem,5vw,5rem)}
 .section-label{color:var(--accent1-text);font-weight:800;font-size:.8rem}
 .section-label::after{background:var(--border)}
-.hoop-key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.6rem;margin:.9rem 0 0;color:var(--muted)}
-.hoop-key button{display:inline-flex;align-items:center;gap:.45rem;font-size:.92rem;font-weight:700;padding:.4rem .3rem}
-.hoop-key button[aria-pressed="true"]{color:var(--text)}
-.hoop-key.on button[aria-pressed="false"]{opacity:.55}
+/* what the hoop colours mean: the top of one big hoop, each word written on its own stripe of tape */
+.hoop-key{flex:0 1 400px;min-width:0;margin:0}
+.hoop-key svg{display:block;width:100%;height:auto}
+.hoop-key text{font-family:var(--hand);font-weight:800;letter-spacing:.02em}
+.hoop-key .small{display:none}
 .rings-empty{margin-top:2rem;color:var(--muted)}
-.hoop-key i{display:inline-block;width:1rem;height:1rem;border-radius:50%;border:4px solid var(--k)}
 .proj-note{max-width:var(--measure);margin:.2rem 0 1.1rem;font-size:1.02rem;line-height:1.65;color:var(--text)}
 .proj-note:empty{display:none}
-.pick{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin:.4rem 0 0 -.45rem}
-/* tabs are plain words; the active one is marked (see below) */
-.pick button,.hoop-key button{position:relative;font-family:var(--hand);font-weight:800;font-size:1.05rem;line-height:1;padding:.55rem .45rem;min-width:2.6em;text-align:center;border:0;background:none;color:var(--muted);cursor:pointer;transition:color .15s ease}
-.pick button:hover,.hoop-key button:hover{color:var(--text)}
-.pick button.active{color:var(--text)}
-.pick button:focus-visible,.hoop-key button:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
-/* the active tab / colour gets the same short tilted teal underline as the headings */
-.pick button::after,.hoop-key button::after{content:'';position:absolute;pointer-events:none;opacity:0;transition:opacity .15s ease;left:.45rem;right:.45rem;bottom:-.05rem;height:4px;border-radius:4px;background:var(--accent1-text);transform:rotate(-1.2deg)}
-.pick button.active::after,.hoop-key button[aria-pressed="true"]::after{opacity:1}
 .ktag[hidden]{display:none}
-/* the tabs on the left, the search box on the right of the same row */
-.pick-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:.4rem}
-.pick-row .pick{margin-top:0}
+/* the dropdown is the page's heading, with the search under it; the big hoop rises on the right */
+.pick-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px clamp(24px,5vw,72px)}
+.pick-say{flex:0 0 auto;max-width:100%;padding-bottom:.4rem}
+.show-wrap{position:relative;display:block;width:fit-content;max-width:100%;margin-bottom:.7rem}
+.proj-show{display:block;max-width:100%;field-sizing:content;font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,4vw,2.85rem);line-height:1.15;letter-spacing:-.018em;color:var(--text);cursor:pointer;
+  -webkit-appearance:none;appearance:none;border:0;border-radius:0;margin:0;padding:.1rem 1.25em .1rem 0;transition:color .15s ease;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23502064' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .2em center/.55em auto}
+.proj-show option{font-family:var(--hand);font-size:1rem;font-weight:600}
+.proj-show:hover{color:var(--accent2)}
+.proj-show:focus{outline:0}
+.proj-show:focus-visible{outline:2px solid var(--accent3);outline-offset:4px}
 .proj-search{font-family:var(--hand);font-size:1rem;color:var(--text);background:transparent;border:0;border-bottom:2px solid var(--border);border-radius:0;
   padding:.45rem .1rem;width:min(100%,240px);outline:none;transition:border-color .15s}
 .proj-search::placeholder{color:var(--muted)}
 .proj-search:focus{border-bottom-color:var(--accent2)}
-@media (max-width:640px){.proj-search{width:100%}}
-.rings{margin-top:2.2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2.8rem 2.4rem}
+@media (max-width:860px){
+  .pick-row{flex-direction:column;align-items:stretch}
+  .proj-search{width:100%}
+  .hoop-key{flex:none;width:100%}
+  .hoop-key .big{display:none}.hoop-key .small{display:block;max-width:290px;margin-inline:auto}
+}
+.rings{margin-top:0;padding-top:1.6rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2.8rem 2.4rem}
 /* no card: the photo is the object. The hoop hangs off its top-left corner, through a punched hole,
    and the title and her line sit underneath in plain type. The whole thing is the link. */
 .ktag{position:relative;display:block;padding:30px 0 0 28px;text-decoration:none;color:var(--text);min-width:0}
@@ -69,15 +73,19 @@
       <!-- Aditi's note about the categories goes inside this paragraph; it stays hidden while empty -->
       <p class="proj-note" id="proj-note"></p>
       <div class="pick-row">
-        <div class="pick" id="pick" role="group" aria-label="show">
-          <button class="active" data-show="all">all</button>
-          <button data-show="learning">learning engagements</button>
-          <button data-show="tech">creative tech</button>
-          <button data-show="participatory">participatory viz</button>
+        <div class="pick-say">
+          <span class="show-wrap">
+            <select class="proj-show" id="proj-show" aria-label="Show">
+              <option value="all">all projects</option>
+              <option value="learning-engagements">learning engagements</option>
+              <option value="creative-tech">creative tech</option>
+              <option value="participatory-viz">participatory viz</option>
+            </select>
+          </span>
+          <input class="proj-search" id="proj-search" type="search" placeholder="search projects…" autocomplete="off" aria-label="Search projects">
         </div>
-        <input class="proj-search" id="proj-search" type="search" placeholder="search projects…" autocomplete="off" aria-label="Search projects">
+        <div class="hoop-key" id="hoop-key" role="img" aria-label="what the hoop colours mean"></div>
       </div>
-      <p class="hoop-key" id="hoop-key" role="group" aria-label="what the hoop colours mean (click one to filter)"></p>
       <div class="rings" id="rings"></div>
       <p class="rings-empty" id="rings-empty" hidden>nothing here with that combination yet</p>
     </div>
@@ -89,9 +97,9 @@
 <script>
 (function(){
   // ADD A PROJECT = add one object here. Fields: name, url, img, desc, plus
-  //   kind: "learning" (shows under learning engagements) or "tech" (shows under creative tech)
+  //   kind: "learning" (learning engagements in the dropdown) or "tech" (creative tech)
   //   participatory: true also shows it under participatory viz
-  //   every tab lists projects A–Z by name (sorted below), so the order here doesn't matter
+  //   projects are listed A–Z by name (sorted below), so the order here doesn't matter
   //   made: any of "art", "data", "technology", "math", "movement" - these colour the project's hoop
   //   img: a 16:10 picture, about 800x500 (the card crops to 16:10); images/thumbs/ holds the small card versions
   const projects = [
@@ -168,7 +176,7 @@
       + (n === 1 ? '' : ' stroke-dasharray="'+len.toFixed(2)+' '+(len*(cols.length-1)).toFixed(2)+'" stroke-dashoffset="'+(-i*len).toFixed(2)+'"')
       + ' transform="rotate(-90 42 42)"/>').join("") + '</g></svg>';
   }
-  const card = (p, i) => '<a class="ktag" data-find="'+esc(p.find||"")+'" data-kind="'+esc(p.kind)+'"'+(p.participatory ? ' data-participatory' : '')+' data-made="'+esc((p.made||[]).join(" "))+'" href="'+esc(p.url)+'">'
+  const card = (p, i) => '<a class="ktag" data-find="'+esc(p.find||"")+'" data-in="'+esc([p.kind === "learning" ? "learning-engagements" : "creative-tech"].concat(p.participatory ? "participatory-viz" : []).join(" "))+'" href="'+esc(p.url)+'">'
       + '<span class="hoop-slot" title="'+esc((p.made||[]).join(", "))+'">'+hoop(p.made)+'</span>'
       + '<span class="ktag-card">'
       + '<span class="ktag-img paper-print"><img src="'+esc(p.img)+'" alt="" width="800" height="500" decoding="async"'+(i < 3 ? ' fetchpriority="high"' : ' loading="lazy"')+'/></span>'
@@ -178,50 +186,51 @@
   projects.sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true, sensitivity:"base"}));
   projects.forEach(p => p.find = (p.name+" "+p.desc).toLowerCase());
   document.getElementById("rings").innerHTML = projects.map(card).join("");
-  document.getElementById("hoop-key").innerHTML = Object.keys(MADE).map(m => '<button type="button" data-made="'+m+'" aria-pressed="false"><i style="--k:'+MADE[m]+'"></i>'+m+'</button>').join("");
+  // the legend: the top of one hoop. Each stripe is as long as its word needs; W x H is the picture, R the hoop's radius.
+  function hoopKey(cls, W, H, R, band, fs){
+    const cx = W/2, cy = band/2 + 2 + R, half = Math.acos((cy - H)/(R + band/2)) * .94;
+    const names = Object.keys(MADE), size = names.map(m => m.length + 3.2), sum = size.reduce((a,b) => a+b, 0);
+    const pt = (r,a) => (cx + r*Math.sin(a)).toFixed(1)+" "+(cy - r*Math.cos(a)).toFixed(1);
+    let a = -half, out = "";
+    names.forEach((m,i) => {
+      const b = a + 2*half*size[i]/sum, id = "hk-"+cls+i, r = R - fs*.34;
+      const from = i === 0 ? a - .3 : a, to = i === names.length-1 ? b + .3 : b;   // the outer stripes run on past the edge
+      out += '<path d="M'+pt(R,from)+' A'+R+' '+R+' 0 0 1 '+pt(R,to)+'" fill="none" stroke="'+MADE[m]+'" stroke-width="'+band+'"/>'
+        + '<path id="'+id+'" d="M'+pt(r,a)+' A'+r+' '+r+' 0 0 1 '+pt(r,b)+'" fill="none"/>'
+        + '<text font-size="'+fs+'" text-anchor="middle" fill="'+(m === "technology" || m === "movement" ? "#fff" : "#232730")+'"><textPath href="#'+id+'" startOffset="50%">'+m+'</textPath></text>';
+      a = b;
+    });
+    return '<svg class="'+cls+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+out+'</svg>';
+  }
+  const keyEl = document.getElementById("hoop-key");
+  keyEl.innerHTML = hoopKey("big", 400, 112, 218, 27, 14.5) + hoopKey("small", 290, 82, 158, 23, 12);
+  keyEl.setAttribute("aria-label", "what the hoop colours mean: " + Object.keys(MADE).join(", "));
 
-  // all / learning engagements / creative tech / participatory viz
-  // Each tab has its own link: projects.html#learning-engagements, #creative-tech, #participatory-viz
-  const LINK = { learning:"learning-engagements", tech:"creative-tech", participatory:"participatory-viz" };
-  const pick = document.getElementById("pick");
-  // the hoop colours (art, data, ...) also filter, on top of the tab; click again to clear. Not in the link.
-  const key = document.getElementById("hoop-key");
-  let tab = "all", made = "", query = "";
+  // the dropdown; each choice has its own link, e.g. projects.html#participatory-viz
+  const show = document.getElementById("proj-show");
+  let query = "";
   function apply(){
     let n = 0;
     document.querySelectorAll("#rings .ktag").forEach(t => {
-      const inTab = tab === "all" || t.dataset.kind === tab || (tab === "participatory" && t.hasAttribute("data-participatory"));
-      const inMade = !made || t.dataset.made.split(" ").includes(made);
+      const inShow = show.value === "all" || t.dataset.in.split(" ").includes(show.value);
       const inFind = !query || query.split(/\s+/).every(w => t.dataset.find.includes(w));
-      t.hidden = !(inTab && inMade && inFind); if (!t.hidden) n++;
+      t.hidden = !(inShow && inFind); if (!t.hidden) n++;
     });
     document.getElementById("rings-empty").hidden = n > 0;
   }
-  function showTab(show){
-    tab = show;
-    pick.querySelectorAll("button").forEach(x => x.classList.toggle("active", x.dataset.show === show));
+  function fromLink(){
+    const h = location.hash.slice(1);
+    show.value = [...show.options].some(o => o.value === h) ? h : "all";
     apply();
   }
-  key.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    made = made === b.dataset.made ? "" : b.dataset.made;
-    key.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.made === made)));
-    key.classList.toggle("on", !!made);
+  show.addEventListener("change", () => {
     apply();
+    history.replaceState(null, "", show.value === "all" ? location.pathname + location.search : "#" + show.value);
   });
+  window.addEventListener("hashchange", fromLink);
   const search = document.getElementById("proj-search");
   search.addEventListener("input", () => { query = search.value.trim().toLowerCase(); apply(); });
   search.addEventListener("keydown", e => { if (e.key === "Escape") { search.value = ""; query = ""; apply(); } });
-  function fromLink(){
-    const h = location.hash.slice(1);
-    showTab(Object.keys(LINK).find(k => LINK[k] === h) || "all");
-  }
-  pick.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    showTab(b.dataset.show);
-    history.replaceState(null, "", LINK[b.dataset.show] ? "#" + LINK[b.dataset.show] : location.pathname + location.search);
-  });
-  window.addEventListener("hashchange", fromLink);
   fromLink();
 })();
 </script>
