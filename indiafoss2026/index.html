@@ -170,13 +170,8 @@
 
   /* ---------- credit ---------- */
   .vcredit{margin-top:10px;font-size:.8rem;color:var(--muted)}
-  .more{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:56px;font-size:.92rem;color:var(--muted)}
-  .more span{margin-right:4px}
-  .more a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--accent2);
-    border-radius:999px;color:var(--accent2);font-weight:700;text-decoration:none;
-    transition:background .15s ease,color .15s ease}
-  .more a:hover{background:var(--accent2);color:var(--bg)}
-  .more a:focus-visible{outline:2px solid var(--accent4);outline-offset:3px}
+  .foss-end{padding-bottom:56px}
+  .foss-end .viz-stamps{padding-top:18px}
   .credit{padding:40px 0 16px;font-size:.96rem;line-height:1.6;color:var(--muted)}
   .credit a{color:var(--accent2)}
 
@@ -278,16 +273,23 @@
     </figure>
     </div>
   </section>
+  <section class="viz-end foss-end">
+  <div>
   <p class="vcredit">Video credits: Sai Rahul Poruri and Sai Motupali Nair</p>
 
   <p class="credit">Participatory Data Viz Made for <a href="https://fossunited.org/indiafoss/2026" target="_blank" rel="noopener">IndiaFOSS 2026</a>, Bengaluru</p>
-
-  <nav class="more" aria-label="Other participatory data viz">
-    <span>More participatory data viz</span>
-    <a href="/mosaic-data-viz/">Mosaic Data Viz</a>
-    <a href="/hands-of-vizchitra/">Hands of Vizchitra</a>
-    <a href="/oota-viz/">Oota Viz</a>
+  </div>
+  <nav class="viz-stamps" aria-label="Other participatory data viz">
+    <p class="viz-stamps-label">More participatory data viz</p>
+    <div class="viz-stamps-row">
+      <a class="viz-stamp" href="/oota-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/oota-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Oota Viz</span></a>
+      <a class="viz-stamp" href="/mosaic-data-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/mosaic-data-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Mosaic Data Viz</span></a>
+      <a class="viz-stamp" href="/hands-of-vizchitra/"><span class="viz-stamp-paper"><img src="/images/stamps/hands-of-vizchitra.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Hands of Vizchitra</span></a>
+      <a class="viz-stamp" href="/science-sante-selfies/"><span class="viz-stamp-paper"><img src="/images/stamps/science-sante-selfies.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Science Sante Selfies</span></a>
+      <a class="viz-stamp" href="/truchet-tile-wall/"><span class="viz-stamp-paper"><img src="/images/stamps/truchet-tile-wall.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Truchet-tile-wall.js</span></a>
+    </div>
   </nav>
+  </section>
 </div>
 
 <script>

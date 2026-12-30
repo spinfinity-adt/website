@@ -126,12 +126,6 @@
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,4vw,56px);align-items:center}
   .credit{font-size:.96rem;line-height:1.6;color:var(--muted);max-width:70ch}
   .credit p{margin:0 0 .4rem}
-  .more{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.92rem;color:var(--muted)}
-  .more span{margin-right:4px}
-  .more a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--accent2);border-radius:999px;
-    color:var(--accent2);font-weight:700;text-decoration:none;transition:background .15s ease,color .15s ease}
-  .more a:hover{background:var(--accent2);color:var(--bg)}
-  .more a:focus-visible{outline:2px solid var(--accent4);outline-offset:3px}
   @media (max-width:760px){.context{grid-template-columns:minmax(0,1fr)}}
 
   /* ===== new look (2026-12): plain-word tabs with the heading underline; paper/print instead of boxes and pills ===== */
@@ -156,11 +150,6 @@
   #maker{border-radius:2px}
   #board{border-radius:2px}
   /* other participatory viz: plain links, not pills */
-  .more{gap:8px 20px}
-  .more span{margin-right:0}
-  .more a{height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--accent2);
-    text-decoration:underline;text-decoration-color:var(--accent1-text);text-decoration-thickness:2px;text-underline-offset:4px}
-  .more a:hover{background:none;color:var(--text)}
   /* the icon tab: no box around it after a click, only for keyboard focus */
   .vb-btn:focus{outline:0}
   .vb-btn:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
@@ -250,18 +239,20 @@
 
   <p class="hint" id="hint">The board as it was photographed.</p>
 
-  <section class="context">
+  <section class="context viz-end">
     <div class="credit">
       <p>Participatory Data Viz Made for Mosaic #2</p>
       <p>By Mathura Govindrajan, Kritika Thakkannavar, and Aditi Bhat</p>
     </div>
-    <nav class="more" aria-label="Other participatory data viz">
-      <span>More participatory data viz</span>
-      <a href="/oota-viz/">Oota Viz</a>
-      <a href="/indiafoss2026/">FOSS Contribution Chart</a>
-      <a href="/mosaic-data-viz/">Mosaic Data Viz</a>
-      <a href="/hands-of-vizchitra/">Hands of Vizchitra</a>
-      <a href="/truchet-tile-wall/">Truchet-tile-wall.js</a>
+    <nav class="viz-stamps" aria-label="Other participatory data viz">
+      <p class="viz-stamps-label">More participatory data viz</p>
+      <div class="viz-stamps-row">
+        <a class="viz-stamp" href="/oota-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/oota-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Oota Viz</span></a>
+        <a class="viz-stamp" href="/indiafoss2026/"><span class="viz-stamp-paper"><img src="/images/stamps/indiafoss2026.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">FOSS Contribution Chart</span></a>
+        <a class="viz-stamp" href="/mosaic-data-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/mosaic-data-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Mosaic Data Viz</span></a>
+        <a class="viz-stamp" href="/hands-of-vizchitra/"><span class="viz-stamp-paper"><img src="/images/stamps/hands-of-vizchitra.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Hands of Vizchitra</span></a>
+        <a class="viz-stamp" href="/truchet-tile-wall/"><span class="viz-stamp-paper"><img src="/images/stamps/truchet-tile-wall.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Truchet-tile-wall.js</span></a>
+      </div>
     </nav>
   </section>
 </div>

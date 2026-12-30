@@ -164,11 +164,6 @@
   .credit{font-size:.96rem;line-height:1.6;color:var(--muted);max-width:70ch}
   .credit p{margin:0 0 .4rem}
   /* other participatory viz: plain links, not pills */
-  .more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:.92rem;color:var(--muted)}
-  .more a{color:var(--accent2);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent1-text);
-    text-decoration-thickness:2px;text-underline-offset:4px;transition:color .15s ease}
-  .more a:hover{color:var(--text)}
-  .more a:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}
   @media (max-width:760px){.context{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="idxtabs">
@@ -265,18 +260,20 @@
 
   <p class="hint" id="hint">The wall as it was photographed, beside the redrawn version.</p>
 
-  <section class="context">
+  <section class="context viz-end">
     <div class="credit">
       <p>Participatory Data Viz Made for Processing Community Day Bangalore</p>
       <p>By Aditi Bhat</p>
     </div>
-    <nav class="more" aria-label="Other participatory data viz">
-      <span>More participatory data viz</span>
-      <a href="/hands-of-vizchitra/">Hands of Vizchitra</a>
-      <a href="/science-sante-selfies/">Science Sante Selfies</a>
-      <a href="/oota-viz/">Oota Viz</a>
-      <a href="/indiafoss2026/">FOSS Contribution Chart</a>
-      <a href="/mosaic-data-viz/">Mosaic Data Viz</a>
+    <nav class="viz-stamps" aria-label="Other participatory data viz">
+      <p class="viz-stamps-label">More participatory data viz</p>
+      <div class="viz-stamps-row">
+        <a class="viz-stamp" href="/oota-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/oota-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Oota Viz</span></a>
+        <a class="viz-stamp" href="/indiafoss2026/"><span class="viz-stamp-paper"><img src="/images/stamps/indiafoss2026.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">FOSS Contribution Chart</span></a>
+        <a class="viz-stamp" href="/mosaic-data-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/mosaic-data-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Mosaic Data Viz</span></a>
+        <a class="viz-stamp" href="/hands-of-vizchitra/"><span class="viz-stamp-paper"><img src="/images/stamps/hands-of-vizchitra.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Hands of Vizchitra</span></a>
+        <a class="viz-stamp" href="/science-sante-selfies/"><span class="viz-stamp-paper"><img src="/images/stamps/science-sante-selfies.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Science Sante Selfies</span></a>
+      </div>
     </nav>
   </section>
 </div>

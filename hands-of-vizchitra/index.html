@@ -509,10 +509,10 @@
 /* her line moves under the piece, where the other two keep their credits */
 .hov-head .hov-tools{margin-top:18px}
 .hov-credit{padding:28px clamp(1.2rem,4vw,3rem) 56px;border-top:1px solid var(--border);margin-top:24px;font-size:.96rem;line-height:1.6;color:var(--muted)}
-.hov-credit a{color:var(--accent2)}
+.hov-credit > p a{color:var(--accent2)}
 /* the postcard fills the width */
 .hov-postcard img{width:100%;max-height:none}
-.hov-credit p{margin:0;max-width:70ch}
+.hov-credit > p{margin:0;max-width:70ch}
 </style>
 </head>
 <body class="theme-paper">
@@ -579,10 +579,20 @@
      find in the SVG are logged to the console as "Not found in SVG". -->
 
 
-<section class="hov-credit">
+<section class="hov-credit viz-end">
   <p>My first participatory data viz, designed for
     <a href="https://vizchitra.com/2025" target="_blank" rel="noopener">VizChitra 2025</a>.
     Also check out <a href="/climate-stripes/">my talk</a> that year!</p>
+<nav class="viz-stamps" aria-label="Other participatory data viz">
+  <p class="viz-stamps-label">More participatory data viz</p>
+  <div class="viz-stamps-row">
+    <a class="viz-stamp" href="/oota-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/oota-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Oota Viz</span></a>
+    <a class="viz-stamp" href="/indiafoss2026/"><span class="viz-stamp-paper"><img src="/images/stamps/indiafoss2026.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">FOSS Contribution Chart</span></a>
+    <a class="viz-stamp" href="/mosaic-data-viz/"><span class="viz-stamp-paper"><img src="/images/stamps/mosaic-data-viz.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Mosaic Data Viz</span></a>
+    <a class="viz-stamp" href="/science-sante-selfies/"><span class="viz-stamp-paper"><img src="/images/stamps/science-sante-selfies.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Science Sante Selfies</span></a>
+    <a class="viz-stamp" href="/truchet-tile-wall/"><span class="viz-stamp-paper"><img src="/images/stamps/truchet-tile-wall.jpg" alt="" loading="lazy"></span><span class="viz-stamp-name">Truchet-tile-wall.js</span></a>
+  </div>
+</nav>
 </section>
 
 <div id="lb"><span class="lbclose" id="lbclose">×</span><div class="lbcard" id="lbcard"></div></div>

@@ -229,3 +229,26 @@ body.theme-paper .social-btn.insta{color:var(--accent1-text)}
   --nav-link-on:#ffffff;
   --border:rgba(255,255,255,0.22);
 }
+
+/* ---- viz stamps: links between the participatory data viz pages. Each is a postage stamp of the real artwork.
+   The mask bites 12px-spaced holes out of the edge, so --w and --h must be multiples of 12px. ---- */
+.viz-stamps{--w:108px;--h:84px;margin:0}
+/* the foot of a viz page: credits on the left, stamps on the right (stacked on narrow screens) */
+section.viz-end{display:grid;grid-template-columns:minmax(0,1fr);gap:26px clamp(28px,5vw,72px);align-items:start}
+@media(min-width:1100px){section.viz-end:not(.no-credit){grid-template-columns:minmax(0,1fr) max-content}}
+section.no-credit .credit{display:none}
+section.no-credit .viz-stamps{justify-self:center;text-align:center}
+section.no-credit .viz-stamps-row{justify-content:center}
+.viz-stamps-label{margin:0 0 .9rem;font-size:.96rem;color:var(--muted)}
+.viz-stamps-row{display:flex;flex-wrap:wrap;gap:18px 18px}
+.viz-stamp{width:var(--w);color:var(--text);text-decoration:none;font:700 .84rem/1.25 var(--hand)}
+.viz-stamp-paper{display:block;filter:drop-shadow(0 1px 1px rgba(35,39,48,.28)) drop-shadow(0 4px 6px rgba(35,39,48,.14));transition:transform .2s ease}
+.viz-stamp-paper img{display:block;box-sizing:border-box;width:var(--w);height:var(--h);padding:8px;background:#fff;object-fit:cover;
+  -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle 3.5px,#0000 96%,#000) -6px -6px/12px 12px;
+  mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle 3.5px,#0000 96%,#000) -6px -6px/12px 12px}
+.viz-stamp-name{display:block;margin-top:.5rem}
+.viz-stamp:hover .viz-stamp-paper,.viz-stamp:focus-visible .viz-stamp-paper{transform:translateY(-3px) rotate(-3deg)}
+.viz-stamp:hover .viz-stamp-name{color:var(--accent2)}
+.viz-stamp:focus-visible{outline:2px solid var(--accent3);outline-offset:5px}
+@media(max-width:480px){.viz-stamps{--w:96px;--h:72px}}
+@media(prefers-reduced-motion:reduce){.viz-stamp-paper{transition:none}}
