@@ -159,6 +159,14 @@
   .context .poster img{border:1px solid var(--border);background:var(--card-bg)}
   .context a{display:block;height:100%}
 
+  /* ---------- postcard: the printable card, filling the column, with a download (as on Truchet-tile-wall.js) ---------- */
+  .pcard{margin:28px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .pcard img{display:block;width:100%;height:auto;background:#fff;padding:9px;box-shadow:var(--paper-shadow)}
+  .pcard a{padding:.35rem .1rem;color:var(--accent2);font:700 .95rem/1.2 var(--hand);
+    text-decoration:underline;text-decoration-color:var(--accent1-text);text-decoration-thickness:2px;text-underline-offset:5px}
+  .pcard a:hover{color:var(--text)}
+  .pcard a:focus-visible{outline:2px solid var(--accent4);outline-offset:3px}
+
   /* ---------- credit ---------- */
   .vcredit{margin-top:10px;font-size:.8rem;color:var(--muted)}
   .foss-end{padding-bottom:56px}
@@ -200,10 +208,10 @@
 <div class="stage">
   <div class="rolled">
   <div class="band" id="band">
-    <img class="ph" id="ph" src="img/scroll-tiny.jpg" alt="" aria-hidden="true">
+    <img class="ph" id="ph" src="img/scroll-tiny.jpg?v=2" alt="" aria-hidden="true">
     <img class="full" id="scroll"
-         src="img/scroll-3000.jpg"
-         srcset="img/scroll-3000.jpg 3000w, img/scroll-6000.jpg 6000w, img/scroll-12000.jpg 12000w"
+         src="img/scroll-3000.jpg?v=2"
+         srcset="img/scroll-3000.jpg?v=2 3000w, img/scroll-6000.jpg?v=2 6000w, img/scroll-12000.jpg?v=2 12000w"
          sizes="20000px"
          alt="A long paper scroll covered in hand-decorated green Space Invader stickers, each signed with a username.">
     <div class="marks" id="marks" aria-hidden="true">
@@ -219,7 +227,7 @@
 
 <div class="wrap">
   <div class="overview" id="ov">
-    <img src="img/scroll-overview.jpg" alt="The whole scroll at once, all twenty two metres shrunk to the width of the page.">
+    <img src="img/scroll-overview.jpg?v=2" alt="The whole scroll at once, all twenty two metres shrunk to the width of the page.">
     <div class="win" id="win"></div>
   </div>
 
@@ -256,10 +264,13 @@
     </figure>
     </div>
   </section>
+  <p class="vcredit">Video credits: Sai Rahul Poruri and Sai Motupali Nair</p>
+  <figure class="pcard" id="postcard">
+    <img src="postcard.webp" width="1800" height="1200" loading="lazy" alt="The FOSS Contribution Chart postcard: every sticker on the scroll in one block, light green to dark, with the four invaders, the five FOSS superpowers, day and night, and a QR code to this page">
+    <a href="postcard.png" download="foss-contribution-chart-postcard.png">download the postcard</a>
+  </figure>
   <section class="viz-end foss-end">
   <div>
-  <p class="vcredit">Video credits: Sai Rahul Poruri and Sai Motupali Nair</p>
-
   <p class="credit">Participatory Data Viz Made for <a href="https://fossunited.org/indiafoss/2026" target="_blank" rel="noopener">IndiaFOSS 2026</a>, Bengaluru</p>
   </div>
   <nav class="viz-stamps" aria-label="Other participatory data viz">

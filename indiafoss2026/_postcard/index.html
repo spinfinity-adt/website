@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FOSS Contribution Chart postcard</title>
+<base href="/indiafoss2026/">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* The postcard, 1800×1200 (6×4 in at 300 dpi): the whole scroll in three joined rows, title and key below
+     (as on the Hands of Vizchitra postcard). Rendered with headless Chrome. The words and drawings in the
+     key are from the instruction poster. */
+  html,body{margin:0;padding:0;background:#FBFBF8}
+  .card{position:relative;width:1800px;height:1200px;overflow:hidden;background:#FBFBF8;color:#232730;font-family:var(--hand)}
+
+  #block{position:absolute;left:62px;top:58px;box-shadow:0 2px 6px rgba(35,39,48,.12)}
+  #block canvas{display:block}
+
+  .foot{position:absolute;left:62px;right:62px;top:914px;height:208px;display:flex;justify-content:space-between}
+  .foot>div{display:flex;flex-direction:column}
+  h1{margin:-4px 0 0;font:700 49px/1 var(--display);letter-spacing:-.018em;color:#232730}
+  h1 .n{color:#502064}
+  .dek{margin:12px 0 0;width:440px;font-size:18px;line-height:1.32;color:#5b5f6a}
+  .by{margin:auto 0 0;font-size:18px;line-height:1;color:#5b5f6a}
+  h3{margin:0 0 14px;font:800 20px/1.25 var(--hand);color:#232730}
+  h3 span{font-weight:600;color:#5b5f6a}
+  .opts{display:flex;gap:16px}
+  .o{text-align:center;font-size:17px;line-height:1.2;color:#5b5f6a}
+  .o b{display:block;margin-top:8px;font-weight:800;color:#232730}
+  /* an invader cut from the poster (2400px wide): --x,--y,--s are its box there */
+  .inv{display:block;margin:0 auto;width:88px;height:88px;border-radius:9px;background:url(img/poster.png) no-repeat;
+    background-size:calc(2400px*88/var(--s)) auto;
+    background-position:calc(var(--x)*-88px/var(--s)) calc(var(--y)*-88px/var(--s))}
+  .rows{margin:0;padding:0;list-style:none;font-size:19px;line-height:1.36;color:#5b5f6a}
+  .qr{align-items:flex-end;justify-content:space-between}
+  .qr img{width:128px;height:128px;display:block}
+  .qr span{font-size:16px;line-height:1;color:#5b5f6a}
+  .qr .site{font:800 23px/1 var(--hand);color:#232730}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="block"></div>
+  <div class="foot">
+    <div>
+      <h1>FOSS<br>Contribution <span class="n">Chart!</span></h1>
+      <p class="dek">Inspired by github contribution charts, this was an attempt to record all the IndiaFOSS 2026 attendees</p>
+      <p class="by">By Aditi Bhat</p>
+    </div>
+    <div>
+      <h3>How many IndiaFOSS editions<br>have you been to?</h3>
+      <div class="opts">
+        <div class="o"><i class="inv" style="--x:304;--y:808;--s:338"></i><b>Octopus</b>Your first</div>
+        <div class="o"><i class="inv" style="--x:792;--y:808;--s:338"></i><b>Crab</b>Two or Three</div>
+        <div class="o"><i class="inv" style="--x:1278;--y:808;--s:336"></i><b>Squid</b>Four or Five</div>
+        <div class="o"><i class="inv" style="--x:1762;--y:808;--s:336"></i><b>UFO</b>All six!</div>
+      </div>
+    </div>
+    <div>
+      <h3>Identify your FOSS superpower:<br><span>You’ll stick it on that row</span></h3>
+      <ul class="rows"><li>Keeping things running</li><li>Explaining things</li><li>Bringing people together</li><li>Fixing bugs</li><li>Bringing things to life</li></ul>
+    </div>
+    <div>
+      <h3>When do you use your FOSS<br>superpower more: day or night?</h3>
+      <div class="opts">
+        <div class="o"><i class="inv" style="--x:136;--y:2188;--s:242"></i><b>Day</b></div>
+        <div class="o"><i class="inv" style="--x:1233;--y:2188;--s:242"></i><b>Night</b></div>
+      </div>
+    </div>
+    <div class="qr"><img src="_postcard/qr.svg" alt=""><span>Scan to learn more!</span><span class="site">spinfinity.in</span></div>
+  </div>
+</div>
+<script>
+// The whole scroll as one solid block: three rows with no gap, read like lines of text.
+const W=1676, ROWS=3, SH=657;
+// The ten photos in the stitched scroll: [left, right, top, bottom] on scroll-12000.jpg, trimmed to
+// their stickers. Each is scaled to the same height.
+const PHOTOS=[[26,1197,4,613],[1197,2283,0,558],[2283,3521,0,655],[3521,4755,0,653],[4755,5969,10,648],
+  [5969,7204,0,655],[7204,8423,6,653],[8423,9670,10,652],[9670,10887,4,628],[10887,12000,28,657]];
+const img=new Image();
+img.onload=()=>{
+  const wide=PHOTOS.map(([l,r,t,b])=>(r-l)*SH/(b-t)), total=wide.reduce((x,y)=>x+y,0);
+  const full=document.createElement('canvas'); full.width=Math.ceil(total); full.height=SH;
+  const f=full.getContext('2d'); f.imageSmoothingQuality='high';
+  let x=0;
+  PHOTOS.forEach(([l,r,t,b],i)=>{
+    const w=wide[i];
+    f.drawImage(img,l,t,r-l,b-t,x,0,w+1,SH); x+=w;
+  });
+  const per=total/ROWS, H=Math.round(SH*W/per);
+  const c=document.createElement('canvas'); c.width=W*2; c.height=H*ROWS*2;
+  c.style.cssText='width:'+W+'px;height:'+H*ROWS+'px';
+  const g=c.getContext('2d'); g.scale(2,2); g.imageSmoothingQuality='high';
+  for(let i=0;i<ROWS;i++) g.drawImage(full,i*per,0,per,SH,0,i*H,W,H);
+  document.getElementById('block').append(c);
+  document.body.dataset.ready='1';
+};
+img.src='img/scroll-12000.jpg?v=2';
+</script>
+</body>
+</html>
