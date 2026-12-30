@@ -133,11 +133,13 @@ body.theme-studio .proj-header.split h1::after{margin-left:0}
 .section-label{font-family:var(--hand);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
 .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--muted),transparent)}
 
-.social-btn{font-family:var(--hand);font-size:1.1rem;font-weight:700;text-decoration:none;padding:.45rem 1.2rem;border-radius:30px;transition:all .2s ease;letter-spacing:.03em}
-.social-btn.insta{color:var(--accent3);border:2px solid var(--accent3)}
-.social-btn.insta:hover{background:var(--accent3);color:var(--bg);transform:rotate(-1deg) scale(1.04)}
-.social-btn.sub{color:var(--accent2);border:2px solid var(--accent2)}
-.social-btn.sub:hover{background:var(--accent2);color:var(--bg);transform:rotate(1deg) scale(1.04)}
+/* instagram and substack: just their logos */
+.social-btn{display:inline-block;padding:9px;line-height:0;transition:transform .15s ease}
+.social-btn svg{width:26px;height:26px}
+.social-btn:hover{transform:rotate(-8deg) scale(1.12)}
+.social-btn:focus-visible{outline:2px solid #FFBD35;outline-offset:4px}
+.social-btn.insta{color:var(--accent3)}
+.social-btn.sub{color:var(--accent2)}
 
 .site-footer{position:relative;z-index:10;border-top:1px solid var(--border);padding:2rem clamp(1.2rem,5vw,3.5rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .footer-note{font-family:var(--hand);font-size:.95rem;color:var(--muted);font-style:italic}
@@ -178,11 +180,7 @@ body.theme-paper .logo-area::after{box-shadow:none;height:4px;background:var(--a
 body.theme-paper .hoop{color:var(--accent2)}
 body.theme-paper .math{color:var(--accent1-text)}
 body.theme-paper ::selection{background:rgba(255,189,53,.35)}
-body.theme-paper .cta-primary{color:#fff}
-body.theme-paper .cta-ghost{border-color:var(--border);color:var(--text)}
-body.theme-paper .cta-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
-body.theme-paper .social-btn.insta{color:var(--accent1-text);border-color:var(--accent1-text)}
-body.theme-paper .social-btn.insta:hover{background:var(--accent1);color:#fff}
+body.theme-paper .social-btn.insta{color:var(--accent1-text)}
 
 /* ---- paper cards (theme-paper only) — spec: BRAND-GUIDELINES.md §6 "Cards, tabs and buttons".
    .paper-card  = an info sheet: plain white paper, soft shadow, no border, square-ish corners.
