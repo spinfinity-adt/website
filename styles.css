@@ -133,13 +133,11 @@ body.theme-studio .proj-header.split h1::after{margin-left:0}
 .section-label{font-family:var(--hand);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.8rem;margin-bottom:2rem}
 .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--muted),transparent)}
 
-/* instagram and substack: just their logos */
-.social-btn{display:inline-block;padding:9px;line-height:0;transition:transform .15s ease}
+/* instagram, substack, linkedin, email: just their logos. Green on the paper pages, yellow on the dark ones */
+.social-btn{display:inline-block;color:var(--accent3);padding:9px;line-height:0;transition:transform .15s ease}
 .social-btn svg{width:26px;height:26px}
 .social-btn:hover{transform:rotate(-8deg) scale(1.12)}
 .social-btn:focus-visible{outline:2px solid #FFBD35;outline-offset:4px}
-.social-btn.insta{color:var(--accent3)}
-.social-btn.sub{color:var(--accent2)}
 
 .site-footer{position:relative;z-index:10;border-top:1px solid var(--border);padding:.6rem clamp(1.2rem,5vw,3.5rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1.5rem}
 .footer-now{margin:0;font-family:var(--hand);font-size:1rem;line-height:1.4;color:var(--text)}
@@ -183,7 +181,7 @@ body.theme-paper .logo-area::after{box-shadow:none;height:4px;background:var(--a
 body.theme-paper .hoop{color:var(--accent2)}
 body.theme-paper .math{color:var(--accent1-text)}
 body.theme-paper ::selection{background:rgba(255,189,53,.35)}
-body.theme-paper .social-btn.insta{color:var(--accent1-text)}
+body.theme-paper .social-btn{color:var(--accent1-text)}
 
 /* ---- paper cards (theme-paper only) — spec: BRAND-GUIDELINES.md §6 "Cards, tabs and buttons".
    .paper-card  = an info sheet: plain white paper, soft shadow, no border, square-ish corners.
