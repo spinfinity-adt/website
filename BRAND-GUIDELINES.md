@@ -39,10 +39,10 @@ Color Hunt `FFBD35-3FA796-8267BE-502064`. Exposed as CSS tokens; **every compone
 ## 3. Typography (canonical)
 
 - **Display / headings / logo:** **Excon** (Alisa Nowak / Indian Type Foundry, via Fontshare, ITF Free Font License, **self-hosted** at `/fonts/excon-500.woff2`, `-700.woff2`). Token `--display`.
-- **Everything else (body, UI, nav, labels):** **Nunito**. Token `--hand`.
+- **Everything else (body, UI, nav, labels):** **Cabin**. Token `--hand`.
 - **Rejected display faces:** Rozha One, Bricolage Grotesque, Space Grotesk, Syne, Fraunces, DM Serif Display, Instrument Serif, Kalam. Spectral is not in the stylesheet.
 
-**Heading style (all themes):** Excon 700 in ink (cream on dark), with **one word in purple** and a short **tilted teal underline** beneath (`110px × 4px`, `rotate(-1.2deg)`, `--accent1-text`). Eyebrows and section labels are small teal caps (Nunito 800, `.8rem`, letter-spaced). Aditi asked for paper headings to match the bold used on the dark pages.
+**Heading style (all themes):** Excon 700 in ink (cream on dark), with **one word in purple** and a short **tilted teal underline** beneath (`110px × 4px`, `rotate(-1.2deg)`, `--accent1-text`). Eyebrows and section labels are small teal caps (Cabin 700, `.8rem`, letter-spaced). Aditi asked for paper headings to match the bold used on the dark pages.
 
 ---
 
@@ -67,7 +67,7 @@ Set the class on `<body>`; edit the theme block in `styles.css` once to restyle 
 
 Aditi is happy with the dark pages as they are. Hands of Vizchitra has its own paper-artifact look (white ground, black ink, highlighter arcs) and is not on the cosmic palette.
 
-**Nav bar** is one theme-independent gradient bar (plum→deep-teal, `#502064`→`#2E7A6E`), identical on every page. Nav wordmark: "spin" yellow, "finity" lifted lilac `#c9adf5`.
+**Nav bar** is one theme-independent flat plum bar (`#502064`), identical on every page. Nav wordmark: "spin" yellow, "finity" lifted lilac `#c9adf5`.
 
 ---
 
@@ -81,18 +81,18 @@ Introduced 2026-11-12 across the gallery, About, Blog and Projects pages. Reuse 
 - **Buttons and links are words**, not pills: bold purple with a teal underline (e.g. "shuffle", "save image", "download the postcard", the "more participatory data viz" links). Dropdowns are a single line to answer on.
 - **Taped paper.** Photos, notes and drawings can sit as paper sheets with a small tape strip and a slight tilt (1–2°): the creature drawings, her intro notes, the About photo. Not for everything — the Blog's Truchet header is deliberately un-taped.
 - **Tabs are plain words.** No pills, borders or fills. Inactive words are muted; the active one is ink with the **short tilted teal underline** (the heading underline). The colour key on Projects works the same way. Search is a single underline to write on, not a rounded box. (A hand-drawn pen circle, a highlighter stroke and slash-separated text were tried; she chose the underline.)
-- **Index tabs for the views of one piece** (decided 2026-12-09, live on the participatory viz pages: Hands of Vizchitra, Science Sante Selfies, Oota Viz, Truchet-tile-wall.js). Each view is a coloured divider tab, like a notebook divider: square bottom, 6px rounded top, Nunito 800 about .86rem. The open tab rises (taller padding) and the 5px strip under the whole row takes its colour. **Tab names and order stay exactly as she wrote them**; tabs are words, not icons. Colours come **from the piece itself**: Hands of Vizchitra uses the five marker colours in key order (scroll develop `#3aa5e0`, fit collect `#f4e11e`, original design `#ff5bb0`, insights narrate `#ff8a3d`, postcard analyze `#7ed957`); Science Sante uses the face colours (with original `#e36f25`, code version `#53abe0`, insights `#f9dc4d`, make yours! `#4965af`, postcard `#ec494a`); Oota Viz uses site colours (scroll teal, fit purple, original yellow, insights orange, postcard lilac). Truchet-tile-wall.js uses only the three tile highlighters in turn (with original yellow `#ffe600`, code version pink `#ff5f9c`, insights orange `#ff982d`, make yours! yellow, postcard pink), each with dark text. The reading guide ("how to read" / "legend") always sits at the **right end in ink** `#232730`. Search sits on the line above the tabs, on the right. Postcard and instruction-sheet views fill the column. Oota Viz gained postcard and how to read views; Hands of Vizchitra's intro line sits under the hands, where the others keep their credits. Plain-word underline tabs stay for filters and section switches elsewhere.
+- **Index tabs for the views of one piece** (decided 2026-12-09, live on the participatory viz pages: Hands of Vizchitra, Science Sante Selfies, Oota Viz, Truchet-tile-wall.js). Each view is a coloured divider tab, like a notebook divider: square bottom, 6px rounded top, Cabin 700 about .86rem. The open tab rises (taller padding) and the 5px strip under the whole row takes its colour. **Tab names and order stay exactly as she wrote them**; tabs are words, not icons. Colours come **from the piece itself**: Hands of Vizchitra uses the five marker colours in key order (scroll develop `#3aa5e0`, fit collect `#f4e11e`, original design `#ff5bb0`, insights narrate `#ff8a3d`, postcard analyze `#7ed957`); Science Sante uses the face colours (with original `#e36f25`, code version `#53abe0`, insights `#f9dc4d`, make yours! `#4965af`, postcard `#ec494a`); Oota Viz uses site colours (scroll teal, fit purple, original yellow, insights orange, postcard lilac). Truchet-tile-wall.js uses only the three tile highlighters in turn (with original yellow `#ffe600`, code version pink `#ff5f9c`, insights orange `#ff982d`, make yours! yellow, postcard pink), each with dark text. The reading guide ("how to read" / "legend") always sits at the **right end in ink** `#232730`. Search sits on the line above the tabs, on the right. Postcard and instruction-sheet views fill the column. Oota Viz gained postcard and how to read views; Hands of Vizchitra's intro line sits under the hands, where the others keep their credits. Plain-word underline tabs stay for filters and section switches elsewhere.
 - **Striped hoops.** A ring drawn as taped stripes, like a real hula hoop. This is the site's signature mark — see the per-page notes.
 - **No tag pills.** Aditi finds topic tags "a little too AI" and meaningless. They are gone from Home, About, Blog and Projects. Don't reintroduce them; if something needs categorising, find a form that carries meaning (the hoops do).
 
 ### Cards, tabs and buttons — the spec (copy-paste)
 
-The look: things on the page are **paper, not UI**. A card is a plain white sheet or a photographic print sitting on off-white paper. No outlines, no pills, no decoration. Colours: ground `#FBFBF8`, card `#FFFFFF`, ink `#232730`, muted `#5d616b`, border/line `#e5e3db`, purple `#502064`, teal-for-text `#2E7A6E`. Fonts: **Excon 700** for titles, **Nunito** for everything else.
+The look: things on the page are **paper, not UI**. A card is a plain white sheet or a photographic print sitting on off-white paper. No outlines, no pills, no decoration. Colours: ground `#FBFBF8`, card `#FFFFFF`, ink `#232730`, muted `#5d616b`, border/line `#e5e3db`, purple `#502064`, teal-for-text `#2E7A6E`. Fonts: **Excon 700** for titles, **Cabin** for everything else.
 
 **Card (an info sheet)**
 - White, no border, corners 2px at most, padding about `16px 16px 18px`.
 - Soft paper shadow only: `box-shadow: 0 1px 2px rgba(35,39,48,.12), 0 8px 18px rgba(35,39,48,.10)`.
-- Title in Excon 700 (about 1–1.2rem, ink). Body in Nunito, about .9rem, muted.
+- Title in Excon 700 (about 1–1.2rem, ink). Body in Cabin, about .9rem, muted.
 - Space between cards about 22px.
 
 **Card with a photo (a print)**
@@ -102,12 +102,12 @@ The look: things on the page are **paper, not UI**. A card is a plain white shee
 - Hover: the print lifts `translateY(-3px)`, its shadow deepens to `0 2px 4px rgba(35,39,48,.12), 0 14px 26px rgba(35,39,48,.14)`, and the title turns purple. Transition about .25s. No tilt, swing or scale.
 
 **Tabs / filters**
-- Plain words, Nunito 800, about 1rem. Inactive = muted; hover = ink.
+- Plain words, Cabin 700, about 1rem. Inactive = muted; hover = ink.
 - Active = ink, with a short **tilted teal underline** under the word: `height:4px; border-radius:4px; background:#2E7A6E; transform:rotate(-1.2deg)`, inset about .4rem from each side of the word, sitting just below it.
 - No pill, border, fill or background on any state. Gap between tabs about 1.1–1.3rem.
 
 **Buttons and links**
-- Words, not pills: Nunito bold, purple `#502064`, underlined in teal (`text-decoration-color:#2E7A6E; text-decoration-thickness:2px; text-underline-offset:4–5px`). Hover = ink.
+- Words, not pills: Cabin bold, purple `#502064`, underlined in teal (`text-decoration-color:#2E7A6E; text-decoration-thickness:2px; text-underline-offset:4–5px`). Hover = ink.
 - Inputs and dropdowns are a single line to write on: no box, `border-bottom: 2px solid #e5e3db`, turning purple on focus.
 
 **Don't**
@@ -131,14 +131,14 @@ a:hover .print{transform:translateY(-3px);
 a:hover .title{color:#502064}
 
 .tab{position:relative;background:none;border:0;padding:.5rem .4rem;
-  font:800 1rem/1 'Nunito',sans-serif;color:#5d616b;cursor:pointer}
+  font:700 1rem/1 'Cabin',sans-serif;color:#5d616b;cursor:pointer}
 .tab:hover{color:#232730}
 .tab.active{color:#232730}
 .tab::after{content:'';position:absolute;left:.4rem;right:.4rem;bottom:-.05rem;height:4px;
   border-radius:4px;background:#2E7A6E;transform:rotate(-1.2deg);opacity:0;transition:opacity .15s}
 .tab.active::after{opacity:1}
 
-.link-btn{background:none;border:0;padding:.35rem .1rem;font:700 .95rem 'Nunito',sans-serif;color:#502064;
+.link-btn{background:none;border:0;padding:.35rem .1rem;font:700 .95rem 'Cabin',sans-serif;color:#502064;
   text-decoration:underline;text-decoration-color:#2E7A6E;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
 .link-btn:hover{color:#232730}
 
@@ -211,7 +211,7 @@ Hands of Vizchitra, Science Sante Selfies and Oota Viz share one layout; a new p
 - **Generated sketches are allowed only when tied to content** (hoops that hold her words, flowers on her posts), small, commented, and easy for her to rewrite. No generated background decoration.
 - **Motion:** nothing moves on its own unless it is the piece itself. Hover-only, slow, and the sketch sleeps (`noLoop`) when idle. Honour `prefers-reduced-motion`.
 - **Mechanics:** p5 `1.9.0` from cdnjs, **instance mode** whenever a page has more than one sketch. A sketch that overlays HTML should read element positions from the DOM so layout stays in HTML/CSS and text stays real text.
-- Leave existing p5 pieces and data-encoding palettes alone; recolour only chrome. If a sketch draws text, use Nunito.
+- Leave existing p5 pieces and data-encoding palettes alone; recolour only chrome. If a sketch draws text, use Cabin.
 
 ---
 

@@ -13,26 +13,26 @@ surfaces.
 
 Warm off-white paper background, dark ink text, four brand accents used with
 discipline: **deep purple leads, teal seconds, yellow only decorates, lilac
-supports**. Two fonts: Excon for display/headings, Nunito for
+supports**. Two fonts: Excon for display/headings, Cabin for
 everything else. Rounded corners, pill buttons, white cards with subtle
 borders. Playful comes from color and shape — not from clutter.
 
 ## Fonts
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
 /* Excon (Fontshare, ITF Free Font License) is self-hosted: copy /fonts/excon-500.woff2 + excon-700.woff2,
    or swap these two rules for <link href="https://api.fontshare.com/v2/css?f[]=excon@500,700&display=swap"> */
 @font-face{font-family:'Excon';src:url('/fonts/excon-500.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Excon';src:url('/fonts/excon-700.woff2') format('woff2');font-weight:700;font-display:swap}
 --display: 'Excon', sans-serif;                /* headings, titles, names */
---hand:    'Nunito', sans-serif;               /* body, labels, buttons — everything else */
+--hand:    'Cabin', sans-serif;               /* body, labels, buttons — everything else */
 ```
 
 Roles: page titles and card/item names use `--display` (weight 700).
 Body copy, buttons, tags, and metadata use `--hand`; bold weights (700/800)
 are encouraged for labels and small caps. Small metadata lines look best as
-uppercase Nunito 700 with letter-spacing ~0.08em in the muted color.
+uppercase Cabin 700 with letter-spacing ~0.08em in the muted color.
 
 ## Tokens
 
@@ -77,12 +77,12 @@ uppercase Nunito 700 with letter-spacing ~0.08em in the muted color.
   is a *flat offset* shadow in the card's accent at ~25% alpha —
   `box-shadow: 0 4px 0 rgba(63,167,150,.24)` — deepening to `0 8px 0` on
   hover with a small `translateY(-4px)`. Avoid big soft blurry shadows.
-- **Buttons/filters:** Nunito 700 pills. Inactive: white bg, `--border`
+- **Buttons/filters:** Cabin 700 pills. Inactive: white bg, `--border`
   border, `--muted` text. Hover: purple border + purple text. Active/primary:
   solid purple bg, white text.
 - **Tags/badges:** small pills with a 10%-alpha accent tint background and
   full-contrast `--text`, or bordered pills in the accent color.
-- **Section labels:** small uppercase Nunito, `--muted`, generous
+- **Section labels:** small uppercase Cabin, `--muted`, generous
   letter-spacing, optionally a thin gradient rule trailing off to the right.
 - **Background:** plain `--bg`. A very faint SVG noise grain overlay is fine
   (the site uses one at ~3% effective opacity, behind content, never over text).
@@ -108,7 +108,7 @@ uppercase Nunito 700 with letter-spacing ~0.08em in the muted color.
 `math-creatures/index.html` in the website repo is the current best example
 of a light project page on this system: theme-paper body, token-driven local
 styles, accent-cycling card frames with flat offset shadows, tinted image
-mats, Excon names with uppercase Nunito metadata.
+mats, Excon names with uppercase Cabin metadata.
 
 ## Don'ts
 

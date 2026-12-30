@@ -166,7 +166,7 @@ new p5(function (p) {
       // the note, as curved tags inside the ring (these stay still)
       if (inside) {
         var fs = Math.max(10.5, R * 0.108), rt = R * 0.74;
-        p.textFont('Nunito'); p.textStyle(p.BOLD); p.textSize(fs);
+        p.textFont('Cabin'); p.textStyle(p.BOLD); p.textSize(fs);
         var spans = h.tags.map(function (t) { return (p.textWidth(t) + fs * 1.5) / rt; });
         var used = spans.reduce(function (a, b) { return a + b; }, 0), gap = Math.max(0, (p.TWO_PI - used) / spans.length);
         p.push(); p.translate(cx, cy);

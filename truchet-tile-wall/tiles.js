@@ -30,8 +30,8 @@ const TW = (() => {
         if (sheet && meta) STK = { sheet, list: meta.strokes, tile: meta.tile };
       });
   }
-  const FONT = "'Nunito','Noto Sans Devanagari',sans-serif";
-  const HAND = "'babyjorl','Noto Sans Devanagari','Nunito',sans-serif";   // Aditi's handwriting, for the names on the tiles
+  const FONT = "'Cabin','Noto Sans Devanagari',sans-serif";
+  const HAND = "'babyjorl','Noto Sans Devanagari','Cabin',sans-serif";   // Aditi's handwriting, for the names on the tiles
   const PI = Math.PI;
 
   // "pink+lime" -> ['pink','lime']

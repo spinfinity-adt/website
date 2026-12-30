@@ -314,8 +314,8 @@
   fetch('tiles.csv?v=3').then(r=>r.text()).then(txt=>{
     TILES=parseCSV(txt);
     sizeWall();insights();legend();buildMaker();
-    // redraw once the fonts have arrived, so the names come out in Nunito
-    Promise.all([TW.load('img/'),document.fonts.load('20px babyjorl'),document.fonts.load('700 20px Nunito'),document.fonts.load('700 20px "Noto Sans Devanagari"','अभिनय')]).catch(()=>{}).then(()=>{drawWall();insights();legend();drawMine();});
+    // redraw once the fonts have arrived, so the names come out in Cabin
+    Promise.all([TW.load('img/'),document.fonts.load('20px babyjorl'),document.fonts.load('700 20px Cabin'),document.fonts.load('700 20px "Noto Sans Devanagari"','अभिनय')]).catch(()=>{}).then(()=>{drawWall();insights();legend();drawMine();});
   });
 
   // ---------- the wall ----------
@@ -517,7 +517,7 @@
       {h:'What is your relationship with p5.js?',wide:1,p:'Stick your tile in that corner of the board. <b>Find a tile to connect to</b> and place yours right up against it, so the arcs join. The first tiles go at the centre. Keep your name the right way up.',go:'Then watch the pattern come alive!',
         ex:[(()=>{const f=document.createElement('figure');f.innerHTML='<svg width="200" height="150" viewBox="0 0 200 150" aria-label="The board split into four corners: first time, learning it, hobbyist, professional">'+
           '<rect x=".5" y=".5" width="199" height="149" rx="6" fill="#f3f1ea" stroke="#d6d1c4"/><path d="M100 0V150M0 75H200" stroke="#a9a395" stroke-width="1.5" stroke-dasharray="5 4"/>'+
-          '<g font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#232730"><text x="10" y="22">first time</text><text x="190" y="22" text-anchor="end">learning it</text><text x="10" y="138">hobbyist</text><text x="190" y="138" text-anchor="end">professional</text></g></svg>';return f;})()]}
+          '<g font-family="Cabin,sans-serif" font-weight="700" font-size="13" fill="#232730"><text x="10" y="22">first time</text><text x="190" y="22" text-anchor="end">learning it</text><text x="10" y="138">hobbyist</text><text x="190" y="138" text-anchor="end">professional</text></g></svg>';return f;})()]}
     ];
     const box=$('legend');box.innerHTML='';
     steps.forEach((s,i)=>{

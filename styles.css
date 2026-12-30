@@ -1,15 +1,15 @@
 /* ============================================================
    styles.css — shared design system for spinfinity.in
-   Type:   Excon (--display, headings) · Nunito (--hand, everything else)
+   Type:   Excon (--display, headings) · Cabin (--hand, everything else)
    Themes: .theme-light · .theme-dusk · .theme-studio · .theme-paper  (set on <body>)
    Edit tokens below to restyle the whole site from one place.
    ============================================================ */
-/* Nunito by Vernon Adams et al. (SIL Open Font License), from Google Fonts, self-hosted: one variable
-   file per style covers every weight; latin-ext only downloads when a page uses accented letters */
-@font-face{font-family:'Nunito';src:url('/fonts/nunito-latin.woff2') format('woff2');font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Nunito';src:url('/fonts/nunito-latin-italic.woff2') format('woff2');font-weight:200 1000;font-style:italic;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Nunito';src:url('/fonts/nunito-latin-ext.woff2') format('woff2');font-weight:200 1000;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Nunito';src:url('/fonts/nunito-latin-ext-italic.woff2') format('woff2');font-weight:200 1000;font-style:italic;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* Cabin by Pablo Impallari et al. (SIL Open Font License), from Google Fonts, self-hosted: one variable
+   file per style covers weights 400-700; latin-ext only downloads when a page uses accented letters */
+@font-face{font-family:'Cabin';src:url('/fonts/cabin-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cabin';src:url('/fonts/cabin-latin-italic.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cabin';src:url('/fonts/cabin-latin-ext.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cabin';src:url('/fonts/cabin-latin-ext-italic.woff2') format('woff2');font-weight:400 700;font-style:italic;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 
 /* Excon by Alisa Nowak / Indian Type Foundry, via Fontshare (ITF Free Font License), self-hosted */
 @font-face{font-family:'Excon';src:url('/fonts/excon-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -20,7 +20,7 @@
 /* ---- theme-independent tokens ---- */
 :root{
   --display:'Excon',sans-serif;
-  --hand:'Nunito',sans-serif;
+  --hand:'Cabin',sans-serif;
   --nav-h:56px;
   --radius:11px;
   --fg:var(--text); /* alias: pages still reference --fg */
@@ -214,12 +214,12 @@ body.theme-paper .social-btn{color:var(--accent1-text)}
 .logo .tit path{stroke:var(--tit,var(--accent4))} /* knot-tittles: lilac (override per-tittle with --tit on the .it span) */
 
 /* ================================================================
-   nav bar — one gradient bar, theme-independent (identical on light +
+   nav bar — one flat plum bar, theme-independent (identical on light +
    dark pages). Edit these tokens to restyle the nav across the whole
    site from here.
    ================================================================ */
 .sf-nav{
-  --nav-bg:linear-gradient(90deg,#502064 0%,#2E7A6E 100%); /* plum -> deep teal */
+  --nav-bg:#502064;           /* plum */
   --nav-drop:#502064;         /* mobile dropdown fill */
   --nav-spin:#FFBD35;         /* wordmark "spin" — yellow */
   --nav-finity:#c9adf5;       /* wordmark "finity" — lifted lilac (legible on plum) */

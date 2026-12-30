@@ -18,7 +18,7 @@ text, etc.), just re-tuned for dark surfaces below.
 the light theme re-lifted for legibility on dark: purple leads (one coloured
 word per title), teal supports (subtitle, underline, offset shadows), yellow
 decorates. No glows anywhere: flat borders and offset shadows only. Same two
-fonts as the rest of the site: Excon for display, Nunito for everything else.
+fonts as the rest of the site: Excon for display, Cabin for everything else.
 
 ## Fonts
 
@@ -26,7 +26,7 @@ Same as the light theme — loaded once, site-wide, in `styles.css`:
 
 ```css
 --display: 'Excon', sans-serif;                /* headings, titles, names */
---hand:    'Nunito', sans-serif;               /* body, labels, buttons */
+--hand:    'Cabin', sans-serif;               /* body, labels, buttons */
 ```
 
 ## Tokens (`theme-studio`)
@@ -86,7 +86,7 @@ Any new project page that wants the dark look follows this recipe
 
 The site used to run a three-theme cosmic system (`theme-light` / `theme-dusk`
 / `theme-studio`) on a different font stack (Rozha One / Spectral / Kalam).
-That's been superseded: fonts are now Excon + Nunito everywhere,
+That's been superseded: fonts are now Excon + Cabin everywhere,
 and the light surface is `theme-paper` (see THEME-GUIDE.md), not `theme-light`.
 `theme-dusk` still exists in `styles.css` as the pre-redesign default/fallback
 palette (teal-twilight) but new pages should not be built on it — pick
