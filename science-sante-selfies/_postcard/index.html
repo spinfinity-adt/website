@@ -75,7 +75,7 @@
   ];
   document.getElementById('qs').innerHTML=Q.map(x=>'<div class="q'+(x.half?' half':'')+'"><h3>'+x.q+'</h3><div class="opts">'+
     x.o.map(([ic,lb])=>'<div class="o"><div class="ic">'+ic+'</div><span>'+lb+'</span></div>').join('')+'</div></div>').join('')
-    +'<div class="qr"><img src="_postcard/qr.svg" alt=""><span>Scan to learn more!</span><span class="site">spinfinity.in</span></div>';
+    +'<div class="qr"><img src="_postcard/qr.svg" alt=""><span class="site">spinfinity.in</span></div>';
 
   // the board, laid out exactly as on the page
   const D0=78,GAP=100,ROW_H=150,INDENT=[30,30,20,40,0,50,10],BX=[14,1074],BY=[40,1110];
